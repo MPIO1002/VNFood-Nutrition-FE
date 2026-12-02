@@ -8,6 +8,7 @@ import { Image } from "expo-image";
 import { CircleIcon } from "lucide-react-native";
 import { useMemo } from "react";
 import { Pressable, Text, useWindowDimensions, View } from "react-native";
+import { useTheme } from "@/hooks/use-theme";
 
 export interface MonthViewProps {
   props: MonthlyMealItem;
@@ -15,6 +16,7 @@ export interface MonthViewProps {
 }
 
 export function MonthView({ props, onDayHasDataPress }: MonthViewProps) {
+  const theme = useTheme();
   const { key, data } = props;
   const { width } = useWindowDimensions();
   const cellSize = (width - 70) / 7;
@@ -56,7 +58,7 @@ export function MonthView({ props, onDayHasDataPress }: MonthViewProps) {
       </Pressable>
     ) : (
       <Pressable
-        className="w-full h-full bg-gray-400"
+        className="w-full h-full bg-zinc-400"
         onPress={() => {
           onDayHasDataPress?.(data?.date as YearMonthDay);
         }}
@@ -65,14 +67,19 @@ export function MonthView({ props, onDayHasDataPress }: MonthViewProps) {
   };
 
   return (
-    <View className="mx-2.5 justify-center rounded-3xl border border-border-hairline bg-white shadow-sm shadow-slate-500/50 items-center overflow-hidden">
+    <View className="mx-2.5 justify-center rounded-3xl border border-border-hairline bg-canvas-white shadow-sm shadow-slate-500/50 items-center overflow-hidden">
       <View className="p-4 border-b border-b-slate-200 items-center mb-2 w-full flex-row">
-        <Text className="flex-1 font-montserrat-bold text-black text-lg">
+        <Text className="flex-1 font-montserrat-bold text-brand-navy text-lg">
           {`${dateUtils.getMonthLabel(m)} năm ${y}`}
         </Text>
-        <Badge className="bg-[#333333]">
-          <Icon as={CircleIcon} size={10} fill={"#FFC928"} color={"#FFC928"} />
-          <Text className="font-montserrat-medium text-sm text-white">
+        <Badge className="bg-brand-action">
+          <Icon
+            as={CircleIcon}
+            size={10}
+            fill={theme.primaryForeground}
+            color={theme.primaryForeground}
+          />
+          <Text className="font-montserrat-medium text-sm text-primary-foreground">
             {`${data?.total_kcal ?? 0} kcal`}
           </Text>
         </Badge>
@@ -120,7 +127,7 @@ export function MonthView({ props, onDayHasDataPress }: MonthViewProps) {
                 height: cellSize,
                 padding: 1,
               }}>
-              <View className="w-full h-full rounded-xl border-0 justify-center items-center bg-gray-300" />
+              <View className="w-full h-full rounded-xl border-0 justify-center items-center bg-zinc-300" />
             </View>
           );
         })}

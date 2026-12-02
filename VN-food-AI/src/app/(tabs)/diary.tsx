@@ -44,10 +44,10 @@ export default function DiaryScreen() {
   };
 
   return (
-    <View className="bg-surface w-full h-full">
+    <View className="bg-transparent w-full h-full">
       {error ? (
         <View className="justify-center items-center">
-          <Text className="font-montserrat">
+          <Text className="font-montserrat text-charcoal-pure">
             Không thể tải nhật kí. Vui lòng thử lại sau
           </Text>
         </View>
@@ -120,14 +120,14 @@ export default function DiaryScreen() {
                     color={"#9ca3af"}
                   />
                 </View>
-                <View className="flex-row rounded-full bg-white shadow-sm shadow-slate-500/50 w-full justify-center items-center h-16 relative">
+                <View className="flex-row rounded-full bg-canvas-white shadow-sm shadow-slate-500/50 w-full justify-center items-center h-16 relative">
                   <View className="flex-row w-1/2 justify-center gap-2">
                     <HeartIcon size={19} fill={"#FFC928"} color={"#FFC928"} />
                     <View className="flex-row justify-center items-center gap-1">
-                      <Text className="font-montserrat-bold">
+                      <Text className="font-montserrat-bold text-charcoal-pure">
                         {locketCaloCount}
                       </Text>
-                      <Text className="font-montserrat-semibold">
+                      <Text className="font-montserrat-semibold text-charcoal-pure">
                         Locket Calo
                       </Text>
                     </View>
@@ -136,8 +136,8 @@ export default function DiaryScreen() {
                   <View className="flex-row w-1/2 justify-center gap-2">
                     <FlameIcon size={19} color={"orange"} fill={"orange"} />
                     <View className="flex-row justify-center items-center gap-1">
-                      <Text className="font-montserrat-semibold">Chuỗi</Text>
-                      <Text className="font-montserrat-bold">
+                      <Text className="font-montserrat-semibold text-charcoal-pure">Chuỗi</Text>
+                      <Text className="font-montserrat-bold text-charcoal-pure">
                         {`${streakDays} ngày`}
                       </Text>
                     </View>
