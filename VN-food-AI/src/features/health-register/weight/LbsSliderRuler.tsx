@@ -29,7 +29,7 @@ export default function LbsSliderRuler({
           scrollEnabled={false}
           multiline={false}
           animatedProps={lbsTextProps}
-          className="text-[38px] font-montserrat-bold text-black text-right"
+          className="text-[38px] font-montserrat-bold text-charcoal-pure text-right"
           style={{
             fontFamily: "Montserrat_700Bold",
             includeFontPadding: false,

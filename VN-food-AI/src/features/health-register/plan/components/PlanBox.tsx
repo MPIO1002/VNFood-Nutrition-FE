@@ -1,6 +1,7 @@
 import { Circle, CircleCheck } from "lucide-react-native";
 import { ReactNode } from "react";
 import { Pressable, View } from "react-native";
+import { useTheme } from "@/hooks/use-theme";
 
 export interface PlanBoxProps {
   activated?: boolean;
@@ -15,9 +16,10 @@ export function PlanBox({
   children,
   onPress,
 }: PlanBoxProps) {
+  const theme = useTheme();
   return (
     <Pressable
-      className={`${className ?? ""} relative rounded-[20px] bg-white p-4 gap-2 border ${
+      className={`${className ?? ""} relative rounded-[20px] bg-canvas-white p-4 gap-2 border ${
         activated
           ? "border-charcoal-pure border-2"
           : "border-zinc-200 opacity-70"
@@ -25,9 +27,13 @@ export function PlanBox({
       onPress={onPress}>
       <View className="absolute right-3 top-3 z-10">
         {activated ? (
-          <CircleCheck size={24} fill={"black"} color={"white"} />
+          <CircleCheck
+            size={24}
+            fill={theme.primarySurface}
+            color={theme.primaryForeground}
+          />
         ) : (
-          <Circle size={24} fill={"#e4e4e7"} strokeWidth={0} />
+          <Circle size={24} fill={theme.border} strokeWidth={0} />
         )}
       </View>
       {children}

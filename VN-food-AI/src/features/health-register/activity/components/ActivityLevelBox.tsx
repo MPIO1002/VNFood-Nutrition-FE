@@ -1,6 +1,7 @@
 import { Circle, CircleCheck } from "lucide-react-native";
 import { ReactNode, useEffect } from "react";
 import { Pressable, View } from "react-native";
+import { useTheme } from "@/hooks/use-theme";
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -21,6 +22,7 @@ export function ActivityLevelBox({
   children,
   onPress,
 }: ActivityLevelBoxProps) {
+  const theme = useTheme();
   const leftBorderWidth = useSharedValue(activated ? 8 : 0);
   const leftBorderStyle = useAnimatedStyle(() => ({
     borderLeftWidth: leftBorderWidth.value,
@@ -43,16 +45,20 @@ export function ActivityLevelBox({
   return (
     <Pressable onPress={onPress}>
       <Animated.View
-        className={`${className ?? ""} w-full flex-row relative rounded-2xl bg-white gap-1 p-4 ${
+        className={`${className ?? ""} w-full flex-row relative rounded-2xl bg-canvas-white gap-1 p-4 ${
           activated ? "border-charcoal-pure" : "border-zinc-200 opacity-70"
         }`}
         style={leftBorderStyle}>
         <View className="flex-1">{children}</View>
         <View className="h-full">
           {activated ? (
-            <CircleCheck size={24} fill={"black"} color={"white"} />
+            <CircleCheck
+              size={24}
+              fill={theme.primarySurface}
+              color={theme.primaryForeground}
+            />
           ) : (
-            <Circle size={24} fill={"#e4e4e7"} strokeWidth={0} />
+            <Circle size={24} fill={theme.border} strokeWidth={0} />
           )}
         </View>
       </Animated.View>

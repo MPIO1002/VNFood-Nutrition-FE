@@ -1,4 +1,3 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { memo, useCallback, useMemo, useState } from "react";
 import { LayoutChangeEvent, View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
@@ -13,6 +12,7 @@ import Svg, { G, Text as SvgText } from "react-native-svg";
 
 import { useVerticalSliderRuler } from "./hooks/useVerticalSliderRuler";
 import { SliderRulerProps } from "./ruler";
+import { useTheme } from "@/hooks/use-theme";
 
 const AnimatedG = Animated.createAnimatedComponent(G);
 
@@ -31,6 +31,7 @@ export const NumberSliderRuler = memo(function NumberSliderRuler({
   onFinishLoading,
   ...props
 }: NumberSliderRulerProps) {
+  const theme = useTheme();
   const [isRulerReady, setIsRulerReady] = useState(false);
   const [currentValue, setCurrentValue] = useState(props.initialValue);
   const internalScreenValue = useSharedValue(props.initialValue);
@@ -140,7 +141,7 @@ export const NumberSliderRuler = memo(function NumberSliderRuler({
                           index * SNAP +
                           numberFontSize / 3
                         }
-                        fill="#737373"
+                        fill={theme.muted}
                         fontFamily="Montserrat_400Regular"
                         fillOpacity={index === currentIndex ? 0 : 1}
                         fontSize={numberFontSize}
@@ -158,7 +159,7 @@ export const NumberSliderRuler = memo(function NumberSliderRuler({
                         <SvgText
                           x={0}
                           y={0}
-                          fill="#171717"
+                          fill={theme.text}
                           fontFamily="Montserrat_600SemiBold"
                           fontSize={activeNumberFontSize}
                           textAnchor="middle">
@@ -170,34 +171,6 @@ export const NumberSliderRuler = memo(function NumberSliderRuler({
                 </Svg>
               </Animated.View>
 
-              <LinearGradient
-                pointerEvents="none"
-                colors={["white", "rgba(255,255,255,0)"]}
-                start={{ x: 0.5, y: 0 }}
-                end={{ x: 0.5, y: 1 }}
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  height: 48,
-                  zIndex: 2,
-                }}
-              />
-              <LinearGradient
-                pointerEvents="none"
-                colors={["rgba(255,255,255,0)", "white"]}
-                start={{ x: 0.5, y: 0 }}
-                end={{ x: 0.5, y: 1 }}
-                style={{
-                  position: "absolute",
-                  right: 0,
-                  left: 0,
-                  bottom: 0,
-                  height: 48,
-                  zIndex: 2,
-                }}
-              />
             </>
           )}
         </View>

@@ -13,11 +13,13 @@ import MetabolismConditionBox from "@/features/health-register/condition/Metabol
 import PregnantConditionBox from "@/features/health-register/condition/PregnantConditionBox";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { Easing, FadeIn, FadeInUp } from "react-native-reanimated";
 
 export default function ConditionCheckScreen() {
   const { startLoading } = useUserHealthInformationContext();
+  const insets = useSafeAreaInsets();
 
   const ANIMATE_DURATION = 400;
   const ANIMATE_DELAY_DURATION = 500;
@@ -53,38 +55,51 @@ export default function ConditionCheckScreen() {
   };
 
   return (
-    <View className="w-full h-full justify-center items-center p-4 gap-10">
+    <View className="flex-1 bg-brand-background">
+      <ScrollView
+        className="flex-1"
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: "center",
+          padding: 16,
+          gap: 40,
+        }}
+        showsVerticalScrollIndicator={false}>
+        <Animated.View
+          className="w-full"
+          entering={FadeIn.duration(ANIMATE_DURATION)
+            .delay(ANIMATE_DELAY_CHAIN_MS(1))
+            .easing(Easing.out(Easing.ease))}>
+          <Text className="font-montserrat-semibold text-lg text-center text-charcoal-pure">
+            Bạn có đang thuộc các trường hợp nào sau đây không ?
+          </Text>
+        </Animated.View>
+        <Animated.View
+          className="w-full flex-row gap-2 flex-wrap justify-center"
+          entering={FadeInUp.duration(ANIMATE_DURATION)
+            .delay(ANIMATE_DELAY_CHAIN_MS(2))
+            .easing(Easing.out(Easing.ease))}>
+          <AthleteConditionBox className="min-w-32 max-w-40" activated />
+          <PregnantConditionBox className="min-w-32 max-w-40" activated />
+          <MetabolismConditionBox className="min-w-32 max-w-40" activated />
+        </Animated.View>
+      </ScrollView>
       <Animated.View
-        className="w-full"
-        entering={FadeIn.duration(ANIMATE_DURATION)
-          .delay(ANIMATE_DELAY_CHAIN_MS(1))
-          .easing(Easing.out(Easing.ease))}>
-        <Text className="font-montserrat-semibold text-lg text-center">
-          Bạn có đang thuộc các trường hợp nào sau đây không ?
-        </Text>
-      </Animated.View>
-      <Animated.View
-        className="w-full flex-row gap-2 flex-wrap justify-center"
-        entering={FadeInUp.duration(ANIMATE_DURATION)
-          .delay(ANIMATE_DELAY_CHAIN_MS(2))
-          .easing(Easing.out(Easing.ease))}>
-        <AthleteConditionBox className="min-w-32 max-w-40" activated />
-        <PregnantConditionBox className="min-w-32 max-w-40" activated />
-        <MetabolismConditionBox className="min-w-32 max-w-40" activated />
-      </Animated.View>
-      <Animated.View
-        className={`w-full gap-5 justify-center ${buttonDisabled && "opacity-60"}`}
+        className={`w-full gap-3 justify-center border-t border-brand-border bg-brand-background px-5 pt-3 ${buttonDisabled && "opacity-60"}`}
+        style={{ paddingBottom: Math.max(insets.bottom, 16) }}
         entering={FadeInUp.duration(ANIMATE_DURATION)
           .delay(ANIMATE_DELAY_CHAIN_MS(3))
           .easing(Easing.out(Easing.ease))}>
         <Pressable
-          className="bg-charcoal-pure rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-70"
+          className="bg-brand-action rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-70"
           disabled={buttonDisabled}
           onPress={() => setIsHavingCondition(true)}>
-          <Text className="font-montserrat-bold text-lg text-white">Có</Text>
+          <Text className="font-montserrat-bold text-lg text-primary-foreground">
+            Có
+          </Text>
         </Pressable>
         <Pressable
-          className="border border-charcoal-pure rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-70"
+          className="border border-brand-action rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-70"
           disabled={buttonDisabled}
           onPress={onNext}>
           <Text className="font-montserrat-bold text-lg text-charcoal-pure">
@@ -93,7 +108,7 @@ export default function ConditionCheckScreen() {
         </Pressable>
       </Animated.View>
       <AlertDialog open={isHavingCondition}>
-        <AlertDialogContent className="bg-white">
+        <AlertDialogContent className="bg-canvas-white">
           <AlertDialogHeader>
             <AlertDialogTitle className="font-montserrat-bold">
               Nếu bạn thuộc trường hợp đặc biệt
@@ -105,7 +120,7 @@ export default function ConditionCheckScreen() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogAction
-              className="bg-black"
+              className="bg-charcoal-action"
               onPress={() => onBackAuthPage()}>
               <Text className="font-montserrat text-white">Quay lại</Text>
             </AlertDialogAction>

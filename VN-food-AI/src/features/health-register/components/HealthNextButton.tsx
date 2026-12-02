@@ -2,6 +2,7 @@ import { useFocusEffect } from "expo-router";
 import { ArrowRightIcon, LockIcon } from "lucide-react-native";
 import { useCallback, useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { useTheme } from "@/hooks/use-theme";
 
 export interface HealthRegisterNextButtonProps {
   onNext: () => void;
@@ -14,6 +15,7 @@ export default function HealthRegisterNextButton({
   title,
   disabled: disabledProp = false,
 }: HealthRegisterNextButtonProps) {
+  const theme = useTheme();
   const [disabled, setDisabled] = useState(false);
   const DISABLE_MS = 1000;
 
@@ -28,13 +30,13 @@ export default function HealthRegisterNextButton({
   return (
     <View className="w-full gap-2.5 mt-3">
       <Pressable
-        className={`w-full bg-charcoal-pure rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-40 ${disabled && "opacity-40"}`}
+        className={`w-full bg-brand-action rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-40 ${disabled && "opacity-40"}`}
         disabled={disabled || disabledProp}
         onPress={onNext}>
-        <Text className="font-montserrat-bold text-[15px] text-white">
+        <Text className="font-montserrat-bold text-[15px] text-primary-foreground">
           {title}
         </Text>
-        <ArrowRightIcon size={18} color="#FFF" />
+        <ArrowRightIcon size={18} color={theme.primaryForeground} />
       </Pressable>
       <View className="w-full flex-row items-center justify-center gap-1.5 pb-1">
         <LockIcon size={12} color={"#9ca3af"} />

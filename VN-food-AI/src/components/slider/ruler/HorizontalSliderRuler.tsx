@@ -1,4 +1,3 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { memo, useCallback, useMemo, useState } from "react";
 import { LayoutChangeEvent, View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
@@ -8,6 +7,7 @@ import Svg, { G, Path, Text as SvgText } from "react-native-svg";
 import { TriangleIcon } from "lucide-react-native";
 import { useHorizontalSliderRuler } from "./hooks/useHorizontalSliderRuler";
 import { SliderRulerProps } from "./ruler";
+import { useTheme } from "@/hooks/use-theme";
 
 const LINE_START_Y_DIFF = 16;
 
@@ -25,6 +25,7 @@ export const HorizontalSliderRuler = memo(function SliderRuler({
   onFinishLoading,
   ...props
 }: HorizontalSliderRulerProps) {
+  const theme = useTheme();
   const [isRulerReady, setIsRulerReady] = useState(false);
   const {
     formatTickValue,
@@ -131,17 +132,17 @@ export const HorizontalSliderRuler = memo(function SliderRuler({
                   <G>
                     <Path
                       d={minorPath}
-                      stroke="#a3a3a3"
+                      stroke={theme.muted}
                       strokeWidth={TICK_WIDTH}
                     />
                     <Path
                       d={mediumPath}
-                      stroke="#a3a3a3"
+                      stroke={theme.muted}
                       strokeWidth={TICK_WIDTH}
                     />
                     <Path
                       d={majorPath}
-                      stroke="#404040"
+                      stroke={theme.text}
                       strokeWidth={TICK_WIDTH}
                     />
                     {majorTicks?.map((index) => {
@@ -151,7 +152,7 @@ export const HorizontalSliderRuler = memo(function SliderRuler({
                           key={index}
                           x={x}
                           y={lineStartY + LINE_START_Y_DIFF * 2}
-                          fill="#404040"
+                          fill={theme.text}
                           fontSize={10}
                           textAnchor="middle">
                           {formatTickValue(index)}
@@ -161,35 +162,6 @@ export const HorizontalSliderRuler = memo(function SliderRuler({
                   </G>
                 </Svg>
               </Animated.View>
-
-              <LinearGradient
-                pointerEvents="none"
-                colors={["white", "rgba(255,255,255,0)"]}
-                start={{ x: 0, y: 0.5 }}
-                end={{ x: 1, y: 0.5 }}
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  top: 0,
-                  bottom: 0,
-                  width: 48,
-                  zIndex: 2,
-                }}
-              />
-              <LinearGradient
-                pointerEvents="none"
-                colors={["rgba(255,255,255,0)", "white"]}
-                start={{ x: 0, y: 0.5 }}
-                end={{ x: 1, y: 0.5 }}
-                style={{
-                  position: "absolute",
-                  right: 0,
-                  top: 0,
-                  bottom: 0,
-                  width: 48,
-                  zIndex: 2,
-                }}
-              />
 
               <View
                 pointerEvents="none"
@@ -201,8 +173,8 @@ export const HorizontalSliderRuler = memo(function SliderRuler({
                 }}>
                 <View className="w-fit rotate-180">
                   <TriangleIcon
-                    fill={"black"}
-                    color={"black"}
+                    fill={theme.primarySurface}
+                    color={theme.primarySurface}
                     size={20}></TriangleIcon>
                 </View>
               </View>

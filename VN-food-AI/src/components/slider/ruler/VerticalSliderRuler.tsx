@@ -1,4 +1,3 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { memo, useCallback, useMemo, useState } from "react";
 import { LayoutChangeEvent, Platform, View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
@@ -9,6 +8,7 @@ import { AnimatedTextInput } from "@/components/animated-components";
 import { Circle } from "lucide-react-native";
 import { useVerticalSliderRuler } from "./hooks/useVerticalSliderRuler";
 import { SliderRulerProps } from "./ruler";
+import { useTheme } from "@/hooks/use-theme";
 
 const LINE_START_X_DIFF = 32;
 const RULER_OFFSET_LEFT = 20;
@@ -29,6 +29,7 @@ export const VerticalSliderRuler = memo(function HeightSliderRuler({
   onFinishLoading,
   ...props
 }: VerticalSliderRulerProps) {
+  const theme = useTheme();
   const majorLineStartX = lineStartX - LINE_START_X_DIFF;
   const minorLineStartX = lineStartX + LINE_START_X_DIFF;
 
@@ -137,7 +138,7 @@ export const VerticalSliderRuler = memo(function HeightSliderRuler({
     <View className="items-center h-full">
       <GestureDetector gesture={pan}>
         <View
-          className="w-full flex-1 bg-gray-100 overflow-hidden relative rounded-xl"
+          className="w-full flex-1 bg-zinc-100 overflow-hidden relative rounded-xl"
           onLayout={handleLayout}>
           {isRulerReady && (
             <>
@@ -154,17 +155,17 @@ export const VerticalSliderRuler = memo(function HeightSliderRuler({
                   <G>
                     <Path
                       d={minorPath}
-                      stroke="#a3a3a3"
+                      stroke={theme.zinc[400]}
                       strokeWidth={TICK_HEIGHT}
                     />
                     <Path
                       d={mediumPath}
-                      stroke="#a3a3a3"
+                      stroke={theme.muted}
                       strokeWidth={TICK_HEIGHT}
                     />
                     <Path
                       d={majorPath}
-                      stroke="black"
+                      stroke={theme.text}
                       strokeWidth={TICK_HEIGHT}
                     />
                     {majorTicks?.map((index) => {
@@ -176,7 +177,7 @@ export const VerticalSliderRuler = memo(function HeightSliderRuler({
                           key={index}
                           x={LABEL_WIDTH + majorLineStartX - LABEL_GAP}
                           y={y + 4}
-                          fill="#404040"
+                          fill={theme.textSecondary}
                           fontSize={10}
                           textAnchor="end">
                           {formatTickValue(index)}
@@ -187,35 +188,6 @@ export const VerticalSliderRuler = memo(function HeightSliderRuler({
                 </Svg>
               </Animated.View>
 
-              <LinearGradient
-                pointerEvents="none"
-                colors={["#e5e7eb", "rgba(255,255,255,0)"]}
-                start={{ x: 0.5, y: 0 }}
-                end={{ x: 0.5, y: 1 }}
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  height: 48,
-                  zIndex: 2,
-                }}
-              />
-              <LinearGradient
-                pointerEvents="none"
-                colors={["rgba(255,255,255,0)", "#e5e7eb"]}
-                start={{ x: 0.5, y: 0 }}
-                end={{ x: 0.5, y: 1 }}
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  height: 48,
-                  zIndex: 2,
-                }}
-              />
-
               <View
                 pointerEvents="none"
                 className="absolute flex-row items-center overflow-visible self-end"
@@ -225,7 +197,7 @@ export const VerticalSliderRuler = memo(function HeightSliderRuler({
                   width: "85%",
                   transform: [{ translateY: "-50%" }],
                 }}>
-                <View className="rounded-xl bg-black px-3 mr-2 h-[30px] justify-center items-center">
+                <View className="rounded-xl bg-charcoal-action px-3 mr-2 h-[30px] justify-center items-center">
                   <AnimatedTextInput
                     editable={false}
                     scrollEnabled={false}
@@ -248,8 +220,8 @@ export const VerticalSliderRuler = memo(function HeightSliderRuler({
                     }}
                   />
                 </View>
-                <View className="h-[3px] flex-1 bg-green-300" />
-                <Circle size={10} color="#86efac" fill="#86efac" />
+                <View className="h-[3px] flex-1 bg-brand-accent" />
+                <Circle size={10} color={theme.primarySurface} fill={theme.primarySurface} />
               </View>
             </>
           )}
