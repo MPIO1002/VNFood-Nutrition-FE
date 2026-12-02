@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { Minus, Plus } from 'lucide-react-native';
 import { MIN_SIZE, MAX_SIZE } from '../constants/containers';
+import { useTheme } from '@/hooks/use-theme';
 
 /* PanResponder stores stable gesture handlers in refs by design. */
 /* eslint-disable react-hooks/refs */
@@ -21,6 +22,7 @@ export function SwipeSlider({
   value: number;
   onChange: (v: number) => void;
 }) {
+  const theme = useTheme();
   const trackRef = useRef<React.ComponentRef<typeof View>>(null);
   const trackWidth = useRef(0);
   const trackPageX = useRef(0);
@@ -69,7 +71,7 @@ export function SwipeSlider({
   const percent = ((value - MIN_SIZE) / (MAX_SIZE - MIN_SIZE)) * 100;
 
   return (
-    <View style={styles.sliderRow}>
+    <View style={[styles.sliderRow, { backgroundColor: theme.backgroundElement }]}>
       <View className="flex-row items-center justify-between mb-1.5">
         <Text className="font-montserrat-semibold text-xs text-zinc-500 uppercase tracking-widest">
           {label}
@@ -80,15 +82,15 @@ export function SwipeSlider({
       <View className="flex-row items-center gap-3">
         <TouchableOpacity
           onPress={() => onChange(Math.max(MIN_SIZE, value - 1))}
-          style={styles.sliderBtn}
+          style={[styles.sliderBtn, { backgroundColor: theme.card }]}
           activeOpacity={0.7}
         >
-          <Minus size={14} color="#18181B" />
+          <Minus size={14} color={theme.text} />
         </TouchableOpacity>
 
         <View
           ref={trackRef}
-          style={styles.trackOuter}
+          style={[styles.trackOuter, { backgroundColor: theme.border }]}
           onLayout={e => {
             trackWidth.current = e.nativeEvent.layout.width;
             trackRef.current?.measure((
@@ -103,16 +105,30 @@ export function SwipeSlider({
           }}
           {...panResponder.panHandlers}
         >
-          <View style={[styles.trackFill, { width: `${percent}%` }]} />
-          <View style={[styles.thumb, { left: `${percent}%` }]} />
+          <View
+            style={[
+              styles.trackFill,
+              { width: `${percent}%`, backgroundColor: theme.primarySurface },
+            ]}
+          />
+          <View
+            style={[
+              styles.thumb,
+              {
+                left: `${percent}%`,
+                borderColor: theme.primarySurface,
+                backgroundColor: theme.card,
+              },
+            ]}
+          />
         </View>
 
         <TouchableOpacity
           onPress={() => onChange(Math.min(MAX_SIZE, value + 1))}
-          style={styles.sliderBtn}
+          style={[styles.sliderBtn, { backgroundColor: theme.card }]}
           activeOpacity={0.7}
         >
-          <Plus size={14} color="#18181B" />
+          <Plus size={14} color={theme.text} />
         </TouchableOpacity>
       </View>
 
@@ -126,7 +142,6 @@ export function SwipeSlider({
 
 const styles = StyleSheet.create({
   sliderRow: {
-    backgroundColor: '#F4F4F5',
     borderRadius: 20,
     padding: 14,
   },
@@ -134,7 +149,6 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#000',
@@ -146,7 +160,6 @@ const styles = StyleSheet.create({
   trackOuter: {
     flex: 1,
     height: 6,
-    backgroundColor: '#E4E4E7',
     borderRadius: 3,
     position: 'relative',
     justifyContent: 'center',
@@ -155,7 +168,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     height: 6,
-    backgroundColor: '#18181B',
     borderRadius: 3,
   },
   thumb: {
@@ -163,9 +175,7 @@ const styles = StyleSheet.create({
     width: 18,
     height: 18,
     borderRadius: 9,
-    backgroundColor: '#FFFFFF',
     borderWidth: 2.5,
-    borderColor: '#18181B',
     marginLeft: -9,
     top: -6,
     shadowColor: '#000',

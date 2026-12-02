@@ -13,6 +13,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
+import { useTheme } from "@/hooks/use-theme";
 
 const AppleIcon = ({ size = 20, color = "#000" }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
@@ -42,11 +43,12 @@ const GoogleIcon = ({ size = 20 }) => (
 );
 
 export default function AuthScreen() {
+  const theme = useTheme();
   const [isLogin, setIsLogin] = useState(false);
 
   return (
     <>
-      <SafeAreaView className="flex-1 bg-[#FDFDFE]" edges={["top", "bottom"]}>
+      <SafeAreaView className="flex-1 bg-surface" edges={["top", "bottom"]}>
         <KeyboardAvoidingView
           style={{ flex: 1 }}
           behavior={Platform.OS === "ios" ? "padding" : undefined}>
@@ -65,13 +67,13 @@ export default function AuthScreen() {
               </View>
               <View className="flex-row items-center gap-3">
                 <View className="flex-row items-center gap-1.5 bg-zinc-100 px-3 py-1.5 rounded-full">
-                  <Globe size={14} color="#52525B" />
+                  <Globe size={14} color={theme.muted} />
                   <Text className="font-montserrat-medium text-xs text-zinc-700">
                     VIE
                   </Text>
-                  <ChevronDown size={14} color="#52525B" />
+                  <ChevronDown size={14} color={theme.muted} />
                 </View>
-                <View className="w-9 h-9 rounded-full bg-charcoal-pure items-center justify-center">
+                <View className="w-9 h-9 rounded-full bg-charcoal-action items-center justify-center">
                   <User size={18} color="#FFF" />
                 </View>
               </View>
@@ -87,8 +89,8 @@ export default function AuthScreen() {
                     style={{ width: "100%", height: "100%" }}
                     contentFit="contain"
                   />
-                  <View className="absolute -bottom-1 -right-1 bg-white rounded-full p-1 shadow-sm border border-zinc-100">
-                    <Sparkles size={14} color="#27272A" />
+                  <View className="absolute -bottom-1 -right-1 bg-canvas-white rounded-full p-1 shadow-sm border border-zinc-100">
+                    <Sparkles size={14} color={theme.text} />
                   </View>
                 </View>
                 <Text className="font-montserrat-bold text-[28px] text-charcoal-pure mb-2">
@@ -100,9 +102,9 @@ export default function AuthScreen() {
               </View>
 
               {/* Tabs */}
-              <View className="flex-row bg-[#F2F1F3] p-1.5 rounded-2xl mb-6">
+              <View className="flex-row bg-surface-container p-1.5 rounded-2xl mb-6">
                 <TouchableOpacity
-                  className={`flex-1 py-3 rounded-xl items-center justify-center ${isLogin ? "bg-charcoal-pure shadow-sm" : "shadow-none"}`}
+                  className={`flex-1 py-3 rounded-xl items-center justify-center ${isLogin ? "bg-charcoal-action shadow-sm" : "shadow-none"}`}
                   onPress={() => setIsLogin(true)}>
                   <Text
                     className={`font-montserrat-medium text-sm ${isLogin ? "text-white" : "text-zinc-500"}`}>
@@ -110,7 +112,7 @@ export default function AuthScreen() {
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  className={`flex-1 py-3 rounded-xl items-center justify-center ${!isLogin ? "bg-charcoal-pure shadow-sm" : "shadow-none"}`}
+                  className={`flex-1 py-3 rounded-xl items-center justify-center ${!isLogin ? "bg-charcoal-action shadow-sm" : "shadow-none"}`}
                   onPress={() => setIsLogin(false)}>
                   <Text
                     className={`font-montserrat-medium text-sm ${!isLogin ? "text-white" : "text-zinc-500"}`}>
@@ -137,13 +139,13 @@ export default function AuthScreen() {
 
               {/* Social Buttons */}
               <View className="flex-row gap-4 mb-8">
-                <TouchableOpacity className="flex-1 flex-row items-center justify-center gap-2.5 h-12 bg-white rounded-xl border border-zinc-100 shadow-sm">
+                <TouchableOpacity className="flex-1 flex-row items-center justify-center gap-2.5 h-12 bg-canvas-white rounded-xl border border-zinc-100 shadow-sm">
                   <AppleIcon size={20} />
                   <Text className="font-montserrat-semibold text-[14px] text-charcoal-pure">
                     Apple ID
                   </Text>
                 </TouchableOpacity>
-                <TouchableOpacity className="flex-1 flex-row items-center justify-center gap-2.5 h-12 bg-white rounded-xl border border-zinc-100 shadow-sm">
+                <TouchableOpacity className="flex-1 flex-row items-center justify-center gap-2.5 h-12 bg-canvas-white rounded-xl border border-zinc-100 shadow-sm">
                   <GoogleIcon size={20} />
                   <Text className="font-montserrat-semibold text-[14px] text-charcoal-pure">
                     Google

@@ -13,6 +13,7 @@ import {
   useDailyMealsQuery,
 } from "@/features/meal";
 import { CalorieRingSkeleton } from "@/features/meal/components/skeleton";
+import { useTheme } from "@/hooks/use-theme";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import {
@@ -60,6 +61,7 @@ const HOW_STEPS = [
 
 // ─── Main Screen ──────────────────────────────────────────────────────────────
 export default function HomeScreen() {
+  const theme = useTheme();
   const router = useRouter();
   const { currentUser } = useAuthContext();
   const dailyMealsQuery = useDailyMealsQuery();
@@ -69,9 +71,9 @@ export default function HomeScreen() {
   const displayName = currentUser?.full_name?.trim() || "bạn";
 
   return (
-    <View className="flex-1 bg-surface">
+    <View className="flex-1 bg-transparent">
       <RefreshableScrollView
-        className="flex-1 bg-surface"
+        className="flex-1 bg-transparent"
         contentContainerStyle={{
           paddingHorizontal: 16,
           paddingTop: 8,
@@ -120,7 +122,7 @@ export default function HomeScreen() {
         )}
 
         {/* Dark Banner */}
-        <View className="rounded-[24px] overflow-hidden bg-charcoal-pure border border-zinc-800 shadow-lg relative">
+        <View className="rounded-[24px] overflow-hidden bg-charcoal-action border border-brand-border shadow-lg relative">
           <Image
             source="https://lh3.googleusercontent.com/aida-public/AB6AXuDyg3hVrZMCHY4qzuuPofJUqtIWaH5Rj9_saw83EvBM3EeiVLE1a_hioeco98LMeJqxw3UpnLSdzIzB4Y9Qcgxr0uFQ_w0PPsc2vOwAuHAIL6ftQnk2IBI8wZVkE2fgPsYFL81iPRl97T6V3At8hzK2qHdisX7ea8TDw8Hy17LcmSDc5FNOsC2ox4amdoOlPBfaDCkQj5ZBmMBehQ_5S-5YIv1bejGuh0dUsdD-hMEJr0SzGrPINkF8xw"
             style={{
@@ -132,7 +134,7 @@ export default function HomeScreen() {
             }}
             contentFit="cover"
           />
-          <View className="absolute top-0 left-0 right-0 bottom-0 bg-zinc-950/70" />
+          <View className="absolute top-0 left-0 right-0 bottom-0 bg-brand-hero-overlay/70" />
           <View className="p-5 z-10">
             <View className="flex-row items-center gap-1.5 self-start px-3 py-1.5 rounded-full bg-white/10 border border-white/15 mb-3">
               <Sparkles size={12} color="#E4E4E7" />
@@ -143,11 +145,11 @@ export default function HomeScreen() {
             <Text className="font-montserrat-bold text-base text-white tracking-tight mb-1.5 leading-6">
               Nhận diện tức thì các món ăn Việt
             </Text>
-            <Text className="font-montserrat text-[13px] text-zinc-300 leading-5 mb-3">
+            <Text className="font-montserrat text-[13px] text-white/80 leading-5 mb-3">
               Thuật toán nội suy thể tích ước lượng khối lượng món ăn tự động.
             </Text>
             <View className="self-start px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
-              <Text className="font-montserrat-medium text-xs text-zinc-200">
+              <Text className="font-montserrat-medium text-xs text-white/90">
                 Ước tính các chất dinh dưỡng của món ăn
               </Text>
             </View>
@@ -156,12 +158,12 @@ export default function HomeScreen() {
 
         {/* Snap CTA */}
         <PressScale onPress={() => router.push("/scan")}>
-          <View className="rounded-2xl bg-charcoal-pure border border-zinc-700 shadow-xl h-14 flex-row items-center justify-center gap-2.5 px-6">
-            <Camera size={24} color="#FFFFFF" />
-            <Text className="font-montserrat-bold text-base text-white tracking-tight flex-1 text-center">
+          <View className="rounded-2xl bg-brand-action border border-charcoal-surface h-14 flex-row items-center justify-center gap-2.5 px-6">
+            <Camera size={24} color={theme.primaryForeground} />
+            <Text className="font-montserrat-bold text-base text-primary-foreground tracking-tight flex-1 text-center">
               Quét bữa ăn ngay
             </Text>
-            <ArrowRight size={20} color="#FFFFFF" />
+            <ArrowRight size={20} color={theme.primaryForeground} />
           </View>
         </PressScale>
 
@@ -197,7 +199,7 @@ export default function HomeScreen() {
                   className="w-[240px] p-4 rounded-2xl bg-canvas-white border border-border-hairline justify-between shadow-sm">
                   <View>
                     <View className="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-200/80 items-center justify-center mb-3">
-                      <Icon size={22} color="#18181B" />
+                      <Icon size={22} color={theme.text} />
                     </View>
                     <View className="self-start px-2 py-0.5 rounded bg-zinc-100 mb-1.5">
                       <Text className="font-montserrat-bold text-[10px] text-zinc-600">
@@ -215,7 +217,7 @@ export default function HomeScreen() {
                     <Text className="font-montserrat-semibold text-[11px] text-charcoal-pure">
                       {footerLabel}
                     </Text>
-                    <FooterIcon size={14} color="#18181B" />
+                    <FooterIcon size={14} color={theme.text} />
                   </View>
                 </View>
               ),

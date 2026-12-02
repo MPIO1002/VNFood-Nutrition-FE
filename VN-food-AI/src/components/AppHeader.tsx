@@ -3,6 +3,7 @@ import { Bell, LogOut, Settings, UserRoundIcon } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useTheme } from "@/hooks/use-theme";
 
 type AppHeaderProps = {
   pageTitle: string;
@@ -19,6 +20,7 @@ export function AppHeader({
   onSettingsPress,
   onLogoutPress,
 }: AppHeaderProps) {
+  const theme = useTheme();
   const hasMenu = Boolean(onSettingsPress || onLogoutPress);
   const [menuOpen, setMenuOpen] = useState(false);
   return (
@@ -45,10 +47,10 @@ export function AppHeader({
           <Pressable
             className="h-10 w-10 items-center justify-center rounded-full"
             accessibilityLabel="Thông báo">
-            <Bell size={22} color="#52525B" />
+            <Bell size={22} color={theme.muted} />
           </Pressable>
           <Pressable
-            className="h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-blue-100"
+            className="h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-brand-background"
             accessibilityLabel="Mở tài khoản"
             onPress={() => {
               if (hasMenu) setMenuOpen((open) => !open);
@@ -62,25 +64,28 @@ export function AppHeader({
               />
             ) : (
               <View className="h-full w-full items-center justify-center rounded-full bg-zinc-300">
-                <UserRoundIcon size={20} color={"#71717A"} />
+                <UserRoundIcon size={20} color={theme.muted} />
               </View>
             )}
           </Pressable>
         </View>
         {hasMenu && menuOpen && (
           <View
-            className="absolute right-4 top-[58px] w-44 rounded-2xl border border-zinc-100 bg-white p-1.5"
+            className="absolute right-4 top-[58px] w-44 rounded-2xl border border-zinc-100 bg-canvas-white p-1.5"
             style={{
               elevation: 8,
-              shadowColor: "#18181B",
+              shadowColor: theme.text,
               shadowOffset: { width: 0, height: 4 },
               shadowOpacity: 0.12,
               shadowRadius: 12,
             }}>
             <Pressable
               className="flex-row items-center gap-3 rounded-xl px-3 py-3"
-              onPress={onSettingsPress}>
-              <Settings size={17} color="#52525B" />
+              onPress={() => {
+                setMenuOpen(false);
+                onSettingsPress?.();
+              }}>
+              <Settings size={17} color={theme.muted} />
               <Text className="font-montserrat-medium text-sm text-charcoal-pure">
                 Cài đặt
               </Text>

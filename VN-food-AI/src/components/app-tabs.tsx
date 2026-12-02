@@ -3,8 +3,10 @@ import { View, Text, Pressable, Platform } from 'react-native';
 import { Book, TrendingUp, ScanText, UtensilsCrossed, UserCircle } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PressScale } from './PressScale';
+import { useTheme } from '@/hooks/use-theme';
 
 function CustomTabBar({ state, descriptors, navigation }: any) {
+  const theme = useTheme();
   const insets = useSafeAreaInsets();
   
   const currentRouteName = state.routes[state.index]?.name;
@@ -12,7 +14,7 @@ function CustomTabBar({ state, descriptors, navigation }: any) {
 
   return (
     <View 
-      className="absolute bottom-0 w-full flex-row bg-white border-t border-zinc-200 shadow-sm"
+      className="absolute bottom-0 w-full flex-row bg-canvas-white border-t border-zinc-200 shadow-sm"
       style={{
         paddingBottom: Platform.OS === 'ios' ? Math.max(insets.bottom, 12) : 12,
         paddingTop: 12,
@@ -58,7 +60,7 @@ function CustomTabBar({ state, descriptors, navigation }: any) {
           label = 'Cá nhân';
         }
 
-        const color = isFocused ? '#18181B' : '#71717A';
+        const color = isFocused ? theme.primarySurface : theme.muted;
 
         // Special FAB layout for scan tab
         if (route.name === 'scan') {
@@ -70,9 +72,9 @@ function CustomTabBar({ state, descriptors, navigation }: any) {
               >
                 <View className="items-center -mt-8">
                   <View 
-                    className="w-[60px] h-[60px] rounded-full bg-charcoal-pure items-center justify-center border-4 border-canvas-white shadow-lg"
+                    className="w-[60px] h-[60px] rounded-full bg-charcoal-action items-center justify-center border-4 border-canvas-white shadow-lg"
                     style={{
-                      shadowColor: '#18181B',
+                      shadowColor: theme.text,
                       shadowOffset: { width: 0, height: 4 },
                       shadowOpacity: 0.15,
                       shadowRadius: 12,

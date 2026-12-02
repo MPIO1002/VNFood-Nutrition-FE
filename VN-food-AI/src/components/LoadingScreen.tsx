@@ -59,7 +59,7 @@ export default function LoadingScreen({ show = false }: { show?: boolean }) {
   return (
     show && (
       <Portal name="loading-screen">
-        <View className="w-full h-full justify-center items-center bg-white relative">
+        <View className="w-full h-full justify-center items-center bg-brand-background relative">
           <View className="absolute inset-0 justify-center items-center z-10">
             <View className="w-24 h-24">
               <Image
@@ -70,7 +70,7 @@ export default function LoadingScreen({ show = false }: { show?: boolean }) {
             </View>
           </View>
           <Animated.View
-            className="rounded-3xl w-24 h-24 bg-black"
+            className="rounded-3xl w-24 h-24 bg-charcoal-action"
             style={circleStyle}
           />
         </View>
