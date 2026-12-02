@@ -2,7 +2,6 @@ import { mapAnalyzeResponse } from "@/features/analyzer/mapping/analyzeMapper";
 import {
   AnalyzeRequestInput,
   AnalyzeRequestSchema,
-  AnalyzeResponseSchema,
 } from "@/features/analyzer/validation/analyzeSchema";
 import { MIME_BY_EXT } from "@/types/image";
 import { useQueryClient } from "@tanstack/react-query";
@@ -80,7 +79,7 @@ export const useAnalyzer = () => {
     };
 
     // 3) Gọi generated mutation (kèm signal abort có thể thêm ở bước sau)
-    const raw = await analyzeMutation.mutateAsync({
+    const response = await analyzeMutation.mutateAsync({
       data: {
         image: file as unknown as Blob,
         container_type: parsed.data.containerType,
@@ -88,16 +87,7 @@ export const useAnalyzer = () => {
       },
     });
 
-    // 4) Validate + map response
-    const validated = AnalyzeResponseSchema.safeParse(raw);
-    if (!validated.success) {
-      throw new AnalyzerResponseError(
-        validated.error.issues[0]?.message || "Phản hồi API không hợp lệ",
-        validated.error.issues,
-      );
-    }
-
-    const result = mapAnalyzeResponse(validated.data);
+    const result = mapAnalyzeResponse(response);
     queryClient.invalidateQueries({
       queryKey: analyzerQueryKeys.result(keyOf(parsed.data)),
     });
