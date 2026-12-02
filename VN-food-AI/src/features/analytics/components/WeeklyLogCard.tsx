@@ -1,5 +1,6 @@
 import { CalendarCheck, Flame, Utensils } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { useTheme } from "@/hooks/use-theme";
 import type { AnalyticsMetrics } from "../hooks/useAnalytics";
 import type { AnalyticsPeriod } from "../utils/date-range";
 
@@ -44,6 +45,7 @@ export function WeeklyLogCard({
   period: AnalyticsPeriod;
   metrics: AnalyticsMetrics;
 }) {
+  const theme = useTheme();
   const periodLabel = period === "week" ? "tuần" : "tháng";
 
   return (
@@ -64,7 +66,7 @@ export function WeeklyLogCard({
           value={numberFormat.format(metrics.mealCount)}
           label="Bữa ăn"
           detail="đã ghi nhận"
-          color="#52525B"
+          color={theme.text}
         />
         <View className="w-px bg-zinc-100" />
         <LogStat
@@ -72,7 +74,7 @@ export function WeeklyLogCard({
           value={`${metrics.daysLogged}/${metrics.daysInPeriod}`}
           label="Ngày log"
           detail="ngày có bữa ăn"
-          color="#059669"
+          color={theme.macroProtein}
         />
         <View className="w-px bg-zinc-100" />
         <LogStat
@@ -80,7 +82,7 @@ export function WeeklyLogCard({
           value={numberFormat.format(metrics.averageDailyCalories)}
           label="TB / ngày"
           detail="kcal mỗi ngày"
-          color="#F59E0B"
+          color={theme.accent}
         />
       </View>
     </View>

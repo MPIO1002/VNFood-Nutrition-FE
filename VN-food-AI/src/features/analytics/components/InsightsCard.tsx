@@ -1,5 +1,6 @@
 import { Lightbulb, Sparkles } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { useTheme } from "@/hooks/use-theme";
 import type { AnalyticsMetrics } from "../hooks/useAnalytics";
 import type { AnalyticsPeriod } from "../utils/date-range";
 
@@ -15,6 +16,7 @@ export function InsightsCard({
   period: AnalyticsPeriod;
   metrics: AnalyticsMetrics;
 }) {
+  const theme = useTheme();
   const periodLabel = period === "week" ? "tuần" : "tháng";
   const goalDifference =
     metrics.targetCalories === null
@@ -27,17 +29,17 @@ export function InsightsCard({
       : null);
 
   return (
-    <View className="rounded-[24px] border border-border-hairline bg-canvas-white p-5">
+    <View className="rounded-[24px] border border-brand-border bg-canvas-white p-5">
       <View className="flex-row items-center justify-between">
         <View className="flex-row items-center gap-3">
-          <Lightbulb size={22} color="#059669" />
+          <Lightbulb size={22} color={theme.primarySurface} />
           <Text className="font-montserrat-bold text-base text-charcoal-pure">
             Nhận xét
           </Text>
         </View>
-        <Sparkles size={22} color="#F59E0B" />
+        <Sparkles size={22} color={theme.accent} />
       </View>
-      <View className="mt-4 rounded-2xl border border-zinc-100 bg-zinc-50 p-4">
+      <View className="mt-4 rounded-2xl border border-brand-border bg-brand-background p-4">
         <Text className="font-montserrat text-sm leading-6 text-zinc-500">
           {metrics.targetCalories === null
             ? `Trong ${periodLabel}, bạn đã ghi nhận `
@@ -71,7 +73,7 @@ export function InsightsCard({
             </>
           )}
         </Text>
-        <View className="my-3 h-px bg-zinc-200" />
+        <View className="my-3 h-px bg-brand-border" />
         <Text className="font-montserrat text-sm leading-6 text-zinc-500">
           Nhật ký có dữ liệu trong{" "}
           <Text className="font-montserrat-bold text-charcoal-pure">

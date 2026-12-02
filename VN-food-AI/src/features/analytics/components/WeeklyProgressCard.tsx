@@ -1,4 +1,5 @@
 import { Award, Flag, Flame, Gauge } from "lucide-react-native";
+import { useTheme } from "@/hooks/use-theme";
 import { useEffect } from "react";
 import { Text, View } from "react-native";
 import Animated, {
@@ -22,7 +23,7 @@ function StatColumn({
   suffix,
   color,
   detail,
-  detailColor = "text-emerald-600",
+  detailColor,
 }: {
   icon: typeof Flame;
   label: string;
@@ -32,6 +33,7 @@ function StatColumn({
   detail: string;
   detailColor?: string;
 }) {
+  const theme = useTheme();
   return (
     <View className="flex-1">
       <View className="mb-2 flex-row items-center gap-2">
@@ -46,7 +48,9 @@ function StatColumn({
           {suffix}
         </Text>
       </View>
-      <Text className={`mt-1 font-montserrat text-[11px] ${detailColor}`}>
+      <Text
+        className="mt-1 font-montserrat text-[11px]"
+        style={{ color: detailColor ?? theme.muted }}>
         {detail}
       </Text>
     </View>
@@ -60,6 +64,7 @@ export function WeeklyProgressCard({
   period: AnalyticsPeriod;
   metrics: AnalyticsMetrics;
 }) {
+  const theme = useTheme();
   const progressPercent =
     metrics.adherencePercent ??
     (metrics.targetCalories && metrics.targetCalories > 0
@@ -94,7 +99,7 @@ export function WeeklyProgressCard({
     <View className="rounded-[24px] border border-border-hairline bg-canvas-white p-5">
       <View className="flex-row items-start justify-between">
         <View className="flex-row items-center gap-2">
-          <Gauge size={22} color="#059669" />
+          <Gauge size={22} color={theme.primarySurface} />
           <View>
             <Text className="font-montserrat-semibold text-xs uppercase tracking-wider text-zinc-400">
               Tiến độ dinh dưỡng
@@ -104,9 +109,9 @@ export function WeeklyProgressCard({
             </Text>
           </View>
         </View>
-        <View className="flex-row items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-2">
-          <Award size={15} color="#059669" />
-          <Text className="font-montserrat-bold text-xs text-emerald-600">
+        <View className="flex-row items-center gap-1 rounded-full border border-brand-border bg-brand-background px-3 py-2">
+          <Award size={15} color={theme.primarySurface} />
+          <Text className="font-montserrat-bold text-xs text-brand-accent">
             {status}
           </Text>
         </View>
@@ -120,22 +125,22 @@ export function WeeklyProgressCard({
           <Text className="mt-1 font-montserrat-bold text-4xl text-charcoal-pure">
             {progressPercent === null ? "—" : percentFormat.format(progressPercent)}
             {progressPercent !== null && (
-              <Text className="text-2xl text-emerald-500">%</Text>
+              <Text className="text-2xl text-brand-accent">%</Text>
             )}
           </Text>
         </View>
-        <View className="max-w-[46%] rounded-full border border-emerald-200 bg-emerald-50 px-3 py-2">
-          <Text className="font-montserrat-semibold text-xs text-emerald-600" numberOfLines={1}>
+        <View className="max-w-[46%] rounded-full border border-brand-border bg-brand-background px-3 py-2">
+          <Text className="font-montserrat-semibold text-xs text-brand-accent" numberOfLines={1}>
             {status}
           </Text>
         </View>
       </View>
 
-      <View className="mt-4 h-6 overflow-hidden rounded-full bg-zinc-100 p-1">
+      <View className="mt-4 h-6 overflow-hidden rounded-full bg-brand-border p-1">
         <Animated.View
-          className="h-full rounded-full bg-emerald-500"
+          className="h-full rounded-full bg-brand-accent"
           style={animatedProgressStyle}>
-          <View className="absolute right-0 h-4 w-4 rounded-full border-4 border-white bg-emerald-600" />
+          <View className="absolute right-0 h-4 w-4 rounded-full border-4 border-canvas-white bg-brand-accent" />
         </Animated.View>
       </View>
       <View className="mt-2 flex-row justify-between">
@@ -146,14 +151,14 @@ export function WeeklyProgressCard({
         ))}
       </View>
 
-      <View className="my-5 h-px bg-zinc-100" />
+      <View className="my-5 h-px bg-brand-border" />
       <View className="flex-row">
         <StatColumn
           icon={Flame}
           label="Tổng nạp"
           value={numberFormat.format(metrics.totalCalories)}
           suffix="kcal"
-          color="#F59E0B"
+          color={theme.accent}
           detail={
             difference === null
               ? "Chưa có mục tiêu"
@@ -164,12 +169,10 @@ export function WeeklyProgressCard({
                   : `Còn ${numberFormat.format(difference)} kcal`
           }
           detailColor={
-            difference !== null && difference < 0
-              ? "text-amber-600"
-              : undefined
+            difference !== null && difference < 0 ? theme.primarySurface : undefined
           }
         />
-        <View className="mx-4 w-px bg-zinc-100" />
+        <View className="mx-4 w-px bg-brand-border" />
         <StatColumn
           icon={Flag}
           label={`Mục tiêu ${periodLabel}`}
@@ -179,7 +182,7 @@ export function WeeklyProgressCard({
               : numberFormat.format(metrics.targetCalories)
           }
           suffix="kcal"
-          color="#2563EB"
+          color={theme.primarySurface}
           detail={
             metrics.targetCalories === null
               ? "Cập nhật hồ sơ để đặt mục tiêu"

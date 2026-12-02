@@ -17,7 +17,7 @@ export function PeriodToggle({
             key={value}
             accessibilityRole="button"
             accessibilityState={{ selected }}
-            className={`rounded-full px-5 py-2 ${selected ? "bg-charcoal-pure" : ""}`}
+            className={`rounded-full px-5 py-2 ${selected ? "bg-charcoal-action" : ""}`}
             onPress={() => onChange(value)}>
             <Text
               className={`font-montserrat-semibold text-xs ${selected ? "font-montserrat-bold text-white" : "text-zinc-500"}`}>

@@ -1,5 +1,6 @@
 import { CircleDot, Droplets, Dumbbell, Wheat } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { useTheme } from "@/hooks/use-theme";
 import type { AnalyticsMetrics } from "../hooks/useAnalytics";
 import type { AnalyticsPeriod } from "../utils/date-range";
 
@@ -12,23 +13,24 @@ export function MacroDistributionCard({
   period: AnalyticsPeriod;
   metrics: AnalyticsMetrics;
 }) {
+  const theme = useTheme();
   const macros = [
     {
       label: "Chất đạm (Protein)",
       grams: metrics.totalProteinGrams,
-      color: "#2563EB",
+      color: theme.macroProtein,
       Icon: Dumbbell,
     },
     {
       label: "Tinh bột (Carb)",
       grams: metrics.totalCarbGrams,
-      color: "#F59E0B",
+      color: theme.macroCarbs,
       Icon: Wheat,
     },
     {
       label: "Chất béo (Fat)",
       grams: metrics.totalFatGrams,
-      color: "#F43F5E",
+      color: theme.macroFat,
       Icon: Droplets,
     },
   ];
@@ -38,7 +40,7 @@ export function MacroDistributionCard({
     <View className="rounded-[24px] border border-border-hairline bg-canvas-white p-5">
       <View className="flex-row items-center justify-between">
         <View className="flex-row items-center gap-2">
-          <CircleDot size={22} color="#18181B" />
+          <CircleDot size={22} color={theme.text} />
           <View>
             <Text className="font-montserrat-bold text-base text-charcoal-pure">
               Phân bố dinh dưỡng
