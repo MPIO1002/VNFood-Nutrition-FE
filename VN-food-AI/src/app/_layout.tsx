@@ -8,16 +8,17 @@ import {
   useFonts,
 } from "@expo-google-fonts/montserrat";
 import { PortalHost } from "@rn-primitives/portal";
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
+import { DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
-import { Appearance, LogBox, useColorScheme } from "react-native";
+import { useEffect, useMemo, useState } from "react";
+import { LogBox } from "react-native";
 
 import LoadingScreen from "@/components/LoadingScreen";
 import { AuthProvider, useAuthContext } from "@/features/auth";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { AppThemeProvider, useAppTheme } from "@/providers/AppThemeProvider";
 
 // REMINDER: Kill this if u want log show on u app
 LogBox.ignoreAllLogs();
@@ -54,11 +55,6 @@ const AppScreens = () => {
 };
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
-  //REMINDER: Force light mode for testing, remember to remove in the fututre
-  Appearance.setColorScheme("light");
-
   const [fontsLoaded] = useFonts({
     Montserrat_400Regular,
     Montserrat_500Medium,
@@ -66,27 +62,53 @@ export default function RootLayout() {
     Montserrat_700Bold,
   });
 
-  useEffect(() => {
-    if (fontsLoaded) {
-      SplashScreen.hideAsync();
-    }
-  }, [fontsLoaded]);
-
   if (!fontsLoaded) return null;
 
-  const queryClient = new QueryClient();
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <QueryClientProvider client={queryClient}>
-        <AuthProvider>
-          <ThemeProvider
-            value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-            <StatusBar style="auto"></StatusBar>
-            <AppScreens />
-            <PortalHost />
-          </ThemeProvider>
-        </AuthProvider>
-      </QueryClientProvider>
+      <AppThemeProvider>
+        <AppProviders />
+      </AppThemeProvider>
     </GestureHandlerRootView>
+  );
+}
+
+function AppProviders() {
+  const { colors, isReady, themeId } = useAppTheme();
+  const [queryClient] = useState(() => new QueryClient());
+  const navigationTheme = useMemo(
+    () => ({
+      ...DefaultTheme,
+      colors: {
+        ...DefaultTheme.colors,
+        primary: colors.accent,
+        background: colors.background,
+        card: colors.card,
+        text: colors.text,
+        border: colors.border,
+        notification: colors.macroFat,
+      },
+    }),
+    [colors],
+  );
+
+  useEffect(() => {
+    if (isReady) {
+      void SplashScreen.hideAsync().catch((error) => {
+        console.error("Unable to hide the splash screen.", error);
+      });
+    }
+  }, [isReady]);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <ThemeProvider value={navigationTheme}>
+          <StatusBar style={themeId === "dark" ? "light" : "dark"} />
+          <AppScreens />
+          <PortalHost />
+        </ThemeProvider>
+      </AuthProvider>
+    </QueryClientProvider>
   );
 }
