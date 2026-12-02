@@ -25,8 +25,10 @@ import {
   View,
 } from "react-native";
 import { PasswordStrengthUI, useRegisterForm } from "./hooks/useRegisterForm";
+import { useTheme } from "@/hooks/use-theme";
 
 export default function RegisterForm() {
+  const theme = useTheme();
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<ErrorType<HTTPValidationError> | null>(
     null,
@@ -70,13 +72,13 @@ export default function RegisterForm() {
   return (
     <View>
       <FormProvider {...form}>
-        <View className="bg-white rounded-[24px] p-5 shadow-sm border border-zinc-100 mb-6">
+        <View className="bg-canvas-white rounded-[24px] p-5 shadow-sm border border-zinc-100 mb-6">
           <View className="mb-4">
             <Text className="font-montserrat-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
               Họ và tên
             </Text>
-            <View className="flex-row items-center bg-[#F6F5F6] rounded-xl px-4 h-12">
-              <User size={18} color="#A1A1AA" />
+            <View className="flex-row items-center bg-zinc-100 rounded-xl px-4 h-12">
+              <User size={18} color={theme.muted} />
               <Controller
                 name="full_name"
                 render={({ field }) => (
@@ -84,7 +86,7 @@ export default function RegisterForm() {
                     className="flex-1 ml-3 font-montserrat text-[14px] text-charcoal-pure"
                     placeholder="Calo Việt"
                     maxLength={320}
-                    placeholderTextColor="#A1A1AA"
+                    placeholderTextColor={theme.muted}
                     value={field.value}
                     onChangeText={field.onChange}
                     autoCapitalize="none"
@@ -100,15 +102,15 @@ export default function RegisterForm() {
             <Text className="font-montserrat-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
               Địa chỉ Email
             </Text>
-            <View className="flex-row items-center bg-[#F6F5F6] rounded-xl px-4 h-12">
-              <Mail size={18} color="#A1A1AA" />
+            <View className="flex-row items-center bg-zinc-100 rounded-xl px-4 h-12">
+              <Mail size={18} color={theme.muted} />
               <Controller
                 name="email"
                 render={({ field }) => (
                   <TextInput
                     className="flex-1 ml-3 font-montserrat text-[14px] text-charcoal-pure"
                     placeholder="caloviet@example.com"
-                    placeholderTextColor="#A1A1AA"
+                    placeholderTextColor={theme.muted}
                     keyboardType="email-address"
                     maxLength={320}
                     autoCapitalize="none"
@@ -127,15 +129,15 @@ export default function RegisterForm() {
             <Text className="font-montserrat-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
               Mật khẩu
             </Text>
-            <View className="flex-row items-center bg-[#F6F5F6] rounded-xl px-4 h-12">
-              <Lock size={18} color="#A1A1AA" />
+            <View className="flex-row items-center bg-zinc-100 rounded-xl px-4 h-12">
+              <Lock size={18} color={theme.muted} />
               <Controller
                 name="password"
                 render={({ field }) => (
                   <TextInput
                     className="flex-1 ml-3 font-montserrat text-[14px] text-charcoal-pure"
                     placeholder="Tối thiểu 8 ký tự"
-                    placeholderTextColor="#A1A1AA"
+                    placeholderTextColor={theme.muted}
                     maxLength={128}
                     secureTextEntry={!showPassword}
                     value={field.value}
@@ -148,9 +150,9 @@ export default function RegisterForm() {
               />
               <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
                 {showPassword ? (
-                  <Eye size={18} color="#71717A" />
+                  <Eye size={18} color={theme.muted} />
                 ) : (
-                  <EyeOff size={18} color="#71717A" />
+                  <EyeOff size={18} color={theme.muted} />
                 )}
               </TouchableOpacity>
             </View>
@@ -185,15 +187,15 @@ export default function RegisterForm() {
             <Text className="font-montserrat-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
               Xác nhận mật khẩu
             </Text>
-            <View className="flex-row items-center bg-[#F6F5F6] rounded-xl px-4 h-12">
-              <Lock size={18} color="#A1A1AA" />
+            <View className="flex-row items-center bg-zinc-100 rounded-xl px-4 h-12">
+              <Lock size={18} color={theme.muted} />
               <Controller
                 name="confirmPassword"
                 render={({ field }) => (
                   <TextInput
                     className="flex-1 ml-3 font-montserrat text-[14px] text-charcoal-pure"
                     placeholder="Nhập lại mật khẩu"
-                    placeholderTextColor="#A1A1AA"
+                    placeholderTextColor={theme.muted}
                     maxLength={128}
                     secureTextEntry={!showConfirmPassword}
                     value={field.value}
@@ -204,9 +206,9 @@ export default function RegisterForm() {
               <TouchableOpacity
                 onPress={() => setShowConfirmPassword(!showConfirmPassword)}>
                 {showConfirmPassword ? (
-                  <Eye size={18} color="#71717A" />
+                  <Eye size={18} color={theme.muted} />
                 ) : (
-                  <EyeOff size={18} color="#71717A" />
+                  <EyeOff size={18} color={theme.muted} />
                 )}
               </TouchableOpacity>
             </View>
@@ -250,25 +252,25 @@ export default function RegisterForm() {
           )}
 
           <TouchableOpacity
-            className="bg-charcoal-pure rounded-xl h-14 flex-row items-center justify-center gap-2"
+            className="bg-brand-action rounded-xl h-14 flex-row items-center justify-center gap-2"
             disabled={isSubmitting}
             activeOpacity={0.8}
             onPress={() => form.handleSubmit(onSubmit)()}>
             {isSubmitting ? (
-              <ActivityIndicator size="small" color="#FFF" />
+              <ActivityIndicator size="small" color={theme.primaryForeground} />
             ) : (
               <>
-                <Text className="font-montserrat-bold text-[15px] text-white">
+                <Text className="font-montserrat-bold text-[15px] text-primary-foreground">
                   Tạo tài khoản mới
                 </Text>
-                <ArrowRight size={18} color="#FFF" />
+                <ArrowRight size={18} color={theme.primaryForeground} />
               </>
             )}
           </TouchableOpacity>
         </View>
       </FormProvider>
       <AlertDialog open={!!error}>
-        <AlertDialogContent className="bg-white">
+        <AlertDialogContent className="bg-canvas-white">
           <AlertDialogHeader>
             <AlertDialogTitle className="font-montserrat-bold">
               Đăng ký không thành công
