@@ -28,8 +28,8 @@ function Dots({ count, active }: { count: number; active: number }) {
           key={i}
           className={
             i === active
-              ? "h-1.5 w-[18px] rounded-full bg-neutral-800"
-              : "h-1.5 w-1.5 rounded-full bg-neutral-300"
+              ? "h-1.5 w-[18px] rounded-full bg-brand-accent"
+              : "h-1.5 w-1.5 rounded-full bg-brand-border"
           }
         />
       ))}

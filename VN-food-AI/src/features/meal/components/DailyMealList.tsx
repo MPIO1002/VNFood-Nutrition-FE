@@ -49,18 +49,18 @@ function MealCard({ meal }: { meal: MealResponse }) {
           {formatMealType(meal.meal_type)} • {formatQuantity(meal.quantity)} phần
         </Text>
         <View className="mt-2 flex-row gap-1.5">
-          <View className="rounded border border-slate-300 bg-slate-100 px-2 py-0.5">
-            <Text className="font-montserrat-bold text-[10px] text-slate-700">
+          <View className="rounded border border-brand-border bg-brand-background px-2 py-0.5">
+            <Text className="font-montserrat-bold text-[10px] text-macro-protein">
               P: {Math.round(meal.protein_g ?? 0)}g
             </Text>
           </View>
-          <View className="rounded border border-amber-200 bg-amber-50 px-2 py-0.5">
-            <Text className="font-montserrat-bold text-[10px] text-amber-800">
+          <View className="rounded border border-brand-border bg-brand-background px-2 py-0.5">
+            <Text className="font-montserrat-bold text-[10px] text-macro-carbs">
               C: {Math.round(meal.carb_g ?? 0)}g
             </Text>
           </View>
-          <View className="rounded border border-rose-200 bg-rose-50 px-2 py-0.5">
-            <Text className="font-montserrat-bold text-[10px] text-rose-800">
+          <View className="rounded border border-brand-border bg-brand-background px-2 py-0.5">
+            <Text className="font-montserrat-bold text-[10px] text-macro-fat">
               F: {Math.round(meal.fat_g ?? 0)}g
             </Text>
           </View>

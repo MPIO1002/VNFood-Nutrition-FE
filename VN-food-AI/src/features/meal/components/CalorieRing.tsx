@@ -1,4 +1,5 @@
 import { PressScale } from "@/components/PressScale";
+import { useTheme } from "@/hooks/use-theme";
 import { ChevronRight, Flame, Utensils } from "lucide-react-native";
 import { useEffect } from "react";
 import { Text, View } from "react-native";
@@ -41,6 +42,7 @@ export function CalorieRing({
   className,
   animationKey,
 }: CalorieRingProps) {
+  const theme = useTheme();
   const remaining = goal - consumed;
   const RING_R = 82;
   const RING_STROKE = 15;
@@ -82,37 +84,41 @@ export function CalorieRing({
         </PressScale>
       </View>
 
-      <View className="items-center justify-center my-2 relative">
-        <Svg width={200} height={200} viewBox="0 0 200 200" style={{ transform: [{ rotate: '-90deg' }] }}>
-          <Circle cx={100} cy={100} r={RING_R} fill="none" stroke="#F4F4F5" strokeWidth={RING_STROKE} />
-          <AnimatedCircle
-            cx={100}
-            cy={100}
-            r={RING_R}
-            fill="none"
-            stroke="#18181B"
-            strokeWidth={RING_STROKE}
-            strokeDasharray={CIRCUMFERENCE}
-            strokeLinecap="round"
-            animatedProps={animatedCircleProps}
-          />
-        </Svg>
-        <View className="absolute items-center justify-center pointer-events-none">
-          <Text className="font-montserrat-semibold text-xs text-zinc-500 tracking-[0.5px] uppercase mb-0.5">Còn lại</Text>
-          <View className="flex-row items-baseline mb-1">
-            <Text className="font-montserrat-bold text-[34px] text-charcoal-pure tracking-[-1px]">{remaining.toLocaleString()}</Text>
-            <Text className="font-montserrat-semibold text-[14px] text-zinc-500 ml-1">kcal</Text>
+      <View className="my-2 items-center">
+        <View className="relative h-[200px] w-[200px] items-center justify-center">
+          <Svg width={200} height={200} viewBox="0 0 200 200" style={{ transform: [{ rotate: '-90deg' }] }}>
+            <Circle cx={100} cy={100} r={RING_R} fill="none" stroke={theme.border} strokeWidth={RING_STROKE} />
+            <AnimatedCircle
+              cx={100}
+              cy={100}
+              r={RING_R}
+              fill="none"
+              stroke={theme.primarySurface}
+              strokeWidth={RING_STROKE}
+              strokeDasharray={CIRCUMFERENCE}
+              strokeLinecap="round"
+              animatedProps={animatedCircleProps}
+            />
+          </Svg>
+          <View className="absolute items-center justify-center pointer-events-none">
+            <Text className="font-montserrat-semibold text-xs text-zinc-500 tracking-[0.5px] uppercase mb-0.5">Còn lại</Text>
+            <View className="flex-row items-baseline">
+              <Text className="font-montserrat-bold text-[34px] text-charcoal-pure tracking-[-1px]">{remaining.toLocaleString()}</Text>
+              <Text className="font-montserrat-semibold text-[14px] text-zinc-500 ml-1">kcal</Text>
+            </View>
           </View>
-          <View className="bg-zinc-100 px-3 py-1.5 rounded-full">
-            <Text className="font-montserrat-semibold text-[11px] text-zinc-600">Mục tiêu {goal.toLocaleString()} kcal</Text>
-          </View>
+        </View>
+        <View className="mt-2 rounded-full border border-brand-border bg-brand-background px-3 py-1.5">
+          <Text className="font-montserrat-semibold text-[11px] text-brand-navy">
+            Mục tiêu {goal.toLocaleString()} kcal
+          </Text>
         </View>
       </View>
 
       <View className="flex-row justify-between items-center px-4 mt-4 bg-surface-container p-4 rounded-[18px]">
         <View className="flex-row items-center gap-3">
           <View className="w-10 h-10 rounded-full bg-canvas-white items-center justify-center shadow-sm">
-            <Utensils size={18} color="#18181B" />
+            <Utensils size={18} color={theme.text} />
           </View>
           <View>
             <Text className="font-montserrat-semibold text-[11px] text-zinc-500 uppercase tracking-widest">Đã nạp</Text>
@@ -122,8 +128,8 @@ export function CalorieRing({
           </View>
         </View>
         <View className="flex-row items-center gap-3">
-          <View className="w-10 h-10 rounded-full bg-green-50 items-center justify-center border border-green-100">
-            <Flame size={18} color="#059669" />
+          <View className="w-10 h-10 rounded-full bg-brand-background items-center justify-center border border-brand-border">
+            <Flame size={18} color={theme.primarySurface} />
           </View>
           <View>
             <Text className="font-montserrat-semibold text-[11px] text-zinc-500 uppercase tracking-widest">Tiêu hao</Text>
@@ -140,10 +146,10 @@ export function CalorieRing({
           value={protein}
           goal={proteinGoal}
           colors={{
-            background: "bg-slate-50",
-            border: "border-slate-100",
-            text: "text-slate-700",
-            track: "bg-slate-200",
+            background: "bg-brand-background",
+            border: "border-brand-border",
+            text: "text-macro-protein",
+            track: "bg-brand-border",
             fill: "bg-macro-protein",
           }}
         />
@@ -152,10 +158,10 @@ export function CalorieRing({
           value={carbs}
           goal={carbsGoal}
           colors={{
-            background: "bg-amber-50",
-            border: "border-amber-100",
-            text: "text-amber-800",
-            track: "bg-amber-200",
+            background: "bg-brand-background",
+            border: "border-brand-border",
+            text: "text-macro-carbs",
+            track: "bg-brand-border",
             fill: "bg-macro-carbs",
           }}
         />
@@ -164,10 +170,10 @@ export function CalorieRing({
           value={fat}
           goal={fatGoal}
           colors={{
-            background: "bg-rose-50",
-            border: "border-rose-100",
-            text: "text-rose-800",
-            track: "bg-rose-200",
+            background: "bg-brand-background",
+            border: "border-brand-border",
+            text: "text-macro-fat",
+            track: "bg-brand-border",
             fill: "bg-macro-fat",
           }}
         />
