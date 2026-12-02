@@ -3,6 +3,7 @@ import { Image } from "expo-image";
 import { RefObject } from "react";
 import { Button, StyleSheet, Text, View } from "react-native";
 import Svg, { Polygon } from "react-native-svg";
+import { useTheme } from "@/hooks/use-theme";
 
 export interface ScanCameraStageProps {
   activeImageUri: string | null;
@@ -27,6 +28,7 @@ export function ScanCameraStage({
   cameraFacing,
   cameraRef,
 }: ScanCameraStageProps) {
+  const theme = useTheme();
   const [permission, requestPermission] = useCameraPermissions();
   // Format polygon points for SVG
   const formatPolygonPoints = (polygonCoordinates: number[][]) => {
@@ -38,8 +40,8 @@ export function ScanCameraStage({
   const maskPolygons = detected.flatMap((item) => item.maskPolygons);
 
   return (
-    <View style={styles.container}>
-      <View style={styles.frame}>
+    <View style={[styles.container, { backgroundColor: theme.background }]}>
+      <View style={[styles.frame, { backgroundColor: theme.text, borderColor: theme.border }]}>
         {activeImageUri ? (
           <View style={styles.cameraContainer}>
             <Image
@@ -71,8 +73,8 @@ export function ScanCameraStage({
             ref={cameraRef}
           />
         ) : (
-          <View style={styles.placeholder}>
-            <Text style={styles.placeholderText}>
+          <View style={[styles.placeholder, { backgroundColor: theme.background }]}>
+            <Text style={[styles.placeholderText, { color: theme.text }]}>
               Cho phép camera để chụp ảnh món ăn
             </Text>
             {permission && (
@@ -115,7 +117,6 @@ export function ScanCameraStage({
 const styles = StyleSheet.create({
   container: {
     width: "100%",
-    backgroundColor: "#fff",
     paddingHorizontal: 16,
     paddingTop: 8,
   },
@@ -124,9 +125,7 @@ const styles = StyleSheet.create({
     aspectRatio: 1,
     borderRadius: 36,
     overflow: "hidden",
-    backgroundColor: "#18181B",
     borderWidth: 1,
-    borderColor: "rgba(228, 228, 231, 0.5)",
     position: "relative",
   },
   cameraContainer: {
@@ -139,10 +138,8 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#f0f0f0",
   },
   placeholderText: {
-    color: "#666",
     fontSize: 16,
   },
   overlay: {

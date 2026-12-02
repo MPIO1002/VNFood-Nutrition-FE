@@ -8,6 +8,7 @@ import IngredientItemBox from "@/features/ingredients/components/IngredientItemB
 import { Plus } from "lucide-react-native";
 import { useMemo, useState } from "react";
 import { Text, View } from "react-native";
+import { useTheme } from "@/hooks/use-theme";
 import Animated, {
   Easing,
   FadeInUp,
@@ -34,6 +35,7 @@ export function NutritionComponentList({
   disabled = false,
   disabledAddComponent = false,
 }: NutritionComponentListProps) {
+  const theme = useTheme();
   const ingredientIds = useMemo(() => {
     return nutrition.components.flatMap((comp) =>
       comp.ingredient_id ? [comp.ingredient_id] : [],
@@ -102,7 +104,7 @@ export function NutritionComponentList({
               style={{ marginBottom: 4 }}>
               <View
                 className={`h-14 flex-row items-center justify-center gap-2 px-4 rounded-2xl bg-zinc-50 border border-zinc-200 ${(disabled || disabledAddComponent) && "opacity-60"}`}>
-                <Plus size={20} color="#18181B" />
+                <Plus size={20} color={theme.text} />
                 <Text className="font-montserrat-semibold text-sm text-charcoal-pure">
                   Thêm thành phần
                 </Text>

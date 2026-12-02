@@ -11,6 +11,7 @@ import { useScanForm } from "@/features/analyzer/form/hooks/useScanForm";
 import { CameraView } from "expo-camera";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { ChevronDownIcon } from "lucide-react-native";
+import { useTheme } from "@/hooks/use-theme";
 import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -24,6 +25,7 @@ import { ScrollView } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function ScanScreen() {
+  const theme = useTheme();
   const router = useRouter();
   const { imageUri } = useLocalSearchParams<{ imageUri?: string }>();
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved">(
@@ -63,12 +65,12 @@ export default function ScanScreen() {
   };
 
   return (
-    <View className="flex-1 bg-white">
-      <SafeAreaView edges={["top"]} className="bg-white z-10">
+    <View className="flex-1 bg-brand-background">
+      <SafeAreaView edges={["top"]} className="bg-brand-background z-10">
         <View className="h-16 px-4 flex-row items-center">
           <PressScale onPress={() => router.back()}>
             <View className="w-11 h-11 rounded-full items-center justify-center -ml-2">
-              <ChevronDownIcon size={24} color="#18181B" />
+              <ChevronDownIcon size={24} color={theme.text} />
             </View>
           </PressScale>
           <Text className="font-montserrat-bold text-xl text-charcoal-pure tracking-tight">
@@ -146,7 +148,7 @@ export default function ScanScreen() {
 
           {scan.isAnalyzing && (
             <View className="items-center py-4">
-              <ActivityIndicator color="#18181B" />
+              <ActivityIndicator color={theme.primarySurface} />
             </View>
           )}
 

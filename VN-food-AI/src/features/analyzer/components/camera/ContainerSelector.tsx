@@ -5,6 +5,7 @@ import {
 } from "@/constants/containers";
 import { Ban, Package } from "lucide-react-native";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { useTheme } from "@/hooks/use-theme";
 
 export interface ContainerSelectorProps {
   selectedContainer: ContainerConfig | null;
@@ -12,11 +13,12 @@ export interface ContainerSelectorProps {
 }
 
 export function ContainerSelector({ selectedContainer, onSelectContainer }: ContainerSelectorProps) {
+  const theme = useTheme();
   return (
     <View className="mt-4 mb-2">
       <View className="flex-row items-end justify-between px-4 mb-3">
         <View className="flex-row items-center gap-1.5">
-          <Package size={18} color="#18181B" />
+          <Package size={18} color={theme.text} />
           <Text className="font-montserrat-bold text-charcoal-pure text-base">Đồ đựng</Text>
         </View>
         <Text className="font-montserrat-medium text-zinc-500 text-[11px] mb-0.5">
@@ -31,17 +33,34 @@ export function ContainerSelector({ selectedContainer, onSelectContainer }: Cont
         <TouchableOpacity
           onPress={() => onSelectContainer(null)}
           activeOpacity={0.75}
-          style={[styles.chip, selectedContainer === null && styles.chipActive]}
+          style={[
+            styles.chip,
+            {
+              backgroundColor:
+                selectedContainer === null
+                  ? theme.primarySurface
+                  : theme.backgroundElement,
+              borderColor: selectedContainer === null ? theme.primarySurface : "transparent",
+            },
+          ]}
         >
           <Ban
             size={24}
-            color={selectedContainer === null ? "#FFFFFF" : "#52525B"}
+            color={selectedContainer === null ? theme.primaryForeground : theme.muted}
             strokeWidth={1.5}
           />
-          <Text style={[styles.chipLabel, selectedContainer === null && styles.chipLabelActive]}>
+          <Text
+            style={[
+              styles.chipLabel,
+              { color: selectedContainer === null ? theme.primaryForeground : theme.textSecondary },
+            ]}>
             Không có
           </Text>
-          <Text style={[styles.chipSubtitle, selectedContainer === null && styles.chipSubtitleActive]}>
+          <Text
+            style={[
+              styles.chipSubtitle,
+              { color: selectedContainer === null ? theme.primaryForeground : theme.muted },
+            ]}>
             Cầm tay
           </Text>
         </TouchableOpacity>
@@ -55,13 +74,29 @@ export function ContainerSelector({ selectedContainer, onSelectContainer }: Cont
               key={c}
               onPress={() => onSelectContainer(container)}
               activeOpacity={0.75}
-              style={[styles.chip, active && styles.chipActive]}
+              style={[
+                styles.chip,
+                {
+                  backgroundColor: active
+                    ? theme.primarySurface
+                    : theme.backgroundElement,
+                  borderColor: active ? theme.primarySurface : "transparent",
+                },
+              ]}
             >
-              <IconComponent size={24} color={active ? "#FFFFFF" : "#52525B"} strokeWidth={1.5} />
-              <Text style={[styles.chipLabel, active && styles.chipLabelActive]}>
+              <IconComponent size={24} color={active ? theme.primaryForeground : theme.muted} strokeWidth={1.5} />
+              <Text
+                style={[
+                  styles.chipLabel,
+                  { color: active ? theme.primaryForeground : theme.textSecondary },
+                ]}>
                 {container.label}
               </Text>
-              <Text style={[styles.chipSubtitle, active && styles.chipSubtitleActive]}>
+              <Text
+                style={[
+                  styles.chipSubtitle,
+                  { color: active ? theme.primaryForeground : theme.muted },
+                ]}>
                 {container.subtitle}
               </Text>
             </TouchableOpacity>
@@ -88,29 +123,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: 8,
     borderRadius: 16,
-    backgroundColor: "#F4F4F5",
     borderWidth: 1.5,
     borderColor: "transparent",
     gap: 3,
   },
-  chipActive: {
-    backgroundColor: "#18181B",
-    borderColor: "#18181B",
-  },
   chipLabel: {
     fontSize: 11,
-    color: "#52525B",
     fontFamily: "Montserrat-SemiBold",
-  },
-  chipLabelActive: {
-    color: "#FFFFFF",
   },
   chipSubtitle: {
     fontSize: 9,
-    color: "#A1A1AA",
     fontFamily: "Montserrat-Medium",
-  },
-  chipSubtitleActive: {
-    color: "#D4D4D8",
   },
 });

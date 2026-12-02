@@ -7,7 +7,7 @@ export interface NutritionSummaryProps {
 
 export function NutritionSummary({ totals }: NutritionSummaryProps) {
   return (
-    <View className="bg-white rounded-3xl p-5 flex-row items-center justify-between gap-4 shadow-sm border border-zinc-100 mb-6">
+    <View className="bg-canvas-white rounded-3xl p-5 flex-row items-center justify-between gap-4 shadow-sm border border-brand-border mb-6">
       {/* Total energy */}
       <View className="flex-1 min-w-0">
         <Text className="font-montserrat-semibold text-[10px] text-zinc-500 uppercase tracking-widest">TỔNG NĂNG LƯỢNG</Text>
@@ -19,17 +19,17 @@ export function NutritionSummary({ totals }: NutritionSummaryProps) {
 
       {/* Macro trio */}
       <View className="flex-row gap-2">
-        <View className="items-center px-3 py-2.5 rounded-2xl min-w-[64px] bg-charcoal-pure shadow-sm">
-          <Text className="font-montserrat-bold text-xs text-white/80">Pro</Text>
-          <Text className="font-montserrat-semibold text-sm text-white mt-0.5">{totals.protein}g</Text>
+        <View className="items-center px-3 py-2.5 rounded-2xl min-w-[64px] bg-brand-background border border-brand-border">
+          <Text className="font-montserrat-bold text-xs text-macro-protein">Pro</Text>
+          <Text className="font-montserrat-semibold text-sm text-brand-navy mt-0.5">{totals.protein}g</Text>
         </View>
-        <View className="items-center px-3 py-2.5 rounded-2xl min-w-[64px] bg-zinc-50 border border-zinc-100">
-          <Text className="font-montserrat-bold text-xs text-zinc-500">Carb</Text>
-          <Text className="font-montserrat-semibold text-sm text-charcoal-pure mt-0.5">{totals.carbs}g</Text>
+        <View className="items-center px-3 py-2.5 rounded-2xl min-w-[64px] bg-brand-background border border-brand-border">
+          <Text className="font-montserrat-bold text-xs text-macro-carbs">Carb</Text>
+          <Text className="font-montserrat-semibold text-sm text-brand-navy mt-0.5">{totals.carbs}g</Text>
         </View>
-        <View className="items-center px-3 py-2.5 rounded-2xl min-w-[64px] bg-zinc-50 border border-zinc-100">
-          <Text className="font-montserrat-bold text-xs text-zinc-500">Fat</Text>
-          <Text className="font-montserrat-semibold text-sm text-charcoal-pure mt-0.5">{totals.fat}g</Text>
+        <View className="items-center px-3 py-2.5 rounded-2xl min-w-[64px] bg-brand-background border border-brand-border">
+          <Text className="font-montserrat-bold text-xs text-brand-navy">Fat</Text>
+          <Text className="font-montserrat-semibold text-sm text-brand-navy mt-0.5">{totals.fat}g</Text>
         </View>
       </View>
     </View>
