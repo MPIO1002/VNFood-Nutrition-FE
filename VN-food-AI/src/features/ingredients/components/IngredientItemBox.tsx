@@ -19,6 +19,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { WEIGHT_OPTIONS } from "../constant/ingredient";
 import MarcrosBox from "./MacrosBox";
+import { useTheme } from "@/hooks/use-theme";
 
 export interface IngredientItemBoxProps {
   id: number;
@@ -41,6 +42,7 @@ export default function IngredientItemBox({
   onUpdateMacros,
   onRemovePressed,
 }: IngredientItemBoxProps) {
+  const theme = useTheme();
   const [weightInput, setWeightInput] = useState(`${data.weight ?? 0}`);
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -95,7 +97,7 @@ export default function IngredientItemBox({
       }}>
       <Animated.View
         layout={LinearTransition.easing(Easing.out(Easing.ease)).duration(250)}
-        className="bg-white border border-zinc-200 rounded-2xl gap-3 p-3">
+        className="bg-canvas-white border border-zinc-200 rounded-2xl gap-3 p-3">
         <View className="flex-row items-center gap-3">
           <View className="flex-1">
             <Text className="font-montserrat-medium text-charcoal-pure">
@@ -110,7 +112,7 @@ export default function IngredientItemBox({
               disabled={disabled}
               onPress={() => handleAdjustWeight(-WEIGHT_OPTIONS.step)}
               className="w-8 h-8 items-center justify-center">
-              <MinusIcon size={16} color="#18181B" />
+              <MinusIcon size={16} color={theme.text} />
             </PressScale>
             <View
               className="flex-row items-center justify-center"
@@ -153,7 +155,7 @@ export default function IngredientItemBox({
               disabled={disabled}
               onPress={() => handleAdjustWeight(WEIGHT_OPTIONS.step)}
               className="w-8 h-8 items-center justify-center">
-              <PlusIcon size={16} color="#18181B" />
+              <PlusIcon size={16} color={theme.text} />
             </PressScale>
           </View>
           <TouchableOpacity

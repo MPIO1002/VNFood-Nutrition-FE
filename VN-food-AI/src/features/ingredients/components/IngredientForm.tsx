@@ -12,6 +12,7 @@ import { Pressable, Text, TextInput, View } from "react-native";
 import { WEIGHT_OPTIONS } from "../constant/ingredient";
 import IngredientPicker from "./IngredientPicker";
 import MarcrosBox from "./MacrosBox";
+import { useTheme } from "@/hooks/use-theme";
 
 export interface IngredientFormProps {
   excludeIngredientIds?: number[];
@@ -69,6 +70,7 @@ export default function IngredientForm({
   onAddIngredient,
   onCancel,
 }: IngredientFormProps) {
+  const theme = useTheme();
   const [selectedItem, setSelectedItem] = useState<FoodComponent>({
     name: "",
     weight: 100,
@@ -168,14 +170,14 @@ export default function IngredientForm({
   };
 
   return (
-    <View className="bg-white border border-zinc-200 rounded-2xl p-3">
+    <View className="bg-canvas-white border border-zinc-200 rounded-2xl p-3">
       <View className="w-full flex-row justify-center gap-2 p-2">
-        <View className="justify-center items-center p-3 bg-black rounded-xl h-12 w-12">
-          <GroceriesIcon size={20} color={"white"} />
+        <View className="justify-center items-center p-3 bg-charcoal-action rounded-xl h-12 w-12">
+          <GroceriesIcon size={20} color={theme.text} />
         </View>
         <View className="justify-center flex-1">
-          <Text className="font-montserrat-semibold">Thêm nguyên liệu mới</Text>
-          <Text className="text-gray-300 text-xs text-wrap">
+          <Text className="font-montserrat-semibold text-charcoal-pure">Thêm nguyên liệu mới</Text>
+          <Text className="text-zinc-500 text-xs text-wrap">
             Tính toán dinh dưỡng tức thì theo định lượng
           </Text>
         </View>
@@ -187,13 +189,13 @@ export default function IngredientForm({
         listSearchPosition={listSearchPosition}
       />
       <View className="flex-row p-3 items-center">
-        <Text className="font-light">Định lượng khẩu phần:</Text>
+        <Text className="font-light text-charcoal-pure">Định lượng khẩu phần:</Text>
         <View className="flex-1 items-end">
           <View className="flex-row items-center gap-1 flex-shrink-0">
             <PressScale
               onPress={() => handleAdjustWeight(-WEIGHT_OPTIONS.step)}
               className="w-8 h-8 items-center justify-center">
-              <MinusIcon size={16} color="#18181B" />
+              <MinusIcon size={16} color={theme.text} />
             </PressScale>
             <View
               className="flex-row items-center justify-center"
@@ -233,7 +235,7 @@ export default function IngredientForm({
             <PressScale
               onPress={() => handleAdjustWeight(WEIGHT_OPTIONS.step)}
               className="w-8 h-8 items-center justify-center">
-              <PlusIcon size={16} color="#18181B" />
+              <PlusIcon size={16} color={theme.text} />
             </PressScale>
           </View>
         </View>
@@ -244,7 +246,7 @@ export default function IngredientForm({
             key={`weight-${v}`}
             className="px-3 py-2 border border-gray-200 bg-gray-100 rounded-2xl flex-1 justify-center items-center active:opacity-50"
             onPress={() => handleUpdateWeight(`${v}`)}>
-            <Text className="font-montserrat-semibold">{v}g</Text>
+            <Text className="font-montserrat-semibold text-charcoal-pure">{v}g</Text>
           </Pressable>
         ))}
       </View>
@@ -310,9 +312,9 @@ export default function IngredientForm({
         onPress={handleAdd}
         disabled={!selectedItem.name}>
         <View
-          className={`h-14 flex-row items-center justify-center gap-2 px-4 rounded-2xl bg-charcoal-pure ${!selectedItem.name && "opacity-60"}`}>
-          <PlusCircleIcon size={20} color="white" />
-          <Text className="font-montserrat-semibold text-sm text-white">
+          className={`h-14 flex-row items-center justify-center gap-2 px-4 rounded-2xl bg-brand-action ${!selectedItem.name && "opacity-60"}`}>
+          <PlusCircleIcon size={20} color={theme.primaryForeground} />
+          <Text className="font-montserrat-semibold text-sm text-primary-foreground">
             Thêm vào danh sách
           </Text>
         </View>
