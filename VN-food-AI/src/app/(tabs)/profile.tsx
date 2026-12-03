@@ -1,26 +1,25 @@
 import { RefreshableScrollView } from "@/components/RefreshableScrollView";
 import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useAuthContext } from "@/features/auth";
 import { ProfileContent } from "@/features/profile/components/ProfileContent";
 import { ProfileSkeleton } from "@/features/profile/components/skeleton";
-import { ThemePreferenceCard } from "@/features/profile/components/ThemePreferenceCard";
-import { useTheme } from "@/hooks/use-theme";
 import { useProfileQuery } from "@/features/profile/hooks/profile.queries";
+import { useTheme } from "@/hooks/use-theme";
 import { router } from "expo-router";
 import { AlertCircle, UserRound } from "lucide-react-native";
 import { useState } from "react";
 import {
-    Pressable,
-    Text,
-    View
+  Pressable,
+  Text,
+  View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -103,9 +102,8 @@ export default function ProfileScreen() {
   return (
     <View className="flex-1 bg-transparent">
       <RefreshableScrollView
-        contentContainerStyle={{ padding: 14, paddingBottom: 100 }}
+        contentContainerStyle={{ paddingTop: 14, paddingBottom: 80 }}
         showsVerticalScrollIndicator={false}>
-        <ThemePreferenceCard />
         <ProfileContent
           key={profileQuery.data.updated_at}
           profile={profileQuery.data}

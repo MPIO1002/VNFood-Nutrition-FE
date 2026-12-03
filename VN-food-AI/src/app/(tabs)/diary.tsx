@@ -5,7 +5,6 @@ import { useDiary } from "@/features/diary/hooks/useDiary";
 import { dateUtils } from "@/lib/utils";
 import { YearMonthDay } from "@/types/date";
 import { LegendList } from "@legendapp/list/react-native";
-import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useBottomTabBarHeight } from "expo-router/build/layouts/TabsClient.js";
 import {
@@ -52,7 +51,7 @@ export default function DiaryScreen() {
           </Text>
         </View>
       ) : (
-        <View className="flex-1 py-10 gap-10">
+        <View className="flex-1 pb-10 gap-10">
           <LegendList
             data={monthlyData}
             drawDistance={1500}
@@ -79,13 +78,8 @@ export default function DiaryScreen() {
                   style={{
                     display: isEnd ? "flex" : "none",
                   }}>
-                  <Image
-                    source={require("@/assets/images/logo.png")}
-                    style={{ width: 50, height: 50 }}
-                    contentFit="contain"
-                  />
                   {userRegisterDate && (
-                    <Text className="font-montserrat-semibold text-center text-gray-400">
+                    <Text className="font-montserrat-semibold text-center text-charcoal-pure">
                       {`Bạn đã bắt đầu hành trình với chúng tôi từ ${dateUtils.getMonthLabel(userRegisterDate?.getMonth() + 1)} năm ${userRegisterDate?.getFullYear()}`}
                     </Text>
                   )}

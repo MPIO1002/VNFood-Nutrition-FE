@@ -59,6 +59,8 @@ function CustomTabBar({ state, descriptors }: BottomTabBarProps) {
     <View
       className="absolute bottom-0 w-full flex-row bg-canvas-white border-t border-zinc-200 shadow-sm"
       style={{
+        borderTopLeftRadius: 30,
+        borderTopRightRadius: 30,
         paddingBottom: Platform.OS === "ios" ? Math.max(insets.bottom, 12) : 12,
         paddingTop: 12,
       }}>

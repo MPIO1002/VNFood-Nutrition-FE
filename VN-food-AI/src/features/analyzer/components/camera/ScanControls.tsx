@@ -20,7 +20,7 @@ export function ScanControls({
 }: ScanControlsProps) {
   const theme = useTheme();
   return (
-    <View className="flex-row items-center justify-center gap-10 mt-5 mb-6">
+    <View className="flex-row items-center justify-center gap-10 mt-4">
       {/* Gallery Button */}
       <PressScale disabled={disabled} onPress={onPickImage}>
         <View className="w-14 h-14 rounded-full bg-zinc-100 items-center justify-center border border-zinc-200">

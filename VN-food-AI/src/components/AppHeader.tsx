@@ -26,7 +26,7 @@ export function AppHeader({
   return (
     <SafeAreaView
       edges={["top"]}
-      className="z-20 border-b border-border-hairline bg-surface/90">
+      className="z-20">
       <View className="relative h-16 flex-row items-center justify-between px-4">
         <View className="flex-row items-center gap-2">
           <Image

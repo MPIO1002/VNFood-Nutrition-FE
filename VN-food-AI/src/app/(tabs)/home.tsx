@@ -85,20 +85,11 @@ export default function HomeScreen() {
           <View className="flex-row items-center gap-2.5 flex-1">
             <View className="flex-1 min-w-0">
               <Text className="font-montserrat-semibold text-base text-charcoal-pure tracking-tight">
-                Chào {displayName}, sẵn sàng chưa?
+                Chào {displayName}
               </Text>
-              <View className="mt-0.5 flex-row items-center">
-                <Text className="font-montserrat text-xs text-zinc-500">
-                  Mục tiêu hôm nay:{" "}
-                </Text>
-                {dailyMealsQuery.isLoading ? (
-                  <Skeleton className="h-3 w-16" />
-                ) : (
-                  <Text className="font-montserrat-bold text-xs text-charcoal-pure">
-                    {goal.toLocaleString()} kcal
-                  </Text>
-                )}
-              </View>
+              <Text className="font-montserrat-semibold text-sm text-charcoal-pure tracking-tight">
+                Sẵn sàng cho bữa ăn lành mạnh hôm nay ?
+              </Text>
             </View>
           </View>
         </View>
@@ -120,6 +111,12 @@ export default function HomeScreen() {
             burned={0}
           />
         )}
+
+        <DailyMealList
+          meals={dailyMeals?.meals ?? []}
+          isLoading={dailyMealsQuery.isLoading}
+          isError={dailyMealsQuery.isError}
+        />
 
         {/* Dark Banner */}
         <View className="rounded-[24px] overflow-hidden bg-charcoal-action border border-brand-border shadow-lg relative">
@@ -224,12 +221,6 @@ export default function HomeScreen() {
             )}
           </ScrollView>
         </View>
-
-        <DailyMealList
-          meals={dailyMeals?.meals ?? []}
-          isLoading={dailyMealsQuery.isLoading}
-          isError={dailyMealsQuery.isError}
-        />
 
         <View className="h-28" />
       </RefreshableScrollView>

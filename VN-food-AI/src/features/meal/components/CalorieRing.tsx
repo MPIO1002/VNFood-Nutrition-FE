@@ -65,7 +65,7 @@ export function CalorieRing({
   }));
 
   return (
-    <View className={`bg-canvas-white rounded-[24px] p-5 shadow-sm border border-border-subtle mb-6 ${className || ''}`}>
+    <View className={`bg-canvas-white rounded-[24px] p-5 shadow-sm border border-border-subtle ${className || ''}`}>
       <View className="flex-row items-center justify-between mb-4 px-1">
         <View className="flex-row items-center gap-1.5 px-3 py-1.5 bg-zinc-100 rounded-full border border-border-hairline">
           <View className="w-1.5 h-1.5 rounded-full bg-macro-burned" />

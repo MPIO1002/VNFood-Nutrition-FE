@@ -1,22 +1,22 @@
-import { Image } from "expo-image";
 import { useAppTheme } from "@/providers/AppThemeProvider";
+import { Image } from "expo-image";
 
 const BACKGROUND_IMAGES = {
   home: {
-    light: require("@/assets/images/background_lightmode_4.png"),
-    dark: require("@/assets/images/background_darkmode_4.png"),
+    light: require("@/assets/images/bg-light-1.png"),
+    dark: require("@/assets/images/bg-dark-1.png"),
   },
   analytics: {
-    light: require("@/assets/images/background_lightmode_2.png"),
-    dark: require("@/assets/images/background_darkmode_2.png"),
+    light: require("@/assets/images/bg-light-1.png"),
+    dark: require("@/assets/images/bg-dark-1.png"),
   },
   diary: {
-    light: require("@/assets/images/background_lightmode_1.png"),
-    dark: require("@/assets/images/background_darkmode_1.png"),
+    light: require("@/assets/images/bg-light-2.png"),
+    dark: require("@/assets/images/bg-dark-2.png"),
   },
   profile: {
-    light: require("@/assets/images/background_lightmode_3.png"),
-    dark: require("@/assets/images/background_darkmode_3.png"),
+    light: require("@/assets/images/bg-light-3.png"),
+    dark: require("@/assets/images/bg-dark-3.png"),
   },
 } as const;
 
