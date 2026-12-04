@@ -1,5 +1,6 @@
 import { AnimatedTextInput } from "@/components/animated-components";
 import { VerticalSliderRuler } from "@/components/slider/ruler/VerticalSliderRuler";
+import { APP_FONT_FAMILY } from "@/constants/theme";
 import { Minus, Plus } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import {
@@ -31,9 +32,9 @@ export default function CmSliderRuler({
           scrollEnabled={false}
           multiline={false}
           animatedProps={cmTextProps}
-          className="text-[38px] font-montserrat-bold text-charcoal-pure text-right"
+          className="text-[38px] font-app-bold text-charcoal-pure text-right"
           style={{
-            fontFamily: "Montserrat_700Bold",
+            fontFamily: APP_FONT_FAMILY.bold,
             includeFontPadding: false,
             padding: 0,
             margin: 0,
@@ -42,7 +43,7 @@ export default function CmSliderRuler({
           }}
         />
         {cmProps.unitLabel && (
-          <Text className="text-[18px] font-montserrat-medium text-zinc-400 ml-1.5">
+          <Text className="text-[18px] font-app-medium text-zinc-400 ml-1.5">
             {cmProps.unitLabel}
           </Text>
         )}
@@ -61,7 +62,7 @@ export default function CmSliderRuler({
           <Minus color={"black"} size={20} />
         </Pressable>
         <View className="flex-1 items-center">
-          <Text className="font-montserrat text-xs text-zinc-500 text-center">
+          <Text className="font-app text-xs text-zinc-500 text-center">
             {`Chạm để tinh chỉnh ±${cmProps.step}${cmProps.unitLabel}`}
           </Text>
         </View>

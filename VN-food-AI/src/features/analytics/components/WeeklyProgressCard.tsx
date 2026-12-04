@@ -38,18 +38,18 @@ function StatColumn({
     <View className="flex-1">
       <View className="mb-2 flex-row items-center gap-2">
         <Icon size={18} color={color} />
-        <Text className="font-montserrat text-xs text-zinc-500">{label}</Text>
+        <Text className="font-app text-xs text-zinc-500">{label}</Text>
       </View>
       <View className="flex-row items-baseline">
-        <Text className="font-montserrat-bold text-xl text-charcoal-pure">
+        <Text className="font-app-bold text-xl text-charcoal-pure">
           {value}
         </Text>
-        <Text className="ml-1 font-montserrat text-xs text-zinc-500">
+        <Text className="ml-1 font-app text-xs text-zinc-500">
           {suffix}
         </Text>
       </View>
       <Text
-        className="mt-1 font-montserrat text-[11px]"
+        className="mt-1 font-app text-[11px]"
         style={{ color: detailColor ?? theme.muted }}>
         {detail}
       </Text>
@@ -101,17 +101,17 @@ export function WeeklyProgressCard({
         <View className="flex-row items-center gap-2">
           <Gauge size={22} color={theme.primarySurface} />
           <View>
-            <Text className="font-montserrat-semibold text-xs uppercase tracking-wider text-zinc-400">
+            <Text className="font-app-semibold text-xs uppercase tracking-wider text-zinc-400">
               Tiến độ dinh dưỡng
             </Text>
-            <Text className="mt-1 font-montserrat-bold text-xl text-charcoal-pure">
+            <Text className="mt-1 font-app-bold text-xl text-charcoal-pure">
               Mục tiêu {periodLabel}
             </Text>
           </View>
         </View>
         <View className="flex-row items-center gap-1 rounded-full border border-brand-border bg-brand-background px-3 py-2">
           <Award size={15} color={theme.primarySurface} />
-          <Text className="font-montserrat-bold text-xs text-brand-accent">
+          <Text className="font-app-bold text-xs text-brand-accent">
             {status}
           </Text>
         </View>
@@ -119,10 +119,10 @@ export function WeeklyProgressCard({
 
       <View className="mt-7 flex-row items-end justify-between">
         <View>
-          <Text className="font-montserrat-semibold text-xs uppercase tracking-wide text-zinc-400">
+          <Text className="font-app-semibold text-xs uppercase tracking-wide text-zinc-400">
             Tiến độ nạp năng lượng
           </Text>
-          <Text className="mt-1 font-montserrat-bold text-4xl text-charcoal-pure">
+          <Text className="mt-1 font-app-bold text-4xl text-charcoal-pure">
             {progressPercent === null ? "—" : percentFormat.format(progressPercent)}
             {progressPercent !== null && (
               <Text className="text-2xl text-brand-accent">%</Text>
@@ -130,7 +130,7 @@ export function WeeklyProgressCard({
           </Text>
         </View>
         <View className="max-w-[46%] rounded-full border border-brand-border bg-brand-background px-3 py-2">
-          <Text className="font-montserrat-semibold text-xs text-brand-accent" numberOfLines={1}>
+          <Text className="font-app-semibold text-xs text-brand-accent" numberOfLines={1}>
             {status}
           </Text>
         </View>
@@ -145,7 +145,7 @@ export function WeeklyProgressCard({
       </View>
       <View className="mt-2 flex-row justify-between">
         {["0%", "25%", "50%", "75%", "100%"].map((item) => (
-          <Text key={item} className="font-montserrat text-[10px] text-zinc-400">
+          <Text key={item} className="font-app text-[10px] text-zinc-400">
             {item}
           </Text>
         ))}

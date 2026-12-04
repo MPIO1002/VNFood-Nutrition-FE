@@ -20,8 +20,8 @@ export default function SedentaryLevelBoxLevelBox(
           </View>
         </View>
         <View className="flex-1">
-          <Text className="font-montserrat-bold text-charcoal-pure">Chủ yếu ngồi</Text>
-          <Text className="font-montserrat text-xs text-gray-400">
+          <Text className="font-app-bold text-charcoal-pure">Chủ yếu ngồi</Text>
+          <Text className="font-app text-xs text-gray-400">
             Rất ít hoặc không tập có chủ đích (Dân văn phòng, ngồi máy tính
             nhiều)
           </Text>
@@ -32,7 +32,7 @@ export default function SedentaryLevelBoxLevelBox(
               color={props.activated ? "green" : "gray"}
             />
             <Text
-              className={`font-montserrat-medium text-xs ${props.activated ? "text-charcoal-pure" : "text-gray-500"}`}>
+              className={`font-app-medium text-xs ${props.activated ? "text-charcoal-pure" : "text-gray-500"}`}>
               Hệ số PAL: 1.2 • BMR × 1.2
             </Text>
           </View>

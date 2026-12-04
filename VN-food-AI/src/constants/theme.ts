@@ -9,6 +9,29 @@ export const THEME_OPTIONS = [
 
 export type ThemeId = (typeof THEME_OPTIONS)[number]['id'];
 
+const FONT_FAMILIES = {
+  montserrat: {
+    regular: 'Montserrat_400Regular',
+    medium: 'Montserrat_500Medium',
+    semibold: 'Montserrat_600SemiBold',
+    bold: 'Montserrat_700Bold',
+  },
+  lora: {
+    regular: 'Lora_400Regular',
+    medium: 'Lora_500Medium',
+    semibold: 'Lora_600SemiBold',
+    bold: 'Lora_700Bold',
+  },
+  beVietnamPro: {
+    regular: 'BeVietnamPro_400Regular',
+    medium: 'BeVietnamPro_500Medium',
+    semibold: 'BeVietnamPro_600SemiBold',
+    bold: 'BeVietnamPro_700Bold',
+  },
+} as const;
+
+export const APP_FONT_FAMILY = FONT_FAMILIES.lora;
+
 const lightNeutrals = {
   50: '#FFFFFF',
   100: '#F4F0EA',

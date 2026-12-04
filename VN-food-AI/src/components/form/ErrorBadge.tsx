@@ -13,7 +13,7 @@ export default function ErrorBadge({ msg }: ErrorBadgeProps) {
   return (
     <Badge className="bg-red-100 w-full justify-start mt-2">
       <Icon as={CircleAlert} size={15} fill={"red"} color={lightRed}></Icon>
-      <Text className="font-montserrat-medium text-xs text-red-500">{msg}</Text>
+      <Text className="font-app-medium text-xs text-red-500">{msg}</Text>
     </Badge>
   );
 }

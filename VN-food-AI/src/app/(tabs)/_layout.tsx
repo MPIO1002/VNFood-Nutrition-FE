@@ -110,7 +110,7 @@ function CustomTabBar({ state, descriptors }: BottomTabBarProps) {
                     }}>
                     <Icon size={26} color="#FFFFFF" />
                   </View>
-                  <Text className="font-montserrat-semibold text-[11px] text-charcoal-pure mt-1">
+                  <Text className="font-app-semibold text-[11px] text-charcoal-pure mt-1">
                     {label}
                   </Text>
                 </View>
@@ -130,7 +130,7 @@ function CustomTabBar({ state, descriptors }: BottomTabBarProps) {
             className="flex-1 items-center justify-center gap-1.5 pt-1">
             <Icon size={24} color={color} strokeWidth={isFocused ? 2.5 : 2} />
             <Text
-              className={`font-montserrat text-[10px] ${isFocused ? "font-montserrat-semibold text-charcoal-pure" : "text-zinc-500"}`}>
+              className={`font-app text-[10px] ${isFocused ? "font-app-semibold text-charcoal-pure" : "text-zinc-500"}`}>
               {label}
             </Text>
           </Pressable>
@@ -193,10 +193,10 @@ export default function TabsLayout() {
       <AlertDialog open={isShowLogOutAlert}>
         <AlertDialogContent className="bg-canvas-white">
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-montserrat-bold">
+            <AlertDialogTitle className="font-app-bold">
               Đăng xuất
             </AlertDialogTitle>
-            <AlertDialogDescription className="font-montserrat">
+            <AlertDialogDescription className="font-app">
               Bạn có chắc chắn muốn đăng xuất ?
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -204,12 +204,12 @@ export default function TabsLayout() {
             <AlertDialogAction
               className="bg-charcoal-action"
               onPress={() => onLogout()}>
-              <Text className="font-montserrat text-white">Đăng xuất</Text>
+              <Text className="font-app text-white">Đăng xuất</Text>
             </AlertDialogAction>
             <AlertDialogCancel
               className="border-0"
               onPress={() => setIsShowLogOutAlert(false)}>
-              <Text className="font-montserrat text-charcoal-pure">Hủy</Text>
+              <Text className="font-app text-charcoal-pure">Hủy</Text>
             </AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>

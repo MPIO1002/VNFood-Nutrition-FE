@@ -20,10 +20,10 @@ export default function VeryActiveLevelBoxLevelBox(
           </View>
         </View>
         <View className="flex-1">
-          <Text className="font-montserrat-bold text-charcoal-pure">
+          <Text className="font-app-bold text-charcoal-pure">
             Lao động thể lực nặng hoặc tập nặng nhiều lần/ngày
           </Text>
-          <Text className="font-montserrat text-xs text-gray-400">
+          <Text className="font-app text-xs text-gray-400">
             Vận động viên thi đấu hoặc công việc thể lực nặng nhọc liên tục
           </Text>
           <View className="flex-row items-center gap-2 mt-2 w-full">
@@ -33,7 +33,7 @@ export default function VeryActiveLevelBoxLevelBox(
               color={props.activated ? "green" : "gray"}
             />
             <Text
-              className={`font-montserrat-medium text-xs ${props.activated ? "text-charcoal-pure" : "text-gray-500"}`}>
+              className={`font-app-medium text-xs ${props.activated ? "text-charcoal-pure" : "text-gray-500"}`}>
               Hệ số PAL: 1.9 • Cường độ cực cao
             </Text>
           </View>

@@ -20,11 +20,10 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        // Montserrat weights mapped to font family names
-        montserrat: ["Montserrat_400Regular"],
-        "montserrat-medium": ["Montserrat_500Medium"],
-        "montserrat-semibold": ["Montserrat_600SemiBold"],
-        "montserrat-bold": ["Montserrat_700Bold"],
+        app: ["var(--font-app-regular)"],
+        "app-medium": ["var(--font-app-medium)"],
+        "app-semibold": ["var(--font-app-semibold)"],
+        "app-bold": ["var(--font-app-bold)"],
       },
       colors: {
         background: themedColor("semantic-background"),

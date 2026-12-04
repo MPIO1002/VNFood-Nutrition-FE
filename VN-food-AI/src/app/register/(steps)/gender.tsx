@@ -39,10 +39,10 @@ export default function InputGenderScreen() {
       }>
       <View className="w-full gap-2">
         <View className="w-full">
-          <Text className="font-montserrat-bold text-xl text-charcoal-pure">
+          <Text className="font-app-bold text-xl text-charcoal-pure">
             Giới tính sinh học của bạn là gì ?
           </Text>
-          <Text className="font-montserrat text-sm text-gray-400 mt-1">
+          <Text className="font-app text-sm text-gray-400 mt-1">
             Giới tính sinh học quyết định trực tiếp đến tỷ lệ trao đổi chất cơ bản
             (BMR) và công thức tính năng lượng tiêu hao chuẩn khoa học.
           </Text>

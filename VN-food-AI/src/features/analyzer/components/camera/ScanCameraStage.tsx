@@ -1,5 +1,6 @@
 import { CameraView, useCameraPermissions, type CameraType } from "expo-camera";
 import { Image } from "expo-image";
+import { APP_FONT_FAMILY } from "@/constants/theme";
 import { useEffect, type RefObject } from "react";
 import Animated, {
   cancelAnimation,
@@ -240,7 +241,7 @@ const styles = StyleSheet.create({
   badgeText: {
     color: "#FFFFFF",
     fontSize: 12,
-    fontFamily: "Montserrat-Medium",
+    fontFamily: APP_FONT_FAMILY.medium,
   },
   loadingOverlay: {
     ...StyleSheet.absoluteFill,
@@ -281,7 +282,7 @@ const styles = StyleSheet.create({
   loadingText: {
     color: "#fff",
     fontSize: 14,
-    fontFamily: "Montserrat-Medium",
+    fontFamily: APP_FONT_FAMILY.medium,
     backgroundColor: "rgba(0, 0, 0, 0.65)",
     borderRadius: 20,
     paddingHorizontal: 14,
@@ -305,7 +306,7 @@ const styles = StyleSheet.create({
   hintText: {
     color: "#fff",
     fontSize: 12,
-    fontFamily: "Montserrat-Medium",
+    fontFamily: APP_FONT_FAMILY.medium,
     textAlign: "center",
   },
 });

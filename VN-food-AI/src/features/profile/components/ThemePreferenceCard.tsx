@@ -22,10 +22,10 @@ export function ThemePreferenceCard() {
       <View className="flex-row items-center gap-3">
         <Palette size={19} color={colors.text} />
         <View className="flex-1">
-          <Text className="font-montserrat-semibold text-base text-charcoal-pure">
+          <Text className="font-app-semibold text-base text-charcoal-pure">
             Giao diện
           </Text>
-          <Text className="mt-0.5 font-montserrat text-xs text-zinc-500">
+          <Text className="mt-0.5 font-app text-xs text-zinc-500">
             {themeId === "dark" ? "Chế độ tối" : "Chế độ sáng"}
           </Text>
         </View>
@@ -36,7 +36,7 @@ export function ThemePreferenceCard() {
         />
       </View>
       {hasSaveError && (
-        <Text className="mt-2 font-montserrat text-xs text-rose-600">
+        <Text className="mt-2 font-app text-xs text-rose-600">
           Không thể lưu giao diện. Vui lòng thử lại.
         </Text>
       )}

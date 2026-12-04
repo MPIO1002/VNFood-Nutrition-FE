@@ -35,10 +35,10 @@ export function AppHeader({
             contentFit="contain"
           />
           <View>
-            <Text className="font-montserrat-bold text-xl leading-6 tracking-tight text-charcoal-pure">
+            <Text className="font-app-bold text-xl leading-6 tracking-tight text-charcoal-pure">
               CaloViet
             </Text>
-            <Text className="font-montserrat-medium text-xs tracking-wide text-zinc-500">
+            <Text className="font-app-medium text-xs tracking-wide text-zinc-500">
               {pageTitle}
             </Text>
           </View>
@@ -86,7 +86,7 @@ export function AppHeader({
                 onSettingsPress?.();
               }}>
               <Settings size={17} color={theme.muted} />
-              <Text className="font-montserrat-medium text-sm text-charcoal-pure">
+              <Text className="font-app-medium text-sm text-charcoal-pure">
                 Cài đặt
               </Text>
             </Pressable>
@@ -94,7 +94,7 @@ export function AppHeader({
               className="flex-row items-center gap-3 rounded-xl px-3 py-3"
               onPress={onLogoutPress}>
               <LogOut size={17} color="#E11D48" />
-              <Text className="font-montserrat-medium text-sm text-rose-600">
+              <Text className="font-app-medium text-sm text-rose-600">
                 Đăng xuất
               </Text>
             </Pressable>

@@ -48,10 +48,10 @@ export default function InputAgeScreen() {
         />
       }>
       <View className="w-full">
-        <Text className="font-montserrat-bold text-2xl text-charcoal-pure">
+        <Text className="font-app-bold text-2xl text-charcoal-pure">
           Bạn bao nhiêu tuổi ?
         </Text>
-        <Text className="font-montserrat text-sm text-gray-400 mt-1">
+        <Text className="font-app text-sm text-gray-400 mt-1">
           Độ tuổi ảnh hưởng đến tốc độ chuyển hoá năng lượng tự nhiên và nhu cầu
           tổng hợp protein của cơ thể.
         </Text>

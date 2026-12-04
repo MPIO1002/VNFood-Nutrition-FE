@@ -12,6 +12,7 @@ import {
 import { Platform, View } from 'react-native';
 
 import {
+  APP_FONT_FAMILY,
   hexToRgbChannels,
   THEME_OPTIONS,
   Themes,
@@ -92,6 +93,10 @@ function getNativeWindVariables(colors: ThemeColors) {
     '--color-macro-carbs': hexToRgbChannels(colors.macroCarbs),
     '--color-macro-fat': hexToRgbChannels(colors.macroFat),
     '--color-macro-burned': hexToRgbChannels(colors.macroBurned),
+    '--font-app-regular': APP_FONT_FAMILY.regular,
+    '--font-app-medium': APP_FONT_FAMILY.medium,
+    '--font-app-semibold': APP_FONT_FAMILY.semibold,
+    '--font-app-bold': APP_FONT_FAMILY.bold,
   };
 
   for (const [shade, color] of Object.entries(colors.zinc)) {

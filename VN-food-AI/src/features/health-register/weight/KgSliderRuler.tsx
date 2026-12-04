@@ -1,5 +1,6 @@
 import { AnimatedTextInput } from "@/components/animated-components";
 import { HorizontalSliderRuler } from "@/components/slider/ruler/HorizontalSliderRuler";
+import { APP_FONT_FAMILY } from "@/constants/theme";
 import { Minus, Plus } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -29,9 +30,9 @@ export default function KgSliderRuler({
           scrollEnabled={false}
           multiline={false}
           animatedProps={kgTextProps}
-          className="text-[38px] font-montserrat-bold text-charcoal-pure text-right"
+          className="text-[38px] font-app-bold text-charcoal-pure text-right"
           style={{
-            fontFamily: "Montserrat_700Bold",
+            fontFamily: APP_FONT_FAMILY.bold,
             includeFontPadding: false,
             padding: 0,
             margin: 0,
@@ -40,7 +41,7 @@ export default function KgSliderRuler({
           }}
         />
         {kgProps.unitLabel && (
-          <Text className="text-[18px] font-montserrat-medium text-zinc-400 ml-1.5">
+          <Text className="text-[18px] font-app-medium text-zinc-400 ml-1.5">
             {kgProps.unitLabel}
           </Text>
         )}
@@ -61,7 +62,7 @@ export default function KgSliderRuler({
           <Minus color={"black"} size={20} />
         </Pressable>
         <View className="flex-1 items-center">
-          <Text className="font-montserrat text-xs text-zinc-500 text-center">
+          <Text className="font-app text-xs text-zinc-500 text-center">
             {`Chạm để tinh chỉnh ±${kgProps.step}${kgProps.unitLabel}`}
           </Text>
         </View>

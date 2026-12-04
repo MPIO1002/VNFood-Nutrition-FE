@@ -73,10 +73,10 @@ export function SwipeSlider({
   return (
     <View style={[styles.sliderRow, { backgroundColor: theme.backgroundElement }]}>
       <View className="flex-row items-center justify-between mb-1.5">
-        <Text className="font-montserrat-semibold text-xs text-zinc-500 uppercase tracking-widest">
+        <Text className="font-app-semibold text-xs text-zinc-500 uppercase tracking-widest">
           {label}
         </Text>
-        <Text className="font-montserrat-bold text-sm text-charcoal-pure">{value} cm</Text>
+        <Text className="font-app-bold text-sm text-charcoal-pure">{value} cm</Text>
       </View>
 
       <View className="flex-row items-center gap-3">
@@ -133,8 +133,8 @@ export function SwipeSlider({
       </View>
 
       <View className="flex-row justify-between mt-1">
-        <Text className="font-montserrat-medium text-[10px] text-zinc-400">{MIN_SIZE} cm</Text>
-        <Text className="font-montserrat-medium text-[10px] text-zinc-400">{MAX_SIZE} cm</Text>
+        <Text className="font-app-medium text-[10px] text-zinc-400">{MIN_SIZE} cm</Text>
+        <Text className="font-app-medium text-[10px] text-zinc-400">{MAX_SIZE} cm</Text>
       </View>
     </View>
   );

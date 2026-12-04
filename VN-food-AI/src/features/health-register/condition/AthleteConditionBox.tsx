@@ -17,7 +17,7 @@ export default function AthleteConditionBox(props: ConditionBoxProps) {
         </View>
       </View>
       <View className="w-full justify-center">
-        <Text className="font-montserrat-bold text-base text-center text-charcoal-pure">
+        <Text className="font-app-bold text-base text-center text-charcoal-pure">
           Vận động viên
         </Text>
       </View>

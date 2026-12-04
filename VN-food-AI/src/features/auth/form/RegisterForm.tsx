@@ -74,7 +74,7 @@ export default function RegisterForm() {
       <FormProvider {...form}>
         <View className="bg-canvas-white rounded-[24px] p-5 shadow-sm border border-zinc-100 mb-6">
           <View className="mb-4">
-            <Text className="font-montserrat-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
+            <Text className="font-app-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
               Họ và tên
             </Text>
             <View className="flex-row items-center bg-zinc-100 rounded-xl px-4 h-12">
@@ -83,7 +83,7 @@ export default function RegisterForm() {
                 name="full_name"
                 render={({ field }) => (
                   <TextInput
-                    className="flex-1 ml-3 font-montserrat text-[14px] text-charcoal-pure"
+                    className="flex-1 ml-3 font-app text-[14px] text-charcoal-pure"
                     placeholder="Calo Việt"
                     maxLength={320}
                     placeholderTextColor={theme.muted}
@@ -99,7 +99,7 @@ export default function RegisterForm() {
             )}
           </View>
           <View className="mb-4">
-            <Text className="font-montserrat-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
+            <Text className="font-app-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
               Địa chỉ Email
             </Text>
             <View className="flex-row items-center bg-zinc-100 rounded-xl px-4 h-12">
@@ -108,7 +108,7 @@ export default function RegisterForm() {
                 name="email"
                 render={({ field }) => (
                   <TextInput
-                    className="flex-1 ml-3 font-montserrat text-[14px] text-charcoal-pure"
+                    className="flex-1 ml-3 font-app text-[14px] text-charcoal-pure"
                     placeholder="caloviet@example.com"
                     placeholderTextColor={theme.muted}
                     keyboardType="email-address"
@@ -126,7 +126,7 @@ export default function RegisterForm() {
           </View>
 
           <View className="mb-4">
-            <Text className="font-montserrat-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
+            <Text className="font-app-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
               Mật khẩu
             </Text>
             <View className="flex-row items-center bg-zinc-100 rounded-xl px-4 h-12">
@@ -135,7 +135,7 @@ export default function RegisterForm() {
                 name="password"
                 render={({ field }) => (
                   <TextInput
-                    className="flex-1 ml-3 font-montserrat text-[14px] text-charcoal-pure"
+                    className="flex-1 ml-3 font-app text-[14px] text-charcoal-pure"
                     placeholder="Tối thiểu 8 ký tự"
                     placeholderTextColor={theme.muted}
                     maxLength={128}
@@ -161,12 +161,12 @@ export default function RegisterForm() {
             )}
           </View>
           <View className="flex-row items-center justify-between mb-2">
-            <Text className="font-montserrat text-[11px] text-zinc-500">
+            <Text className="font-app text-[11px] text-zinc-500">
               Độ mạnh mật khẩu:
             </Text>
             {form.getValues("password").length > 0 && (
               <Text
-                className={`font-montserrat-medium text-[11px] ${passwordStrength.textColorClass}`}>
+                className={`font-app-medium text-[11px] ${passwordStrength.textColorClass}`}>
                 {passwordStrength.label}
               </Text>
             )}
@@ -184,7 +184,7 @@ export default function RegisterForm() {
           </View>
 
           <View className="mb-5">
-            <Text className="font-montserrat-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
+            <Text className="font-app-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
               Xác nhận mật khẩu
             </Text>
             <View className="flex-row items-center bg-zinc-100 rounded-xl px-4 h-12">
@@ -193,7 +193,7 @@ export default function RegisterForm() {
                 name="confirmPassword"
                 render={({ field }) => (
                   <TextInput
-                    className="flex-1 ml-3 font-montserrat text-[14px] text-charcoal-pure"
+                    className="flex-1 ml-3 font-app text-[14px] text-charcoal-pure"
                     placeholder="Nhập lại mật khẩu"
                     placeholderTextColor={theme.muted}
                     maxLength={128}
@@ -230,13 +230,13 @@ export default function RegisterForm() {
                 )}
               />
             </View>
-            <Text className="flex-1 font-montserrat text-[12px] text-zinc-500 leading-4">
+            <Text className="flex-1 font-app text-[12px] text-zinc-500 leading-4">
               Tôi đồng ý với{" "}
-              <Text className="font-montserrat-semibold text-charcoal-pure">
+              <Text className="font-app-semibold text-charcoal-pure">
                 Điều khoản dịch vụ
               </Text>{" "}
               &{" "}
-              <Text className="font-montserrat-semibold text-charcoal-pure">
+              <Text className="font-app-semibold text-charcoal-pure">
                 Chính sách bảo mật
               </Text>{" "}
               của CaloViet AI
@@ -245,7 +245,7 @@ export default function RegisterForm() {
 
           {formErrors.agreeTerms && (
             <View className="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-xl">
-              <Text className="font-montserrat-medium text-xs text-rose-600 leading-4">
+              <Text className="font-app-medium text-xs text-rose-600 leading-4">
                 {formErrors.agreeTerms.message}
               </Text>
             </View>
@@ -260,7 +260,7 @@ export default function RegisterForm() {
               <ActivityIndicator size="small" color={theme.primaryForeground} />
             ) : (
               <>
-                <Text className="font-montserrat-bold text-[15px] text-primary-foreground">
+                <Text className="font-app-bold text-[15px] text-primary-foreground">
                   Tạo tài khoản mới
                 </Text>
                 <ArrowRight size={18} color={theme.primaryForeground} />
@@ -272,10 +272,10 @@ export default function RegisterForm() {
       <AlertDialog open={!!error}>
         <AlertDialogContent className="bg-canvas-white">
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-montserrat-bold">
+            <AlertDialogTitle className="font-app-bold">
               Đăng ký không thành công
             </AlertDialogTitle>
-            <AlertDialogDescription className="font-montserrat">
+            <AlertDialogDescription className="font-app">
               {typeof error?.response?.data?.detail === "string"
                 ? error.response.data.detail
                 : error?.message === "Network Error" ||
@@ -286,7 +286,7 @@ export default function RegisterForm() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogAction onPress={() => setError(null)}>
-              <Text className="font-montserrat">Xác nhận</Text>
+              <Text className="font-app">Xác nhận</Text>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

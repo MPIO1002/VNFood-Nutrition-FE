@@ -68,7 +68,7 @@ export default function MarcrosBox({
     <View
       onStartShouldSetResponder={() => true}
       className={`items-center px-3 py-2.5 rounded-2xl w-[68px] bg-brand-background border border-brand-border ${disabled && "opacity-70"}`}>
-      <Text className={`font-montserrat-bold text-xs ${macroLabelClass}`}>
+      <Text className={`font-app-bold text-xs ${macroLabelClass}`}>
         {title}
       </Text>
       <View className="flex-row items-center relative">
@@ -80,7 +80,7 @@ export default function MarcrosBox({
           keyboardType="numeric"
           maxLength={name === "calories" ? 6 : 5}
           textAlign="center"
-          className="font-montserrat-bold text-charcoal-pure w-14 p-0 m-0 border-0 z-0"
+          className="font-app-bold text-charcoal-pure w-14 p-0 m-0 border-0 z-0"
           style={{
             textAlignVertical: "center",
             includeFontPadding: false,

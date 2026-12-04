@@ -203,7 +203,7 @@ export const VerticalSliderRuler = memo(function HeightSliderRuler({
                     scrollEnabled={false}
                     multiline={false}
                     animatedProps={textProps}
-                    className="font-montserrat-medium text-white text-sm text-center"
+                    className="font-app-medium text-white text-sm text-center"
                     style={{
                       includeFontPadding: false,
                       padding: 0,

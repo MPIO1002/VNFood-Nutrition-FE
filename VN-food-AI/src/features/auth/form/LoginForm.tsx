@@ -61,7 +61,7 @@ export default function LoginForm() {
       <FormProvider {...form}>
         <View className="bg-canvas-white rounded-[24px] p-5 shadow-sm border border-zinc-100 mb-6">
           <View className="mb-4">
-            <Text className="font-montserrat-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
+            <Text className="font-app-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
               Email
             </Text>
             <View className="flex-row items-center bg-zinc-100 rounded-xl px-4 h-12">
@@ -70,7 +70,7 @@ export default function LoginForm() {
                 name="email"
                 render={({ field }) => (
                   <TextInput
-                    className="flex-1 ml-3 font-montserrat text-[14px] text-charcoal-pure"
+                    className="flex-1 ml-3 font-app text-[14px] text-charcoal-pure"
                     placeholder="caloviet@example.com"
                     placeholderTextColor={theme.muted}
                     keyboardType="email-address"
@@ -87,7 +87,7 @@ export default function LoginForm() {
           </View>
 
           <View className="mb-4">
-            <Text className="font-montserrat-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
+            <Text className="font-app-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
               Mật khẩu
             </Text>
             <View className="flex-row items-center bg-zinc-100 rounded-xl px-4 h-12">
@@ -96,7 +96,7 @@ export default function LoginForm() {
                 name="password"
                 render={({ field }) => (
                   <TextInput
-                    className="flex-1 ml-3 font-montserrat text-[14px] text-charcoal-pure"
+                    className="flex-1 ml-3 font-app text-[14px] text-charcoal-pure"
                     placeholder="••••••••"
                     placeholderTextColor={theme.muted}
                     secureTextEntry={!showPassword}
@@ -127,12 +127,12 @@ export default function LoginForm() {
               ) : (
                 <Square size={16} color={theme.muted} />
               )}
-              <Text className="font-montserrat text-[13px] text-zinc-500">
+              <Text className="font-app text-[13px] text-zinc-500">
                 Ghi nhớ đăng nhập
               </Text>
             </TouchableOpacity>
             <TouchableOpacity>
-              <Text className="font-montserrat-semibold text-[13px] text-charcoal-pure">
+              <Text className="font-app-semibold text-[13px] text-charcoal-pure">
                 Quên mật khẩu?
               </Text>
             </TouchableOpacity>
@@ -147,7 +147,7 @@ export default function LoginForm() {
               <ActivityIndicator size="small" color={theme.primaryForeground} />
             ) : (
               <>
-                <Text className="font-montserrat-bold text-[15px] text-primary-foreground">
+                <Text className="font-app-bold text-[15px] text-primary-foreground">
                   Đăng nhập ngay
                 </Text>
                 <ArrowRight size={18} color={theme.primaryForeground} />
@@ -159,10 +159,10 @@ export default function LoginForm() {
       <AlertDialog open={!!error}>
         <AlertDialogContent className="bg-canvas-white">
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-montserrat-bold">
+            <AlertDialogTitle className="font-app-bold">
               Đăng nhập không thành công
             </AlertDialogTitle>
-            <AlertDialogDescription className="font-montserrat">
+            <AlertDialogDescription className="font-app">
               {typeof error?.response?.data?.detail === "string"
                 ? error.response.data.detail
                 : error?.message === "Network Error" ||
@@ -173,7 +173,7 @@ export default function LoginForm() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogAction onPress={() => setError(null)}>
-              <Text className="font-montserrat">Xác nhận</Text>
+              <Text className="font-app">Xác nhận</Text>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

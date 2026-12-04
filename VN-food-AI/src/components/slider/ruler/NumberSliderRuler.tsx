@@ -1,5 +1,6 @@
 import { memo, useCallback, useMemo, useState } from "react";
 import { LayoutChangeEvent, View } from "react-native";
+import { APP_FONT_FAMILY } from "@/constants/theme";
 import { GestureDetector } from "react-native-gesture-handler";
 import Animated, {
   Easing,
@@ -142,7 +143,7 @@ export const NumberSliderRuler = memo(function NumberSliderRuler({
                           numberFontSize / 3
                         }
                         fill={theme.muted}
-                        fontFamily="Montserrat_400Regular"
+                        fontFamily={APP_FONT_FAMILY.regular}
                         fillOpacity={index === currentIndex ? 0 : 1}
                         fontSize={numberFontSize}
                         fontWeight="400"
@@ -160,7 +161,7 @@ export const NumberSliderRuler = memo(function NumberSliderRuler({
                           x={0}
                           y={0}
                           fill={theme.text}
-                          fontFamily="Montserrat_600SemiBold"
+                          fontFamily={APP_FONT_FAMILY.semibold}
                           fontSize={activeNumberFontSize}
                           textAnchor="middle">
                           {formatTickValue(currentIndex)}

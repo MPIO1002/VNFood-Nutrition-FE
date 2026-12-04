@@ -33,14 +33,14 @@ export default function HealthRegisterNextButton({
         className={`w-full bg-brand-action rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-40 ${disabled && "opacity-40"}`}
         disabled={disabled || disabledProp}
         onPress={onNext}>
-        <Text className="font-montserrat-bold text-[15px] text-primary-foreground">
+        <Text className="font-app-bold text-[15px] text-primary-foreground">
           {title}
         </Text>
         <ArrowRightIcon size={18} color={theme.primaryForeground} />
       </Pressable>
       <View className="w-full flex-row items-center justify-center gap-1.5 pb-1">
         <LockIcon size={12} color={"#9ca3af"} />
-        <Text className="text-xs font-montserrat text-center text-gray-400">
+        <Text className="text-xs font-app text-center text-gray-400">
           Dữ liệu được bảo mật an toàn cho lộ trình cá nhân
         </Text>
       </View>

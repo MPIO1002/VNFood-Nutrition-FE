@@ -88,7 +88,7 @@ function InputUserHealthInformationTopPanel() {
         </Pressable>
 
         <View className="absolute inset-0 items-center justify-center pointer-events-none">
-          <Text className="font-montserrat-bold text-base text-charcoal-pure">
+          <Text className="font-app-bold text-base text-charcoal-pure">
             {getPageTitle(currentStepName)}
           </Text>
         </View>
@@ -123,11 +123,11 @@ function UserProgress() {
   return (
     <View className="w-full bg-slate-100 h-15 justify-center px-5 pt-4 pb-2">
       <View className="w-full flex-row items-center">
-        <Text className="font-montserrat text-xs text-zinc-500">
+        <Text className="font-app text-xs text-zinc-500">
           Bước {currentStep + 1} trên {stepLength}
         </Text>
         <DotIcon size={16} color={theme.muted} />
-        <Text className="font-montserrat text-xs text-zinc-500">
+        <Text className="font-app text-xs text-zinc-500">
           {stepCategory}
         </Text>
       </View>

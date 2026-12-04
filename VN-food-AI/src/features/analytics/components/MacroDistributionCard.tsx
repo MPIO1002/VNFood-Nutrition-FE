@@ -57,16 +57,16 @@ export function MacroDistributionCard({
         <View className="flex-row items-center gap-2">
           <CircleDot size={22} color={theme.text} />
           <View>
-            <Text className="font-montserrat-bold text-base text-charcoal-pure">
+            <Text className="font-app-bold text-base text-charcoal-pure">
               Phân bố dinh dưỡng
             </Text>
-            <Text className="mt-1 font-montserrat text-xs text-zinc-400">
+            <Text className="mt-1 font-app text-xs text-zinc-400">
               Tỷ trọng khối lượng theo kỳ
             </Text>
           </View>
         </View>
         <View className="rounded-lg bg-zinc-100 px-3 py-2">
-          <Text className="font-montserrat-semibold text-xs text-zinc-600">
+          <Text className="font-app-semibold text-xs text-zinc-600">
             {period === "week" ? "Tuần" : "Tháng"}
           </Text>
         </View>
@@ -103,10 +103,10 @@ export function MacroDistributionCard({
             ))}
           </Svg>
           <View className="absolute items-center">
-            <Text className="font-montserrat-bold text-sm text-charcoal-pure">
+            <Text className="font-app-bold text-sm text-charcoal-pure">
               {numberFormat.format(totalGrams)}
             </Text>
-            <Text className="font-montserrat text-[10px] text-zinc-500">
+            <Text className="font-app text-[10px] text-zinc-500">
               Tổng g
             </Text>
           </View>
@@ -118,10 +118,10 @@ export function MacroDistributionCard({
               <View key={label} className="flex-row items-center gap-2">
                 <Icon size={17} color={color} />
                 <View className="flex-1">
-                  <Text className="font-montserrat-semibold text-xs text-charcoal-pure">
+                  <Text className="font-app-semibold text-xs text-charcoal-pure">
                     {label}
                   </Text>
-                  <Text className="mt-0.5 font-montserrat text-[11px] text-zinc-500">
+                  <Text className="mt-0.5 font-app text-[11px] text-zinc-500">
                     {numberFormat.format(percentage)}% ·{" "}
                     {numberFormat.format(grams)}g
                   </Text>

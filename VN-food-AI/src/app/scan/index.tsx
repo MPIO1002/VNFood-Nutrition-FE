@@ -77,7 +77,7 @@ export default function ScanScreen() {
               <ChevronDownIcon size={24} color={theme.text} />
             </View>
           </PressScale>
-          <Text className="font-montserrat-bold text-xl text-charcoal-pure tracking-tight">
+          <Text className="font-app-bold text-xl text-charcoal-pure tracking-tight">
             Quét AI
           </Text>
         </View>
@@ -114,7 +114,7 @@ export default function ScanScreen() {
               <View className="absolute inset-0 items-center justify-center pt-2 px-5">
                 <View className="bg-black/60 rounded-[35px] w-full h-full items-center justify-center gap-3">
                   <ActivityIndicator size="large" color="#fff" />
-                  <Text className="text-white font-montserrat">
+                  <Text className="text-white font-app">
                     Đang xử lý...
                   </Text>
                 </View>

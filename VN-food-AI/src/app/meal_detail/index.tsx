@@ -30,20 +30,20 @@ function MacroCard({
   return (
     <View className="flex-1 rounded-2xl border border-brand-border bg-brand-background p-3">
       <Text
-        className="font-montserrat-semibold text-xs"
+        className="font-app-semibold text-xs"
         style={{ color }}
         numberOfLines={1}>
         {label}
       </Text>
       <View className="mt-2 flex-row items-baseline">
-        <Text className="font-montserrat-bold text-lg text-brand-navy">
+        <Text className="font-app-bold text-lg text-brand-navy">
           {Number(value.toFixed(1))}
         </Text>
-        <Text className="ml-1 font-montserrat-medium text-xs text-zinc-500">
+        <Text className="ml-1 font-app-medium text-xs text-zinc-500">
           g
         </Text>
       </View>
-      <Text className="mt-1 font-montserrat text-[10px] text-zinc-500">
+      <Text className="mt-1 font-app text-[10px] text-zinc-500">
         {percentage}% khối lượng
       </Text>
     </View>
@@ -121,10 +121,10 @@ export default function MealDetailScreen() {
                 <XIcon size={20} color={theme.text} />
               </Pressable>
               <View className="flex-1 items-center">
-                <Text className="font-montserrat-bold text-base text-brand-navy">
+                <Text className="font-app-bold text-base text-brand-navy">
                   {`${day} tháng ${month}`}
                 </Text>
-                <Text className="font-montserrat text-xs text-zinc-500">
+                <Text className="font-app text-xs text-zinc-500">
                   Nhật ký bữa ăn · {year}
                 </Text>
               </View>
@@ -156,18 +156,18 @@ export default function MealDetailScreen() {
                     <View className="grow justify-between rounded-3xl border border-brand-border bg-canvas-white p-5">
                       <View className="flex-row items-center justify-between">
                         <View className="min-w-0 flex-1 pr-3">
-                          <Text className="font-montserrat-semibold text-xs uppercase tracking-wider text-zinc-500">
+                          <Text className="font-app-semibold text-xs uppercase tracking-wider text-zinc-500">
                             Bữa ăn đã ghi nhận
                           </Text>
                           <Text
-                            className="mt-1 font-montserrat-bold text-xl text-brand-navy"
+                            className="mt-1 font-app-bold text-xl text-brand-navy"
                             numberOfLines={2}>
                             {currentMeal.dish_name || "Bữa ăn"}
                           </Text>
                         </View>
                         <View className="flex-row items-center gap-1.5 rounded-xl bg-brand-action px-3 py-2.5">
                           <Flame size={16} color={theme.primaryForeground} />
-                          <Text className="font-montserrat-bold text-sm text-primary-foreground">
+                          <Text className="font-app-bold text-sm text-primary-foreground">
                             {Math.round(currentMeal.total_calories)}
                             <Text className="text-[10px]"> kcal</Text>
                           </Text>
@@ -183,14 +183,14 @@ export default function MealDetailScreen() {
                                 color={mealTypeColor}
                               />
                             )}
-                            <Text className="font-montserrat-medium text-xs text-brand-navy">
+                            <Text className="font-app-medium text-xs text-brand-navy">
                               {mealTypeOption.label}
                             </Text>
                           </View>
                         )}
                         <View className="flex-row items-center gap-1.5 rounded-full border border-brand-border bg-brand-background px-3 py-1.5">
                           <Clock3 size={14} color={theme.primarySurface} />
-                          <Text className="font-montserrat-medium text-xs text-brand-navy">
+                          <Text className="font-app-medium text-xs text-brand-navy">
                             {consumedTime}
                           </Text>
                         </View>
@@ -198,10 +198,10 @@ export default function MealDetailScreen() {
 
                       <View className="mt-5 border-t border-brand-border pt-4">
                         <View className="mb-3 flex-row items-end justify-between">
-                          <Text className="font-montserrat-semibold text-sm text-brand-navy">
+                          <Text className="font-app-semibold text-sm text-brand-navy">
                             Dinh dưỡng
                           </Text>
-                          <Text className="font-montserrat text-[10px] text-zinc-500">
+                          <Text className="font-app text-[10px] text-zinc-500">
                             Tỷ lệ theo khối lượng
                           </Text>
                         </View>
@@ -248,7 +248,7 @@ export default function MealDetailScreen() {
               </>
             ) : (
               <View className="mx-5 mt-8 rounded-3xl border border-brand-border bg-canvas-white p-6">
-                <Text className="text-center font-montserrat-semibold text-brand-navy">
+                <Text className="text-center font-app-semibold text-brand-navy">
                   Chưa có bữa ăn nào trong ngày này.
                 </Text>
               </View>

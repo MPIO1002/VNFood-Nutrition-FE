@@ -100,10 +100,10 @@ export default function IngredientItemBox({
         className="bg-canvas-white border border-zinc-200 rounded-2xl gap-3 p-3">
         <View className="flex-row items-center gap-3">
           <View className="flex-1">
-            <Text className="font-montserrat-medium text-charcoal-pure">
+            <Text className="font-app-medium text-charcoal-pure">
               {data.name || "Thành phần"}
             </Text>
-            <Text className="font-montserrat-small text-zinc-500">
+            <Text className="font-app text-zinc-500">
               ({weightInput}g)
             </Text>
           </View>
@@ -128,7 +128,7 @@ export default function IngredientItemBox({
                 keyboardType="numeric"
                 textAlign="center"
                 maxLength={6}
-                className="font-montserrat-bold text-charcoal-pure"
+                className="font-app-bold text-charcoal-pure"
                 style={{
                   padding: 0,
                   margin: 0,
@@ -141,7 +141,7 @@ export default function IngredientItemBox({
                 }}
               />
               <Text
-                className="font-montserrat-semibold text-charcoal-pure"
+                className="font-app-semibold text-charcoal-pure"
                 style={{
                   fontSize: 12,
                   lineHeight: 18,
@@ -176,7 +176,7 @@ export default function IngredientItemBox({
             entering={FadeInDown.duration(250)}
             exiting={FadeOutDown.duration(250)}
             className="justify-center items-center gap-2">
-            <Text className="text-gray-400 font-montserrat">Đơn vị g</Text>
+            <Text className="text-gray-400 font-app">Đơn vị g</Text>
             <View className="flex-row gap-2">
               <MarcrosBox
                 name="calories"

@@ -25,7 +25,7 @@ export function SaveMealButton({
           <View className="flex-row items-center gap-3">
             <BookmarkCheck size={24} color={foregroundColor} />
             <Text
-              className="font-montserrat-bold text-base"
+              className="font-app-bold text-base"
               style={{ color: foregroundColor }}>
               {state === "saved"
                 ? "Đã lưu bữa ăn vào nhật ký !"

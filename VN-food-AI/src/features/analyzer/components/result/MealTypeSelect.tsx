@@ -7,6 +7,7 @@ import { MealType } from "@/features/meal/type/meal";
 import { ClockIcon } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { APP_FONT_FAMILY } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 
 export interface MealTypeSelectProps {
@@ -35,10 +36,10 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   optionLabel: {
-    fontFamily: "Montserrat_400Regular",
+    fontFamily: APP_FONT_FAMILY.regular,
   },
   selectedOptionLabel: {
-    fontFamily: "Montserrat_600SemiBold",
+    fontFamily: APP_FONT_FAMILY.semibold,
   },
 });
 
@@ -92,13 +93,13 @@ export default function MealTypeSelect({
           <Icon as={ClockIcon} color={theme.text} size={22} />
           <Text
             numberOfLines={1}
-            className="shrink font-montserrat-semibold text-[12px] text-brand-navy">
+            className="shrink font-app-semibold text-[12px] text-brand-navy">
             Phân loại bữa ăn
           </Text>
         </View>
         <View className="shrink-0 flex-row items-center gap-2 rounded-full border border-brand-border bg-brand-background px-3 py-2">
           <View className="size-2 rounded-full bg-brand-accent" />
-          <Text className="font-montserrat text-xs text-zinc-600">
+          <Text className="font-app text-xs text-zinc-600">
             {formattedTime} •{" "}
             {isManuallySelected ? "Đã chọn thủ công" : "Đề xuất tự động"}
           </Text>

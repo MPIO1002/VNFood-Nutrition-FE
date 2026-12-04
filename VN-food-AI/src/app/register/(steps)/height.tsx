@@ -43,10 +43,10 @@ export default function InputHeightScreen() {
       }>
       <View className="flex-1">
         <View className="w-full">
-          <Text className="font-montserrat-bold text-2xl text-charcoal-pure">
+          <Text className="font-app-bold text-2xl text-charcoal-pure">
             Chiều cao hiện tại của bạn là bao nhiêu ?
           </Text>
-          <Text className="font-montserrat text-sm text-gray-400 mt-1">
+          <Text className="font-app text-sm text-gray-400 mt-1">
             CaloViet AI sử dụng chỉ số này để tính mức chuyển hóa cơ bản (BMR) và
             định lượng thâm hụt năng lượng chính xác.
           </Text>
@@ -58,7 +58,7 @@ export default function InputHeightScreen() {
             className={`py-1.5 px-4 rounded-full items-center justify-center ${mode === "cm" ? "bg-charcoal-action shadow-sm" : "shadow-none"}`}
             onPress={() => setMode("cm")}>
             <Text
-              className={`font-montserrat-medium text-sm ${mode === "cm" ? "text-white" : "text-zinc-500"}`}>
+              className={`font-app-medium text-sm ${mode === "cm" ? "text-white" : "text-zinc-500"}`}>
               cm
             </Text>
           </TouchableOpacity>
@@ -67,12 +67,12 @@ export default function InputHeightScreen() {
             onPress={() => setMode("ft")}>
             <View className="flex-row items-center">
               <Text
-                className={`font-montserrat-medium text-sm ${mode === "ft" ? "text-white" : "text-zinc-500"}`}>
+                className={`font-app-medium text-sm ${mode === "ft" ? "text-white" : "text-zinc-500"}`}>
                 ft
               </Text>
               <Dot width={10} color={mode === "ft" ? "#fff" : "#71717A"}></Dot>
               <Text
-                className={`font-montserrat-medium text-sm ${mode === "ft" ? "text-white" : "text-zinc-500"}`}>
+                className={`font-app-medium text-sm ${mode === "ft" ? "text-white" : "text-zinc-500"}`}>
                 in
               </Text>
             </View>

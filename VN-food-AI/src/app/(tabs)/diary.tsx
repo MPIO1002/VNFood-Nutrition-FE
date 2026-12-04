@@ -46,7 +46,7 @@ export default function DiaryScreen() {
     <View className="bg-transparent w-full h-full">
       {error ? (
         <View className="justify-center items-center">
-          <Text className="font-montserrat text-charcoal-pure">
+          <Text className="font-app text-charcoal-pure">
             Không thể tải nhật kí. Vui lòng thử lại sau
           </Text>
         </View>
@@ -79,7 +79,7 @@ export default function DiaryScreen() {
                     display: isEnd ? "flex" : "none",
                   }}>
                   {userRegisterDate && (
-                    <Text className="font-montserrat-semibold text-center text-charcoal-pure">
+                    <Text className="font-app-semibold text-center text-charcoal-pure">
                       {`Bạn đã bắt đầu hành trình với chúng tôi từ ${dateUtils.getMonthLabel(userRegisterDate?.getMonth() + 1)} năm ${userRegisterDate?.getFullYear()}`}
                     </Text>
                   )}
@@ -118,10 +118,10 @@ export default function DiaryScreen() {
                   <View className="flex-row w-1/2 justify-center gap-2">
                     <HeartIcon size={19} fill={"#FFC928"} color={"#FFC928"} />
                     <View className="flex-row justify-center items-center gap-1">
-                      <Text className="font-montserrat-bold text-charcoal-pure">
+                      <Text className="font-app-bold text-charcoal-pure">
                         {locketCaloCount}
                       </Text>
-                      <Text className="font-montserrat-semibold text-charcoal-pure">
+                      <Text className="font-app-semibold text-charcoal-pure">
                         Locket Calo
                       </Text>
                     </View>
@@ -130,8 +130,8 @@ export default function DiaryScreen() {
                   <View className="flex-row w-1/2 justify-center gap-2">
                     <FlameIcon size={19} color={"orange"} fill={"orange"} />
                     <View className="flex-row justify-center items-center gap-1">
-                      <Text className="font-montserrat-semibold text-charcoal-pure">Chuỗi</Text>
-                      <Text className="font-montserrat-bold text-charcoal-pure">
+                      <Text className="font-app-semibold text-charcoal-pure">Chuỗi</Text>
+                      <Text className="font-app-bold text-charcoal-pure">
                         {`${streakDays} ngày`}
                       </Text>
                     </View>

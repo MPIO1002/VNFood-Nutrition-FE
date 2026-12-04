@@ -19,26 +19,26 @@ export function BalancedPlanBox(props: PlanBoxProps) {
         </View>
         <View className="flex-1">
           <View className="flex-row gap-2 items-center">
-            <Text className="font-montserrat-bold text-charcoal-pure">Giữ cân & Săn chắc</Text>
+            <Text className="font-app-bold text-charcoal-pure">Giữ cân & Săn chắc</Text>
             <Badge className="bg-brand-background">
-              <Text className="font-montserrat-bold text-brand-accent text-xs">
+              <Text className="font-app-bold text-brand-accent text-xs">
                 Tối ưu
               </Text>
             </Badge>
           </View>
-          <Text className="font-montserrat text-sm text-charcoal-pure">
+          <Text className="font-app text-sm text-charcoal-pure">
             Tái cấu trúc cơ thể & Tăng trao đổi chất
           </Text>
         </View>
       </View>
-      <Text className="font-montserrat text-sm text-charcoal-pure">
+      <Text className="font-app text-sm text-charcoal-pure">
         Cân bằng hoàn hảo giữa năng lượng nạp vào và tiêu hao, kích thích đốt mỡ
         nền và săn chắc cơ thể mà không gây kiệt sức.
       </Text>
       <View className="w-full">
         <Badge className="bg-gray-200 self-start">
           <Icon as={Circle} size={10} fill={theme.text} color={theme.text}></Icon>
-          <Text className="font-montserrat-medium text-sm text-charcoal-pure">
+          <Text className="font-app-medium text-sm text-charcoal-pure">
             Khuyến nghị: 2.200 kcal/ngày
           </Text>
         </Badge>
@@ -46,7 +46,7 @@ export function BalancedPlanBox(props: PlanBoxProps) {
       <View className="w-full flex-row items-center py-2 gap-2">
         <Badge className="bg-brand-background self-start">
           <Icon as={Circle} size={10} fill={theme.accent} color={theme.accent}></Icon>
-          <Text className="font-montserrat-medium text-sm text-brand-accent">
+          <Text className="font-app-medium text-sm text-brand-accent">
             BMR: 1.620 kcal
           </Text>
         </Badge>
@@ -57,7 +57,7 @@ export function BalancedPlanBox(props: PlanBoxProps) {
               size={10}
               fill={theme.primarySurface}
               color={theme.primarySurface}></Icon>
-            <Text className="font-montserrat-medium text-sm text-macro-carbs">
+            <Text className="font-app-medium text-sm text-macro-carbs">
               TDEE: 2.200 kcal
             </Text>
           </Badge>

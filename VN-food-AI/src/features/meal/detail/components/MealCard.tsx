@@ -1,7 +1,7 @@
 import { MealResponse } from "@/api/generated/model";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Image } from "expo-image";
-import { cssInterop, StyleSheet } from "nativewind";
+import { cssInterop } from "nativewind";
 import { View } from "react-native";
 import Animated, {
   Easing,
@@ -31,7 +31,10 @@ export default function MealCard({
 }: MealCardProps) {
   const style = useAnimatedStyle(() => {
     const isActive = activeIndex.value === index;
-    const config = { duration: 300, easing: Easing.out(Easing.cubic) };
+    const config = {
+      duration: 300,
+      easing: Easing.out(Easing.cubic),
+    };
 
     return {
       transform: [{ scale: withTiming(isActive ? 1 : 0.9, config) }],
@@ -39,33 +42,56 @@ export default function MealCard({
     };
   });
 
-  const blurStyle = useAnimatedStyle(() => ({
-    opacity: withTiming(activeIndex.value === index ? 0 : 1, { duration: 300 }),
-  }));
-
   return (
-    <View style={{ width: slot }} className="items-center">
+    <View
+      style={{
+        width: slot,
+        alignItems: "center",
+        overflow: "visible",
+      }}
+    >
       <Animated.View
-        style={[{ width, height: width }, style]}
-        className="overflow-hidden rounded-[32px] bg-neutral-200">
-        {meal && meal.image_url ? (
+        style={[
+          {
+            width,
+            height: width,
+            position: "relative",
+            overflow: "visible",
+          },
+          style,
+        ]}
+      >
+        {meal?.image_url ? (
           <>
+            {/* Ảnh món ăn */}
             <Image
               source={{ uri: meal.image_url }}
-              className="h-full w-full"
+              style={{
+                position: "absolute",
+                width: "90%",
+                height: "90%",
+                top: "5%",
+                left: "5%",
+                zIndex: 1,
+              }}
               contentFit="cover"
               transition={150}
             />
-            <Animated.View
-              style={[StyleSheet.absoluteFill, blurStyle]}
-              pointerEvents="none">
-              <Image
-                source={{ uri: meal.image_url }}
-                className="h-full w-full"
-                contentFit="cover"
-                blurRadius={50}
-              />
-            </Animated.View>
+
+            {/* Khung tem */}
+            <Image
+              source={require("@/assets/images/stamp.webp")}
+              style={{
+                position: "absolute",
+                width: "100%",
+                height: "100%",
+                top: 0,
+                left: 0,
+                zIndex: 2,
+              }}
+              contentFit="contain"
+              pointerEvents="none"
+            />
           </>
         ) : isOnScreen ? (
           <Skeleton className="w-full h-full bg-gray-400" />

@@ -56,16 +56,16 @@ export default function ProfileScreen() {
     return (
       <SafeAreaView className="flex-1 items-center justify-center bg-transparent px-6">
         <UserRound size={42} color={theme.muted} />
-        <Text className="mt-4 font-montserrat-semibold text-lg text-charcoal-pure">
+        <Text className="mt-4 font-app-semibold text-lg text-charcoal-pure">
           Chưa đăng nhập
         </Text>
-        <Text className="mt-2 text-center font-montserrat text-xs leading-5 text-zinc-500">
+        <Text className="mt-2 text-center font-app text-xs leading-5 text-zinc-500">
           Đăng nhập để xem hồ sơ và theo dõi chỉ số dinh dưỡng.
         </Text>
         <Pressable
           className="mt-5 rounded-xl bg-charcoal-action px-6 py-3"
           onPress={() => router.replace("/")}>
-          <Text className="font-montserrat-semibold text-sm text-white">
+          <Text className="font-app-semibold text-sm text-white">
             Đăng nhập ngay
           </Text>
         </Pressable>
@@ -84,13 +84,13 @@ export default function ProfileScreen() {
             paddingHorizontal: 24,
           }}>
           <AlertCircle size={36} color="#E11D48" />
-          <Text className="mt-3 text-center font-montserrat text-sm text-charcoal-pure">
+          <Text className="mt-3 text-center font-app text-sm text-charcoal-pure">
             Không thể tải hồ sơ.
           </Text>
           <Pressable
             className="mt-4 rounded-xl bg-charcoal-action px-5 py-3"
             onPress={() => profileQuery.refetch()}>
-            <Text className="font-montserrat-semibold text-sm text-white">
+            <Text className="font-app-semibold text-sm text-white">
               Thử lại
             </Text>
           </Pressable>
@@ -113,10 +113,10 @@ export default function ProfileScreen() {
       <AlertDialog open={isShowAlert}>
         <AlertDialogContent className="bg-canvas-white">
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-montserrat-bold">
+            <AlertDialogTitle className="font-app-bold">
               {alertContent.title}
             </AlertDialogTitle>
-            <AlertDialogDescription className="font-montserrat">
+            <AlertDialogDescription className="font-app">
               {alertContent.description}
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -124,7 +124,7 @@ export default function ProfileScreen() {
             <AlertDialogAction
               className="bg-charcoal-action"
               onPress={() => setIsShowAlert(false)}>
-              <Text className="font-montserrat text-white">Xác nhận</Text>
+              <Text className="font-app text-white">Xác nhận</Text>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

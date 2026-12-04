@@ -5,6 +5,7 @@ import {
 } from "@/constants/containers";
 import { Ban, Package } from "lucide-react-native";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { APP_FONT_FAMILY } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 
 export interface ContainerSelectorProps {
@@ -19,9 +20,9 @@ export function ContainerSelector({ selectedContainer, onSelectContainer }: Cont
       <View className="flex-row items-end justify-between px-4 mb-3">
         <View className="flex-row items-center gap-1.5">
           <Package size={18} color={theme.text} />
-          <Text className="font-montserrat-bold text-charcoal-pure text-base">Đồ đựng</Text>
+          <Text className="font-app-bold text-charcoal-pure text-base">Đồ đựng</Text>
         </View>
-        <Text className="font-montserrat-medium text-zinc-500 text-[11px] mb-0.5">
+        <Text className="font-app-medium text-zinc-500 text-[11px] mb-0.5">
           Chọn để AI ước lượng tốt hơn
         </Text>
       </View>
@@ -129,10 +130,10 @@ const styles = StyleSheet.create({
   },
   chipLabel: {
     fontSize: 11,
-    fontFamily: "Montserrat-SemiBold",
+    fontFamily: APP_FONT_FAMILY.semibold,
   },
   chipSubtitle: {
     fontSize: 9,
-    fontFamily: "Montserrat-Medium",
+    fontFamily: APP_FONT_FAMILY.medium,
   },
 });

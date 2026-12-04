@@ -54,10 +54,10 @@ export default function AnalyticsScreen() {
       showsVerticalScrollIndicator={false}>
       <View className="flex-row items-center justify-between">
         <View className="mr-2 flex-1">
-          <Text className="font-montserrat-bold text-base text-charcoal-pure">
+          <Text className="font-app-bold text-base text-charcoal-pure">
             Thống kê dinh dưỡng
           </Text>
-          <Text className="mt-1 font-montserrat text-xs text-zinc-500">
+          <Text className="mt-1 font-app text-xs text-zinc-500">
             Theo dõi tiến độ và nhật ký bữa ăn
           </Text>
         </View>
@@ -95,14 +95,14 @@ export default function AnalyticsScreen() {
           <AnalyticsSkeleton />
         ) : isError ? (
           <View className="items-center gap-3 rounded-2xl border border-rose-200 bg-canvas-white px-5 py-8">
-            <Text className="text-center font-montserrat text-sm text-rose-700">
+            <Text className="text-center font-app text-sm text-rose-700">
               Không thể tải thống kê cho kỳ này.
             </Text>
             <Pressable
               accessibilityRole="button"
               className="rounded-lg bg-charcoal-action px-4 py-2"
               onPress={() => void refetch()}>
-              <Text className="font-montserrat-semibold text-sm text-white">
+              <Text className="font-app-semibold text-sm text-white">
                 Thử lại
               </Text>
             </Pressable>
@@ -111,7 +111,7 @@ export default function AnalyticsScreen() {
           <>
             {metrics.mealCount === 0 && (
               <View className="rounded-xl border border-zinc-200 bg-canvas-white px-4 py-3">
-                <Text className="font-montserrat text-sm text-zinc-600">
+                <Text className="font-app text-sm text-zinc-600">
                   Chưa có bữa ăn nào được ghi nhận trong kỳ này.
                 </Text>
               </View>

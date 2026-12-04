@@ -33,18 +33,18 @@ export function InsightsCard({
       <View className="flex-row items-center justify-between">
         <View className="flex-row items-center gap-3">
           <Lightbulb size={22} color={theme.primarySurface} />
-          <Text className="font-montserrat-bold text-base text-charcoal-pure">
+          <Text className="font-app-bold text-base text-charcoal-pure">
             Nhận xét
           </Text>
         </View>
         <Sparkles size={22} color={theme.accent} />
       </View>
       <View className="mt-4 rounded-2xl border border-brand-border bg-brand-background p-4">
-        <Text className="font-montserrat text-sm leading-6 text-zinc-500">
+        <Text className="font-app text-sm leading-6 text-zinc-500">
           {metrics.targetCalories === null
             ? `Trong ${periodLabel}, bạn đã ghi nhận `
             : `Trong ${periodLabel}, bạn đã nạp `}
-          <Text className="font-montserrat-bold text-charcoal-pure">
+          <Text className="font-app-bold text-charcoal-pure">
             {numberFormat.format(metrics.totalCalories)} kcal
           </Text>{" "}
           {metrics.targetCalories === null ? (
@@ -52,13 +52,13 @@ export function InsightsCard({
           ) : (
             <>
               trên mục tiêu{" "}
-              <Text className="font-montserrat-bold text-charcoal-pure">
+              <Text className="font-app-bold text-charcoal-pure">
                 {numberFormat.format(metrics.targetCalories)} kcal
               </Text>
               {completion !== null && (
                 <>
                   {" "}(
-                  <Text className="font-montserrat-bold text-charcoal-pure">
+                  <Text className="font-app-bold text-charcoal-pure">
                     {percentFormat.format(completion)}%
                   </Text>
                   )
@@ -74,13 +74,13 @@ export function InsightsCard({
           )}
         </Text>
         <View className="my-3 h-px bg-brand-border" />
-        <Text className="font-montserrat text-sm leading-6 text-zinc-500">
+        <Text className="font-app text-sm leading-6 text-zinc-500">
           Nhật ký có dữ liệu trong{" "}
-          <Text className="font-montserrat-bold text-charcoal-pure">
+          <Text className="font-app-bold text-charcoal-pure">
             {metrics.daysLogged} / {metrics.daysInPeriod}
           </Text>{" "}
           ngày, gồm{" "}
-          <Text className="font-montserrat-bold text-charcoal-pure">
+          <Text className="font-app-bold text-charcoal-pure">
             {numberFormat.format(metrics.mealCount)} bữa ăn
           </Text>{" "}
           được ghi nhận trong kỳ.

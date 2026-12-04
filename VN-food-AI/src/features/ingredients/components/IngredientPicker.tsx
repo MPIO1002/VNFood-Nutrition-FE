@@ -41,7 +41,7 @@ export default function IngredientPicker({
       <View className="w-full px-2 mt-5">
         <Autocomplete
           className="w-full"
-          inputClassName="border border-gray-200 rounded-2xl bg-gray-100 text-charcoal-pure font-montserrat"
+          inputClassName="border border-gray-200 rounded-2xl bg-gray-100 text-charcoal-pure font-app"
           data={ingredients}
           query={query}
           placeholder="Nhập tên nguyên liệu"

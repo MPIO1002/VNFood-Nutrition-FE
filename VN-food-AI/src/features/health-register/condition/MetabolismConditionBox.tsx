@@ -14,7 +14,7 @@ export default function MetabolismConditionBox(props: ConditionBoxProps) {
         </View>
       </View>
       <View className="w-full justify-center">
-        <Text className="font-montserrat-bold text-base text-center text-charcoal-pure">
+        <Text className="font-app-bold text-base text-center text-charcoal-pure">
           Tình trạng bệnh lý
         </Text>
       </View>

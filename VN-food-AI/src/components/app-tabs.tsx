@@ -83,7 +83,7 @@ function CustomTabBar({ state, descriptors, navigation }: any) {
                   >
                     <Icon size={26} color="#FFFFFF" />
                   </View>
-                  <Text className="font-montserrat-semibold text-[11px] text-charcoal-pure mt-1">
+                  <Text className="font-app-semibold text-[11px] text-charcoal-pure mt-1">
                     {label}
                   </Text>
                 </View>
@@ -105,7 +105,7 @@ function CustomTabBar({ state, descriptors, navigation }: any) {
           >
             <Icon size={24} color={color} strokeWidth={isFocused ? 2.5 : 2} />
             <Text 
-              className={`font-montserrat text-[10px] ${isFocused ? 'font-montserrat-semibold text-charcoal-pure' : 'text-zinc-500'}`}
+              className={`font-app text-[10px] ${isFocused ? 'font-app-semibold text-charcoal-pure' : 'text-zinc-500'}`}
             >
               {label}
             </Text>

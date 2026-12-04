@@ -17,14 +17,14 @@ export default function MaleGenderBox(props: GenderBoxProps) {
         </View>
         <View className="flex-1">
           <View className="flex-row items-center gap-1">
-            <Text className="font-montserrat-bold items-center text-charcoal-pure">
+            <Text className="font-app-bold items-center text-charcoal-pure">
               Nam giới
             </Text>
             <View className="bg-zinc-300 py-1 px-2 rounded-2xl -translate-y-0.5">
-              <Text className="font-montserrat text-xs text-gray-500">XY</Text>
+              <Text className="font-app text-xs text-gray-500">XY</Text>
             </View>
           </View>
-          <Text className="font-montserrat text-xs text-gray-400 leading-none">
+          <Text className="font-app text-xs text-gray-400 leading-none">
             Hệ số chuyển hóa BMR cao hơn
           </Text>
         </View>

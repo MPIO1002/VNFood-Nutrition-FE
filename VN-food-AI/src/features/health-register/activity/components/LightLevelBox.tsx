@@ -18,8 +18,8 @@ export default function LightLevelBoxLevelBox(props: ActivityLevelBoxProps) {
           </View>
         </View>
         <View className="flex-1">
-          <Text className="font-montserrat-bold text-charcoal-pure">Vận động nhẹ</Text>
-          <Text className="font-montserrat text-xs text-gray-400">
+          <Text className="font-app-bold text-charcoal-pure">Vận động nhẹ</Text>
+          <Text className="font-app text-xs text-gray-400">
             Tập thể dục nhẹ hoặc đi bộ khoảng 1-3 ngày/tuần
           </Text>
           <View className="flex-row items-center gap-2 mt-2 w-full">
@@ -29,7 +29,7 @@ export default function LightLevelBoxLevelBox(props: ActivityLevelBoxProps) {
               color={props.activated ? "green" : "gray"}
             />
             <Text
-              className={`font-montserrat-medium text-xs ${props.activated ? "text-charcoal-pure" : "text-gray-500"}`}>
+              className={`font-app-medium text-xs ${props.activated ? "text-charcoal-pure" : "text-gray-500"}`}>
               Hệ số PAL: 1.375
             </Text>
           </View>

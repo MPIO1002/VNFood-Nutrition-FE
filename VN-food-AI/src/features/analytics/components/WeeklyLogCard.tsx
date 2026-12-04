@@ -25,13 +25,13 @@ function LogStat({
   return (
     <View className="flex-1 items-center">
       <Icon size={21} color={color} />
-      <Text className="mt-2 font-montserrat-bold text-2xl text-charcoal-pure">
+      <Text className="mt-2 font-app-bold text-2xl text-charcoal-pure">
         {value}
       </Text>
-      <Text className="font-montserrat-semibold text-xs text-charcoal-pure">
+      <Text className="font-app-semibold text-xs text-charcoal-pure">
         {label}
       </Text>
-      <Text className="mt-1 text-center font-montserrat text-[10px] text-zinc-400">
+      <Text className="mt-1 text-center font-app text-[10px] text-zinc-400">
         {detail}
       </Text>
     </View>
@@ -51,10 +51,10 @@ export function WeeklyLogCard({
   return (
     <View className="rounded-[24px] border border-border-hairline bg-canvas-white p-5">
       <View className="flex-row items-center justify-between">
-        <Text className="font-montserrat-semibold text-xs uppercase tracking-wider text-zinc-400">
+        <Text className="font-app-semibold text-xs uppercase tracking-wider text-zinc-400">
           Nhật ký {periodLabel}
         </Text>
-        <Text className="font-montserrat text-xs text-zinc-500">
+        <Text className="font-app text-xs text-zinc-500">
           {metrics.adherencePercent === null
             ? "Chưa có mục tiêu"
             : `Đạt mục tiêu ${percentFormat.format(metrics.adherencePercent)}%`}

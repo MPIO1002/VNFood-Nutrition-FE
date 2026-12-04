@@ -50,10 +50,10 @@ export default function PlanChoiceScreen() {
         }>
         <View className="w-full gap-4">
           <View className="w-full">
-            <Text className="font-montserrat-bold text-2xl text-charcoal-pure">
+            <Text className="font-app-bold text-2xl text-charcoal-pure">
               Mục tiêu vóc dáng của bạn là gì?
             </Text>
-            <Text className="font-montserrat text-sm text-gray-400 mt-1">
+            <Text className="font-app text-sm text-gray-400 mt-1">
               Thuật toán CaloViet AI sẽ tự động phân bổ ngân sách calo và tỷ lệ
               đạm - đường - béo chuẩn cho cơ địa người Việt.
             </Text>

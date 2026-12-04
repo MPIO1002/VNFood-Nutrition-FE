@@ -41,10 +41,10 @@ export default function InputWeightScreen() {
       }>
       <View className="flex-1">
         <View className="w-full">
-          <Text className="font-montserrat-bold text-2xl text-charcoal-pure">
+          <Text className="font-app-bold text-2xl text-charcoal-pure">
             Cân nặng hiện tại của bạn là bao nhiêu ?
           </Text>
-          <Text className="font-montserrat text-sm text-gray-400 mt-1">
+          <Text className="font-app text-sm text-gray-400 mt-1">
             CaloViet AI sử dụng chỉ số này để tính mức chuyển hóa cơ bản (BMR) và
             định lượng thâm hụt năng lượng chính xác.
           </Text>
@@ -56,7 +56,7 @@ export default function InputWeightScreen() {
             className={`py-1.5 px-4 rounded-full items-center justify-center ${mode === "kg" ? "bg-charcoal-action shadow-sm" : "shadow-none"}`}
             onPress={() => setMode("kg")}>
             <Text
-              className={`font-montserrat-medium text-sm ${mode === "kg" ? "text-white" : "text-zinc-500"}`}>
+              className={`font-app-medium text-sm ${mode === "kg" ? "text-white" : "text-zinc-500"}`}>
               kg
             </Text>
           </TouchableOpacity>
@@ -64,7 +64,7 @@ export default function InputWeightScreen() {
             className={`py-1.5 px-4 rounded-full items-center justify-center ${mode === "lbs" ? "bg-charcoal-action shadow-sm" : "shadow-none"}`}
             onPress={() => setMode("lbs")}>
             <Text
-              className={`font-montserrat-medium text-sm ${mode === "lbs" ? "text-white" : "text-zinc-500"}`}>
+              className={`font-app-medium text-sm ${mode === "lbs" ? "text-white" : "text-zinc-500"}`}>
               lbs
             </Text>
           </TouchableOpacity>

@@ -70,7 +70,7 @@ export default function ConditionCheckScreen() {
           entering={FadeIn.duration(ANIMATE_DURATION)
             .delay(ANIMATE_DELAY_CHAIN_MS(1))
             .easing(Easing.out(Easing.ease))}>
-          <Text className="font-montserrat-semibold text-lg text-center text-charcoal-pure">
+          <Text className="font-app-semibold text-lg text-center text-charcoal-pure">
             Bạn có đang thuộc các trường hợp nào sau đây không ?
           </Text>
         </Animated.View>
@@ -94,7 +94,7 @@ export default function ConditionCheckScreen() {
           className="bg-brand-action rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-70"
           disabled={buttonDisabled}
           onPress={() => setIsHavingCondition(true)}>
-          <Text className="font-montserrat-bold text-lg text-primary-foreground">
+          <Text className="font-app-bold text-lg text-primary-foreground">
             Có
           </Text>
         </Pressable>
@@ -102,7 +102,7 @@ export default function ConditionCheckScreen() {
           className="border border-brand-action rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-70"
           disabled={buttonDisabled}
           onPress={onNext}>
-          <Text className="font-montserrat-bold text-lg text-charcoal-pure">
+          <Text className="font-app-bold text-lg text-charcoal-pure">
             Không
           </Text>
         </Pressable>
@@ -110,10 +110,10 @@ export default function ConditionCheckScreen() {
       <AlertDialog open={isHavingCondition}>
         <AlertDialogContent className="bg-canvas-white">
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-montserrat-bold">
+            <AlertDialogTitle className="font-app-bold">
               Nếu bạn thuộc trường hợp đặc biệt
             </AlertDialogTitle>
-            <AlertDialogDescription className="font-montserrat">
+            <AlertDialogDescription className="font-app">
               Các trường hợp này cần đánh giá chuyên môn hoặc công thức chuyên
               biệt, ứng dụng của chúng tôi không thể đáp ứng các trường hợp trên
             </AlertDialogDescription>
@@ -122,7 +122,7 @@ export default function ConditionCheckScreen() {
             <AlertDialogAction
               className="bg-charcoal-action"
               onPress={() => onBackAuthPage()}>
-              <Text className="font-montserrat text-white">Quay lại</Text>
+              <Text className="font-app text-white">Quay lại</Text>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

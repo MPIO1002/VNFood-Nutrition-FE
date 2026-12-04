@@ -14,7 +14,7 @@ export default function PregnantConditionBox(props: ConditionBoxProps) {
         </View>
       </View>
       <View className="w-full justify-center">
-        <Text className="font-montserrat-bold text-sm text-center text-charcoal-pure">
+        <Text className="font-app-bold text-sm text-center text-charcoal-pure">
           Đang mang thai
         </Text>
       </View>

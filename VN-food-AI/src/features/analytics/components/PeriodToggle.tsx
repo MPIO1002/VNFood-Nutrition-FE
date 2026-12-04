@@ -20,7 +20,7 @@ export function PeriodToggle({
             className={`rounded-full px-5 py-2 ${selected ? "bg-charcoal-action" : ""}`}
             onPress={() => onChange(value)}>
             <Text
-              className={`font-montserrat-semibold text-xs ${selected ? "font-montserrat-bold text-white" : "text-zinc-500"}`}>
+              className={`font-app-semibold text-xs ${selected ? "font-app-bold text-white" : "text-zinc-500"}`}>
               {value === "week" ? "Tuần" : "Tháng"}
             </Text>
           </Pressable>

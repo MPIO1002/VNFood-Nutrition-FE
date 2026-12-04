@@ -25,10 +25,10 @@ export function DateRangeCard({
         <ChevronLeft size={22} color={theme.text} />
       </Pressable>
       <View className="items-center">
-        <Text className="font-montserrat-bold text-base text-charcoal-pure">
+        <Text className="font-app-bold text-base text-charcoal-pure">
           {range.label}
         </Text>
-        <Text className="mt-1 font-montserrat text-xs text-zinc-400">
+        <Text className="mt-1 font-app text-xs text-zinc-400">
           {range.subtitle}
         </Text>
       </View>

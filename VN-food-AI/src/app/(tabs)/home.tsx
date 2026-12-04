@@ -84,10 +84,10 @@ export default function HomeScreen() {
         <View className="flex-row items-center justify-between pt-1">
           <View className="flex-row items-center gap-2.5 flex-1">
             <View className="flex-1 min-w-0">
-              <Text className="font-montserrat-semibold text-base text-charcoal-pure tracking-tight">
+              <Text className="font-app-semibold text-base text-charcoal-pure tracking-tight">
                 Chào {displayName}
               </Text>
-              <Text className="font-montserrat-semibold text-sm text-charcoal-pure tracking-tight">
+              <Text className="font-app-semibold text-sm text-charcoal-pure tracking-tight">
                 Sẵn sàng cho bữa ăn lành mạnh hôm nay ?
               </Text>
             </View>
@@ -135,18 +135,18 @@ export default function HomeScreen() {
           <View className="p-5 z-10">
             <View className="flex-row items-center gap-1.5 self-start px-3 py-1.5 rounded-full bg-white/10 border border-white/15 mb-3">
               <Sparkles size={12} color="#E4E4E7" />
-              <Text className="font-montserrat-bold text-[10px] text-white uppercase tracking-widest">
+              <Text className="font-app-bold text-[10px] text-white uppercase tracking-widest">
                 AI Food Scanner
               </Text>
             </View>
-            <Text className="font-montserrat-bold text-base text-white tracking-tight mb-1.5 leading-6">
+            <Text className="font-app-bold text-base text-white tracking-tight mb-1.5 leading-6">
               Nhận diện tức thì các món ăn Việt
             </Text>
-            <Text className="font-montserrat text-[13px] text-white/80 leading-5 mb-3">
+            <Text className="font-app text-[13px] text-white/80 leading-5 mb-3">
               Thuật toán nội suy thể tích ước lượng khối lượng món ăn tự động.
             </Text>
             <View className="self-start px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
-              <Text className="font-montserrat-medium text-xs text-white/90">
+              <Text className="font-app-medium text-xs text-white/90">
                 Ước tính các chất dinh dưỡng của món ăn
               </Text>
             </View>
@@ -157,7 +157,7 @@ export default function HomeScreen() {
         <PressScale onPress={() => router.push("/scan")}>
           <View className="rounded-2xl bg-brand-action border border-charcoal-surface h-14 flex-row items-center justify-center gap-2.5 px-6">
             <Camera size={24} color={theme.primaryForeground} />
-            <Text className="font-montserrat-bold text-base text-primary-foreground tracking-tight flex-1 text-center">
+            <Text className="font-app-bold text-base text-primary-foreground tracking-tight flex-1 text-center">
               Quét bữa ăn ngay
             </Text>
             <ArrowRight size={20} color={theme.primaryForeground} />
@@ -168,15 +168,15 @@ export default function HomeScreen() {
         <View className="gap-3">
           <View className="flex-row items-center justify-between px-0.5">
             <View>
-              <Text className="font-montserrat-bold text-base text-charcoal-pure tracking-tight">
+              <Text className="font-app-bold text-base text-charcoal-pure tracking-tight">
                 Cách CaloViet AI hoạt động
               </Text>
-              <Text className="font-montserrat text-xs text-zinc-500 mt-0.5">
+              <Text className="font-app text-xs text-zinc-500 mt-0.5">
                 Quy trình lượng hóa món ăn chỉ trong 2 giây
               </Text>
             </View>
             <Pressable>
-              <Text className="font-montserrat-semibold text-xs text-charcoal-pure">
+              <Text className="font-app-semibold text-xs text-charcoal-pure">
                 Xem thêm
               </Text>
             </Pressable>
@@ -199,19 +199,19 @@ export default function HomeScreen() {
                       <Icon size={22} color={theme.text} />
                     </View>
                     <View className="self-start px-2 py-0.5 rounded bg-zinc-100 mb-1.5">
-                      <Text className="font-montserrat-bold text-[10px] text-zinc-600">
+                      <Text className="font-app-bold text-[10px] text-zinc-600">
                         {badge}
                       </Text>
                     </View>
-                    <Text className="font-montserrat-bold text-[15px] text-charcoal-pure leading-snug mb-1.5">
+                    <Text className="font-app-bold text-[15px] text-charcoal-pure leading-snug mb-1.5">
                       {title}
                     </Text>
-                    <Text className="font-montserrat text-xs text-zinc-500 leading-relaxed">
+                    <Text className="font-app text-xs text-zinc-500 leading-relaxed">
                       {desc}
                     </Text>
                   </View>
                   <View className="mt-4 pt-3 border-t border-zinc-100 flex-row items-center justify-between">
-                    <Text className="font-montserrat-semibold text-[11px] text-charcoal-pure">
+                    <Text className="font-app-semibold text-[11px] text-charcoal-pure">
                       {footerLabel}
                     </Text>
                     <FooterIcon size={14} color={theme.text} />

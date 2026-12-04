@@ -69,12 +69,12 @@ export function CalorieRing({
       <View className="flex-row items-center justify-between mb-4 px-1">
         <View className="flex-row items-center gap-1.5 px-3 py-1.5 bg-zinc-100 rounded-full border border-border-hairline">
           <View className="w-1.5 h-1.5 rounded-full bg-macro-burned" />
-          <Text className="font-montserrat-semibold text-[11px] text-zinc-600">AI Food Scanner</Text>
+          <Text className="font-app-semibold text-[11px] text-zinc-600">AI Food Scanner</Text>
         </View>
         <PressScale>
           <View className="flex-row items-center gap-1">
             <Text 
-              className="font-montserrat-semibold text-[13px] text-zinc-500"
+              className="font-app-semibold text-[13px] text-zinc-500"
               numberOfLines={1}
             >
               Chi tiết
@@ -101,15 +101,15 @@ export function CalorieRing({
             />
           </Svg>
           <View className="absolute items-center justify-center pointer-events-none">
-            <Text className="font-montserrat-semibold text-xs text-zinc-500 tracking-[0.5px] uppercase mb-0.5">Còn lại</Text>
+            <Text className="font-app-semibold text-xs text-zinc-500 tracking-[0.5px] uppercase mb-0.5">Còn lại</Text>
             <View className="flex-row items-baseline">
-              <Text className="font-montserrat-bold text-[34px] text-charcoal-pure tracking-[-1px]">{remaining.toLocaleString()}</Text>
-              <Text className="font-montserrat-semibold text-[14px] text-zinc-500 ml-1">kcal</Text>
+              <Text className="font-app-bold text-[34px] text-charcoal-pure tracking-[-1px]">{remaining.toLocaleString()}</Text>
+              <Text className="font-app-semibold text-[14px] text-zinc-500 ml-1">kcal</Text>
             </View>
           </View>
         </View>
         <View className="mt-2 rounded-full border border-brand-border bg-brand-background px-3 py-1.5">
-          <Text className="font-montserrat-semibold text-[11px] text-brand-navy">
+          <Text className="font-app-semibold text-[11px] text-brand-navy">
             Mục tiêu {goal.toLocaleString()} kcal
           </Text>
         </View>
@@ -121,9 +121,9 @@ export function CalorieRing({
             <Utensils size={18} color={theme.text} />
           </View>
           <View>
-            <Text className="font-montserrat-semibold text-[11px] text-zinc-500 uppercase tracking-widest">Đã nạp</Text>
-            <Text className="font-montserrat-bold text-[17px] text-charcoal-pure mt-0.5">
-              {consumed} <Text className="font-montserrat-semibold text-[12px] text-zinc-500">kcal</Text>
+            <Text className="font-app-semibold text-[11px] text-zinc-500 uppercase tracking-widest">Đã nạp</Text>
+            <Text className="font-app-bold text-[17px] text-charcoal-pure mt-0.5">
+              {consumed} <Text className="font-app-semibold text-[12px] text-zinc-500">kcal</Text>
             </Text>
           </View>
         </View>
@@ -132,9 +132,9 @@ export function CalorieRing({
             <Flame size={18} color={theme.primarySurface} />
           </View>
           <View>
-            <Text className="font-montserrat-semibold text-[11px] text-zinc-500 uppercase tracking-widest">Tiêu hao</Text>
-            <Text className="font-montserrat-bold text-[17px] text-charcoal-pure mt-0.5">
-              {burned} <Text className="font-montserrat-semibold text-[12px] text-zinc-500">kcal</Text>
+            <Text className="font-app-semibold text-[11px] text-zinc-500 uppercase tracking-widest">Tiêu hao</Text>
+            <Text className="font-app-bold text-[17px] text-charcoal-pure mt-0.5">
+              {burned} <Text className="font-app-semibold text-[12px] text-zinc-500">kcal</Text>
             </Text>
           </View>
         </View>

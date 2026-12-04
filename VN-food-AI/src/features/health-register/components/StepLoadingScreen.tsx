@@ -41,7 +41,7 @@ export default function StepLoadingScreen({
         />
       </View>
       <View className="w-full">
-        <Text className="font-montserrat text-center text-charcoal-pure">
+        <Text className="font-app text-center text-charcoal-pure">
           Đang chuẩn bị hồ sơ cho bạn, chờ chút nhé
         </Text>
       </View>

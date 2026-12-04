@@ -61,14 +61,14 @@ export default function AuthScreen() {
                   style={{ width: 32, height: 32 }}
                   contentFit="contain"
                 />
-                <Text className="font-montserrat-bold text-lg text-charcoal-pure">
+                <Text className="font-app-bold text-lg text-charcoal-pure">
                   CaloViet AI
                 </Text>
               </View>
               <View className="flex-row items-center gap-3">
                 <View className="flex-row items-center gap-1.5 bg-zinc-100 px-3 py-1.5 rounded-full">
                   <Globe size={14} color={theme.muted} />
-                  <Text className="font-montserrat-medium text-xs text-zinc-700">
+                  <Text className="font-app-medium text-xs text-zinc-700">
                     VIE
                   </Text>
                   <ChevronDown size={14} color={theme.muted} />
@@ -93,10 +93,10 @@ export default function AuthScreen() {
                     <Sparkles size={14} color={theme.text} />
                   </View>
                 </View>
-                <Text className="font-montserrat-bold text-[28px] text-charcoal-pure mb-2">
+                <Text className="font-app-bold text-[28px] text-charcoal-pure mb-2">
                   CaloViet AI
                 </Text>
-                <Text className="font-montserrat text-[13px] text-zinc-500 text-center px-4 leading-5">
+                <Text className="font-app text-[13px] text-zinc-500 text-center px-4 leading-5">
                   Theo dõi calo & dinh dưỡng thông minh chuẩn món Việt
                 </Text>
               </View>
@@ -107,7 +107,7 @@ export default function AuthScreen() {
                   className={`flex-1 py-3 rounded-xl items-center justify-center ${isLogin ? "bg-charcoal-action shadow-sm" : "shadow-none"}`}
                   onPress={() => setIsLogin(true)}>
                   <Text
-                    className={`font-montserrat-medium text-sm ${isLogin ? "text-white" : "text-zinc-500"}`}>
+                    className={`font-app-medium text-sm ${isLogin ? "text-white" : "text-zinc-500"}`}>
                     Đăng nhập
                   </Text>
                 </TouchableOpacity>
@@ -115,7 +115,7 @@ export default function AuthScreen() {
                   className={`flex-1 py-3 rounded-xl items-center justify-center ${!isLogin ? "bg-charcoal-action shadow-sm" : "shadow-none"}`}
                   onPress={() => setIsLogin(false)}>
                   <Text
-                    className={`font-montserrat-medium text-sm ${!isLogin ? "text-white" : "text-zinc-500"}`}>
+                    className={`font-app-medium text-sm ${!isLogin ? "text-white" : "text-zinc-500"}`}>
                     Đăng ký
                   </Text>
                 </TouchableOpacity>
@@ -131,7 +131,7 @@ export default function AuthScreen() {
               {/* Divider */}
               <View className="flex-row items-center mb-6 px-4">
                 <View className="flex-1 h-[1px] bg-zinc-200" />
-                <Text className="font-montserrat-medium text-[11px] text-zinc-500 mx-3 uppercase tracking-wider">
+                <Text className="font-app-medium text-[11px] text-zinc-500 mx-3 uppercase tracking-wider">
                   {isLogin ? "Hoặc tiếp tục với" : "Hoặc đăng ký nhanh với"}
                 </Text>
                 <View className="flex-1 h-[1px] bg-zinc-200" />
@@ -141,13 +141,13 @@ export default function AuthScreen() {
               <View className="flex-row gap-4 mb-8">
                 <TouchableOpacity className="flex-1 flex-row items-center justify-center gap-2.5 h-12 bg-canvas-white rounded-xl border border-zinc-100 shadow-sm">
                   <AppleIcon size={20} />
-                  <Text className="font-montserrat-semibold text-[14px] text-charcoal-pure">
+                  <Text className="font-app-semibold text-[14px] text-charcoal-pure">
                     Apple ID
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity className="flex-1 flex-row items-center justify-center gap-2.5 h-12 bg-canvas-white rounded-xl border border-zinc-100 shadow-sm">
                   <GoogleIcon size={20} />
-                  <Text className="font-montserrat-semibold text-[14px] text-charcoal-pure">
+                  <Text className="font-app-semibold text-[14px] text-charcoal-pure">
                     Google
                   </Text>
                 </TouchableOpacity>
@@ -156,21 +156,21 @@ export default function AuthScreen() {
               <TouchableOpacity
                 className="flex-row items-center justify-center mb-8"
                 onPress={() => setIsLogin(true)}>
-                <Text className="font-montserrat text-[13px] text-zinc-500">
+                <Text className="font-app text-[13px] text-zinc-500">
                   Đã có tài khoản?{" "}
-                  <Text className="font-montserrat-bold text-charcoal-pure">
+                  <Text className="font-app-bold text-charcoal-pure">
                     Đăng nhập ngay
                   </Text>
                 </Text>
               </TouchableOpacity>
 
-              <Text className="font-montserrat text-[11px] text-zinc-400 text-center leading-4 px-4">
+              <Text className="font-app text-[11px] text-zinc-400 text-center leading-4 px-4">
                 Bằng việc tiếp tục, bạn đồng ý với{" "}
-                <Text className="font-montserrat-medium text-zinc-600">
+                <Text className="font-app-medium text-zinc-600">
                   Điều khoản
                 </Text>{" "}
                 &{" "}
-                <Text className="font-montserrat-medium text-zinc-600">
+                <Text className="font-app-medium text-zinc-600">
                   Chính sách bảo mật
                 </Text>{" "}
                 của CaloViet AI.

@@ -72,7 +72,7 @@ function SectionTitle({
   return (
     <View className="mb-4 flex-row items-center gap-3">
       <Icon size={19} color={colors.text} strokeWidth={2} />
-      <Text className="font-montserrat-semibold text-base text-charcoal-pure">
+      <Text className="font-app-semibold text-base text-charcoal-pure">
         {title}
       </Text>
     </View>
@@ -99,12 +99,12 @@ function MetricCard({
       style={{ backgroundColor: colors.background }}>
       <View className="mb-1 flex-row items-center gap-1.5">
         <Icon size={13} color={colors.muted} />
-        <Text className="font-montserrat text-xs text-zinc-500">{label}</Text>
+        <Text className="font-app text-xs text-zinc-500">{label}</Text>
       </View>
-      <Text className="mt-1 font-montserrat-medium text-lg text-charcoal-pure">
+      <Text className="mt-1 font-app-medium text-lg text-charcoal-pure">
         {value} <Text className="text-sm">{unit}</Text>
       </Text>
-      <Text className="font-montserrat text-[11px] text-zinc-500">
+      <Text className="font-app text-[11px] text-zinc-500">
         {detail}
       </Text>
     </View>
@@ -163,7 +163,7 @@ function EditableMetric({
           onPress={() => onChange(-0.1)}>
           <Minus size={16} color={colors.text} />
         </Pressable>
-        <Text className="font-montserrat text-3xl text-charcoal-pure">
+        <Text className="font-app text-3xl text-charcoal-pure">
           {formatNumber(value, 1)}
           <Text className="text-base text-zinc-600"> {unit}</Text>
         </Text>
@@ -182,7 +182,7 @@ function EditableMetric({
         ) : (
           <Lock size={13} color={colors.muted} />
         )}
-        <Text className="font-montserrat-medium text-xs text-charcoal-pure">
+        <Text className="font-app-medium text-xs text-charcoal-pure">
           {isEditing ? "Bấm khóa để lưu" : "Đang khóa chỉnh sửa"}
         </Text>
       </View>
@@ -225,10 +225,10 @@ function EditableGoal({
       <View
         className="rounded-xl p-3"
         style={{ backgroundColor: colors.background }}>
-        <Text className="font-montserrat text-xs text-zinc-500">
+        <Text className="font-app text-xs text-zinc-500">
           Mục tiêu hiện tại
         </Text>
-        <Text className="mt-1 font-montserrat-medium text-lg text-charcoal-pure">
+        <Text className="mt-1 font-app-medium text-lg text-charcoal-pure">
           {goalLabel(value)}
         </Text>
         {isEditing && (
@@ -244,7 +244,7 @@ function EditableGoal({
                     value === goal.value ? colors.backgroundElement : colors.card,
                 }}
                 onPress={() => onChange(goal.value)}>
-                <Text className="text-center font-montserrat-medium text-[11px] text-charcoal-pure">
+                <Text className="text-center font-app-medium text-[11px] text-charcoal-pure">
                   {goal.label}
                 </Text>
               </Pressable>
@@ -258,7 +258,7 @@ function EditableGoal({
         ) : (
           <Lock size={13} color={colors.muted} />
         )}
-        <Text className="font-montserrat-medium text-xs text-charcoal-pure">
+        <Text className="font-app-medium text-xs text-charcoal-pure">
           {isEditing ? "Khóa để giữ lựa chọn" : "Đang khóa chỉnh sửa"}
         </Text>
       </View>
@@ -397,10 +397,10 @@ export function ProfileContent({
               <Camera size={16} color="#FFFFFF" />
             </View>
           </Pressable>
-          <Text className="mt-3 font-montserrat-medium text-base text-charcoal-pure">
+          <Text className="mt-3 font-app-medium text-base text-charcoal-pure">
             {profile.full_name || "Người dùng CaloViet"}
           </Text>
-          <Text className="mt-1 font-montserrat text-xs text-zinc-500">
+          <Text className="mt-1 font-app text-xs text-zinc-500">
             {profile.email} · {profile.age ?? "--"} tuổi · Tham gia từ{" "}
             {new Date(profile.created_at).toLocaleDateString("vi-VN")}
           </Text>
@@ -408,7 +408,7 @@ export function ProfileContent({
             className="mt-3 rounded-full px-3 py-1.5"
             style={{ backgroundColor: colors.background }}>
             <Text
-              className="font-montserrat-medium text-xs"
+              className="font-app-medium text-xs"
               style={{ color: colors.primarySurface }}>
               ● Mục tiêu: {goalLabel(profile.goal)}{" "}
               {targetCalories ? `(${targetCalories} kcal)` : ""}
@@ -423,15 +423,15 @@ export function ProfileContent({
           <View
             className="rounded-xl p-3"
             style={{ backgroundColor: colors.background }}>
-            <Text className="font-montserrat-medium text-xs text-zinc-500">
+            <Text className="font-app-medium text-xs text-zinc-500">
               CHỈ SỐ KHỐI CƠ THỂ (BMI)
             </Text>
             <View className="mt-1 flex-row items-end justify-between">
-              <Text className="font-montserrat text-3xl text-charcoal-pure">
+              <Text className="font-app text-3xl text-charcoal-pure">
                 {formatNumber(bmi, 1)}
               </Text>
               <Text
-                className="mb-1 font-montserrat-medium text-xs"
+                className="mb-1 font-app-medium text-xs"
                 style={{ color: colors.primarySurface }}>
                 {bmiLabel(bmi)}
               </Text>
@@ -443,16 +443,16 @@ export function ProfileContent({
               <View className="flex-1 bg-rose-600" />
             </View>
             <View className="mt-1 flex-row justify-between">
-              <Text className="font-montserrat text-[9px] text-zinc-500">
+              <Text className="font-app text-[9px] text-zinc-500">
                 Thiếu cân
               </Text>
-              <Text className="font-montserrat text-[9px] text-zinc-500">
+              <Text className="font-app text-[9px] text-zinc-500">
                 Chuẩn
               </Text>
-              <Text className="font-montserrat text-[9px] text-zinc-500">
+              <Text className="font-app text-[9px] text-zinc-500">
                 Thừa cân
               </Text>
-              <Text className="font-montserrat text-[9px] text-zinc-500">
+              <Text className="font-app text-[9px] text-zinc-500">
                 Béo phì
               </Text>
             </View>
@@ -498,10 +498,10 @@ export function ProfileContent({
           <View
             className="rounded-xl p-3"
             style={{ backgroundColor: colors.background }}>
-            <Text className="font-montserrat text-xs text-zinc-500">
+            <Text className="font-app text-xs text-zinc-500">
               Phân bổ calo khuyến nghị
             </Text>
-            <Text className="mt-1 font-montserrat text-2xl text-charcoal-pure">
+            <Text className="mt-1 font-app text-2xl text-charcoal-pure">
               {formatNumber(targetCalories, 0)}{" "}
               <Text className="text-sm">kcal / ngày</Text>
             </Text>
@@ -517,11 +517,11 @@ export function ProfileContent({
                 className="flex-1 rounded-2xl border border-canvas-white p-3"
                 style={{ backgroundColor }}>
                 <Text
-                  className="font-montserrat-medium text-xs"
+                  className="font-app-medium text-xs"
                   style={{ color }}>
                   {label}
                 </Text>
-                <Text className="mt-1 font-montserrat-semibold text-sm text-charcoal-pure">
+                <Text className="mt-1 font-app-semibold text-sm text-charcoal-pure">
                   {percent}
                 </Text>
               </View>
@@ -536,12 +536,12 @@ export function ProfileContent({
           {isUpdatingProfile ? (
             <ActivityIndicator color={colors.primaryForeground} />
           ) : (
-            <Text className="font-montserrat-semibold text-sm text-primary-foreground">
+            <Text className="font-app-semibold text-sm text-primary-foreground">
               Lưu tất cả thay đổi
             </Text>
           )}
         </Pressable>
-        <Text className="mb-5 text-center font-montserrat text-[11px] text-zinc-500">
+        <Text className="mb-5 text-center font-app text-[11px] text-zinc-500">
           Dữ liệu được mã hóa y tế và đồng bộ tức thời
         </Text>
       </View>
