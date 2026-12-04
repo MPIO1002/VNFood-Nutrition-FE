@@ -1,7 +1,14 @@
 /** @type {import('tailwindcss').Config} */
+const themedColor = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
+const neutralShades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+const themedNeutrals = Object.fromEntries(
+  neutralShades.map((shade) => [shade, themedColor(`zinc-${shade}`)]),
+);
+
 module.exports = {
   // NativeWind v4 preset
   presets: [require("nativewind/preset")],
+  darkMode: "class",
 
   content: [
     "./src/app/**/*.{js,jsx,ts,tsx}",
@@ -13,43 +20,93 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        // Montserrat weights mapped to font family names
-        montserrat: ["Montserrat_400Regular"],
-        "montserrat-medium": ["Montserrat_500Medium"],
-        "montserrat-semibold": ["Montserrat_600SemiBold"],
-        "montserrat-bold": ["Montserrat_700Bold"],
+        app: ["var(--font-app-regular)"],
+        "app-medium": ["var(--font-app-medium)"],
+        "app-semibold": ["var(--font-app-semibold)"],
+        "app-bold": ["var(--font-app-bold)"],
       },
       colors: {
-        // App Brand Palette (from Stitch AI design tokens)
+        background: themedColor("semantic-background"),
+        foreground: themedColor("semantic-foreground"),
+        card: {
+          DEFAULT: themedColor("semantic-card"),
+          foreground: themedColor("semantic-card-foreground"),
+        },
+        popover: {
+          DEFAULT: themedColor("semantic-popover"),
+          foreground: themedColor("semantic-popover-foreground"),
+        },
+        primary: {
+          DEFAULT: themedColor("semantic-primary"),
+          foreground: themedColor("semantic-primary-foreground"),
+          hover: themedColor("semantic-primary-hover"),
+          soft: themedColor("semantic-primary-soft"),
+          subtle: themedColor("semantic-primary-subtle"),
+        },
+        secondary: {
+          DEFAULT: themedColor("semantic-secondary"),
+          foreground: themedColor("semantic-secondary-foreground"),
+        },
+        muted: {
+          DEFAULT: themedColor("semantic-muted"),
+          foreground: themedColor("semantic-muted-foreground"),
+        },
+        accent: {
+          DEFAULT: themedColor("semantic-accent"),
+          foreground: themedColor("semantic-accent-foreground"),
+        },
+        destructive: {
+          DEFAULT: themedColor("semantic-destructive"),
+          foreground: themedColor("semantic-destructive-foreground"),
+        },
+        input: themedColor("semantic-input"),
+        ring: themedColor("semantic-ring"),
         charcoal: {
-          pure: "#18181B",
-          surface: "#27272A",
+          pure: themedColor("charcoal-pure"),
+          surface: themedColor("charcoal-surface"),
+          action: themedColor("charcoal-action"),
+        },
+        brand: {
+          navy: themedColor("brand-navy"),
+          primary: themedColor("brand-primary"),
+          action: themedColor("brand-action"),
+          "hero-overlay": themedColor("brand-hero-overlay"),
+          accent: themedColor("brand-accent"),
+          border: themedColor("brand-border"),
+          background: themedColor("brand-background"),
         },
         surface: {
-          DEFAULT: "#FBF8FC", // root background
-          container: "#F0EDF1",
+          DEFAULT: themedColor("surface"),
+          container: themedColor("surface-container"),
         },
         canvas: {
-          white: "#FFFFFF",
+          white: themedColor("canvas-white"),
         },
         zinc: {
-          50: "#FAFAFA",
-          100: "#F4F4F5",
-          200: "#E4E4E7",
-          300: "#D4D4D8",
-          400: "#A1A1AA",
-          500: "#71717A",
-          600: "#52525B",
+          50: themedColor("zinc-50"),
+          100: themedColor("zinc-100"),
+          200: themedColor("zinc-200"),
+          300: themedColor("zinc-300"),
+          400: themedColor("zinc-400"),
+          500: themedColor("zinc-500"),
+          600: themedColor("zinc-600"),
+          700: themedColor("zinc-700"),
+          800: themedColor("zinc-800"),
+          900: themedColor("zinc-900"),
         },
+        gray: { ...themedNeutrals },
+        slate: { ...themedNeutrals },
+        neutral: { ...themedNeutrals },
         border: {
-          hairline: "#E4E4E7",
-          subtle: "#F4F4F5",
+          DEFAULT: themedColor("semantic-border"),
+          hairline: themedColor("border-hairline"),
+          subtle: themedColor("border-subtle"),
         },
         macro: {
-          protein: "#475569",
-          carbs: "#D97706",
-          fat: "#E11D48",
-          burned: "#059669", // burned green
+          protein: themedColor("macro-protein"),
+          carbs: themedColor("macro-carbs"),
+          fat: themedColor("macro-fat"),
+          burned: themedColor("macro-burned"),
         },
       },
     },

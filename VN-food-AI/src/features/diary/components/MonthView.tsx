@@ -2,6 +2,7 @@ import { DayCellResponse } from "@/api/generated/model";
 import { Badge } from "@/components/ui/badge";
 import { Icon } from "@/components/ui/icon";
 import { MonthlyMealItem } from "@/features/meal/type/meal";
+import { useTheme } from "@/hooks/use-theme";
 import { dateUtils } from "@/lib/utils";
 import { YearMonthDay } from "@/types/date";
 import { Image } from "expo-image";
@@ -15,6 +16,7 @@ export interface MonthViewProps {
 }
 
 export function MonthView({ props, onDayHasDataPress }: MonthViewProps) {
+  const theme = useTheme();
   const { key, data } = props;
   const { width } = useWindowDimensions();
   const cellSize = (width - 70) / 7;
@@ -36,43 +38,82 @@ export function MonthView({ props, onDayHasDataPress }: MonthViewProps) {
     return new Map(d);
   }, [data]);
 
-  const loadImageCell = (day: number) => {
-    const data = dayHasData.get(day);
 
-    return data?.representative_image_url ? (
+  const loadImageCell = (day: number) => {
+    const dayData = dayHasData.get(day);
+    const rotation = ((day * 7 + m * 3) % 11) - 5;
+
+    return (
       <Pressable
-        className="rounded-xl overflow-hidden h-full w-full"
+        className="w-full h-full overflow-hidden"
         onPress={() => {
-          onDayHasDataPress?.(data.date as YearMonthDay);
-        }}>
-        <Image
-          source={{
-            uri: data.representative_image_url,
-          }}
-          cachePolicy="memory"
-          style={{ width: "100%", height: "100%" }}
-          contentFit="cover"
-        />
-      </Pressable>
-    ) : (
-      <Pressable
-        className="w-full h-full bg-gray-400"
-        onPress={() => {
-          onDayHasDataPress?.(data?.date as YearMonthDay);
+          onDayHasDataPress?.(dayData?.date as YearMonthDay);
         }}
-      />
+        style={{
+          position: "relative",
+          transform: [{ rotate: `${rotation}deg` }],
+        }}
+      >
+        {/* Ảnh món ăn */}
+        {dayData?.representative_image_url ? (
+          <Image
+            source={{
+              uri: dayData.representative_image_url,
+            }}
+            cachePolicy="memory"
+            style={{
+              width: "90%",
+              height: "90%",
+              alignSelf: "center",
+              marginTop: "5%",
+            }}
+            contentFit="cover"
+          />
+        ) : (
+          <View
+            className="w-full h-full bg-zinc-400"
+          />
+        )}
+
+        {/* Khung tem phủ lên ảnh */}
+        <View
+          pointerEvents="none"
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+          }}
+        >
+          <Image
+            source={require("@/assets/images/stamp.webp")}
+            style={{
+              width: "100%",
+              height: "100%",
+            }}
+            contentFit="fill"
+          />
+        </View>
+      </Pressable>
     );
   };
 
+
   return (
-    <View className="mx-2.5 justify-center rounded-3xl border border-border-hairline bg-white shadow-sm shadow-slate-500/50 items-center overflow-hidden">
+    <View className="mx-2.5 justify-center rounded-3xl border border-border-hairline bg-canvas-white shadow-sm shadow-slate-500/50 items-center overflow-hidden">
       <View className="p-4 border-b border-b-slate-200 items-center mb-2 w-full flex-row">
-        <Text className="flex-1 font-montserrat-bold text-black text-lg">
+        <Text className="flex-1 font-app-bold text-brand-navy text-lg">
           {`${dateUtils.getMonthLabel(m)} năm ${y}`}
         </Text>
-        <Badge className="bg-[#333333]">
-          <Icon as={CircleIcon} size={10} fill={"#FFC928"} color={"#FFC928"} />
-          <Text className="font-montserrat-medium text-sm text-white">
+        <Badge className="bg-brand-action">
+          <Icon
+            as={CircleIcon}
+            size={10}
+            fill={theme.primaryForeground}
+            color={theme.primaryForeground}
+          />
+          <Text className="font-app-medium text-sm text-primary-foreground">
             {`${data?.total_kcal ?? 0} kcal`}
           </Text>
         </Badge>
@@ -120,7 +161,7 @@ export function MonthView({ props, onDayHasDataPress }: MonthViewProps) {
                 height: cellSize,
                 padding: 1,
               }}>
-              <View className="w-full h-full rounded-xl border-0 justify-center items-center bg-gray-300" />
+              <View className="w-full h-full rounded-xl border-0 justify-center items-center bg-zinc-300" />
             </View>
           );
         })}

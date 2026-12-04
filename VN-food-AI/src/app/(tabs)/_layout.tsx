@@ -1,4 +1,5 @@
 import { AppHeader } from "@/components/AppHeader";
+import { ThemeScreenBackground } from "@/components/ThemeScreenBackground";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -11,6 +12,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useAuthContext } from "@/features/auth";
 import { useProfileQuery } from "@/features/profile";
+import { useTheme } from "@/hooks/use-theme";
 import { router, Tabs, usePathname } from "expo-router";
 import { BottomTabBarProps } from "expo-router/build/layouts/TabsClient.js";
 import {
@@ -21,7 +23,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react-native";
 import { useState } from "react";
-import { Alert, Platform, Pressable, Text, View } from "react-native";
+import { Platform, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PressScale } from "../../components/PressScale";
 
@@ -45,6 +47,7 @@ function navigateToTab(routeName: string) {
 }
 
 function CustomTabBar({ state, descriptors }: BottomTabBarProps) {
+  const theme = useTheme();
   const insets = useSafeAreaInsets();
   const focusedKey = state.routes[state.index].key;
   const routes = state.routes.toSpliced(2, 0, {
@@ -54,8 +57,10 @@ function CustomTabBar({ state, descriptors }: BottomTabBarProps) {
 
   return (
     <View
-      className="absolute bottom-0 w-full flex-row bg-white border-t border-zinc-200 shadow-sm"
+      className="absolute bottom-0 w-full flex-row bg-canvas-white border-t border-zinc-200 shadow-sm"
       style={{
+        borderTopLeftRadius: 30,
+        borderTopRightRadius: 30,
         paddingBottom: Platform.OS === "ios" ? Math.max(insets.bottom, 12) : 12,
         paddingTop: 12,
       }}>
@@ -86,7 +91,7 @@ function CustomTabBar({ state, descriptors }: BottomTabBarProps) {
           label = "Cá nhân";
         }
 
-        const color = isFocused ? "#18181B" : "#71717A";
+        const color = isFocused ? theme.primarySurface : theme.muted;
 
         // Special FAB layout for scan tab
         if (route.name === "scan") {
@@ -95,9 +100,9 @@ function CustomTabBar({ state, descriptors }: BottomTabBarProps) {
               <PressScale onPress={onPress} toValue={0.95}>
                 <View className="items-center -mt-8">
                   <View
-                    className="w-[60px] h-[60px] rounded-full bg-charcoal-pure items-center justify-center border-4 border-canvas-white shadow-lg"
+                    className="w-[60px] h-[60px] rounded-full bg-charcoal-action items-center justify-center border-4 border-canvas-white shadow-lg"
                     style={{
-                      shadowColor: "#18181B",
+                      shadowColor: theme.text,
                       shadowOffset: { width: 0, height: 4 },
                       shadowOpacity: 0.15,
                       shadowRadius: 12,
@@ -105,7 +110,7 @@ function CustomTabBar({ state, descriptors }: BottomTabBarProps) {
                     }}>
                     <Icon size={26} color="#FFFFFF" />
                   </View>
-                  <Text className="font-montserrat-semibold text-[11px] text-charcoal-pure mt-1">
+                  <Text className="font-app-semibold text-[11px] text-charcoal-pure mt-1">
                     {label}
                   </Text>
                 </View>
@@ -115,7 +120,6 @@ function CustomTabBar({ state, descriptors }: BottomTabBarProps) {
         }
 
         const { options } = descriptors[route.key];
-        // Normal tab layout
         return (
           <Pressable
             key={route.key}
@@ -126,7 +130,7 @@ function CustomTabBar({ state, descriptors }: BottomTabBarProps) {
             className="flex-1 items-center justify-center gap-1.5 pt-1">
             <Icon size={24} color={color} strokeWidth={isFocused ? 2.5 : 2} />
             <Text
-              className={`font-montserrat text-[10px] ${isFocused ? "font-montserrat-semibold text-charcoal-pure" : "text-zinc-500"}`}>
+              className={`font-app text-[10px] ${isFocused ? "font-app-semibold text-charcoal-pure" : "text-zinc-500"}`}>
               {label}
             </Text>
           </Pressable>
@@ -143,12 +147,18 @@ export default function TabsLayout() {
   const pathname = usePathname();
   const pageTitle = pathname.endsWith("/analytics")
     ? "Phân tích"
-    : pathname.endsWith("/menu")
+    : pathname.endsWith("/diary")
       ? "Nhật ký"
       : pathname.endsWith("/profile")
         ? "Cá nhân"
         : "Trang chủ";
-
+  const backgroundScreen = pathname.endsWith("/analytics")
+    ? "analytics"
+    : pathname.endsWith("/diary")
+      ? "diary"
+      : pathname.endsWith("/profile")
+        ? "profile"
+        : "home";
   const onLogout = async () => {
     setIsShowLogOutAlert(false);
     await logOut();
@@ -156,45 +166,50 @@ export default function TabsLayout() {
 
   return (
     <View className="w-full h-full">
+      <ThemeScreenBackground screen={backgroundScreen} />
       <AppHeader
         pageTitle={pageTitle}
         avatarUri={profileQuery?.data?.avatar_url}
         onSettingsPress={() =>
-          Alert.alert(
-            "Cài đặt",
-            "Tính năng cài đặt hồ sơ đang được phát triển.",
-          )
+          router.navigate("/(tabs)/profile")
         }
         onLogoutPress={() => setIsShowLogOutAlert(true)}
       />
       <Tabs
         tabBar={(props) => <CustomTabBar {...props} />}
-        screenOptions={{ headerShown: false, animation: "shift" }}>
+        screenOptions={{
+          headerShown: false,
+          animation: "shift",
+          // Bottom tabs paint an opaque `colors.background` behind each scene,
+          // which hides the ThemeScreenBackground image. Keep scenes
+          // transparent so the themed background stays visible.
+          sceneStyle: { backgroundColor: "transparent" },
+        }}>
         <Tabs.Screen name="home" />
         <Tabs.Screen name="analytics" />
         <Tabs.Screen name="diary" />
         <Tabs.Screen name="profile" />
       </Tabs>
       <AlertDialog open={isShowLogOutAlert}>
-        <AlertDialogContent className="bg-white">
+        <AlertDialogContent className="bg-canvas-white">
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-montserrat-bold">
+            <AlertDialogTitle className="font-app-bold">
               Đăng xuất
             </AlertDialogTitle>
-            <AlertDialogDescription className="font-montserrat">
+            <AlertDialogDescription className="font-app">
               Bạn có chắc chắn muốn đăng xuất ?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex-row justify-end">
             <AlertDialogAction
-              className="bg-charcoal-pure"
+              className="bg-charcoal-action"
               onPress={() => onLogout()}>
-              <Text className="font-montserrat text-white">Đăng xuất</Text>
+              <Text className="font-app text-white">Đăng xuất</Text>
             </AlertDialogAction>
             <AlertDialogCancel
               className="border-0"
               onPress={() => setIsShowLogOutAlert(false)}>
-              <Text className="font-montserrat text-charcoal-pure">Hủy</Text>
+              <Text className="font-app text-charcoal-pure">Hủy</Text>
             </AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -1,6 +1,7 @@
 import { Image } from "expo-image";
 import { useEffect } from "react";
 import { Text, View } from "react-native";
+import { useTheme } from "@/hooks/use-theme";
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -15,6 +16,7 @@ export interface StepLoadingScreenProps {
 export default function StepLoadingScreen({
   progress,
 }: StepLoadingScreenProps) {
+  const theme = useTheme();
   const fill = useSharedValue(0);
 
   useEffect(() => {
@@ -22,15 +24,15 @@ export default function StepLoadingScreen({
       duration: 500,
       easing: Easing.out(Easing.ease),
     });
-  }, [progress]);
+  }, [fill, progress]);
 
   const fillStyle = useAnimatedStyle(() => ({
     width: `${fill.value * 100}%`,
-    backgroundColor: "black",
-  }));
+    backgroundColor: theme.primarySurface,
+  }), [theme.primarySurface]);
 
   return (
-    <View className="w-full h-full justify-center items-center bg-white gap-4 p-4">
+    <View className="w-full h-full justify-center items-center bg-brand-background gap-4 p-4">
       <View className="w-20 h-20 mb-4 relative shadow-lg">
         <Image
           source={require("@/assets/images/logo.png")}
@@ -39,14 +41,14 @@ export default function StepLoadingScreen({
         />
       </View>
       <View className="w-full">
-        <Text className="font-montserrat text-center">
+        <Text className="font-app text-center text-charcoal-pure">
           Đang chuẩn bị hồ sơ cho bạn, chờ chút nhé
         </Text>
       </View>
       <View
         className={`w-full h-3 rounded-full`}
         style={{
-          backgroundColor: "#E4E4E7",
+          backgroundColor: theme.backgroundElement,
         }}>
         <Animated.View
           className={"w-full h-full rounded-full"}

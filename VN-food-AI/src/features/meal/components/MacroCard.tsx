@@ -30,10 +30,10 @@ export function MacroCard({
       className={`flex-1 rounded-2xl border p-3 ${colors.background} ${colors.border}`}>
       <View className="mb-2 flex-row items-center justify-between">
         <Text
-          className={`font-montserrat-semibold text-[11px] ${colors.text}`}>
+          className={`font-app-semibold text-[11px] ${colors.text}`}>
           {label}
         </Text>
-        <Text className={`font-montserrat-bold text-[11px] ${colors.text}`}>
+        <Text className={`font-app-bold text-[11px] ${colors.text}`}>
           {goal && goal > 0 ? `${Math.round(percentage)}%` : "--"}
         </Text>
       </View>
@@ -44,9 +44,9 @@ export function MacroCard({
           style={{ width: `${percentage}%` }}
         />
       </View>
-      <Text className="font-montserrat-bold text-[13px] text-charcoal-pure">
+      <Text className="font-app-bold text-[13px] text-charcoal-pure">
         {formattedValue}
-        <Text className="font-montserrat-medium text-[11px] text-zinc-400">
+        <Text className="font-app-medium text-[11px] text-zinc-400">
           /{formattedGoal}
         </Text>
       </Text>

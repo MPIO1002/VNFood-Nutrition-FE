@@ -5,10 +5,12 @@ import {
     ScrollView,
     type ScrollViewProps,
 } from "react-native";
+import { useTheme } from "@/hooks/use-theme";
 
 type RefreshableScrollViewProps = Omit<ScrollViewProps, "refreshControl">;
 
 export function RefreshableScrollView(props: RefreshableScrollViewProps) {
+  const theme = useTheme();
   const queryClient = useQueryClient();
   const [refreshing, setRefreshing] = useState(false);
   const refreshInProgress = useRef(false);
@@ -32,8 +34,8 @@ export function RefreshableScrollView(props: RefreshableScrollViewProps) {
         <RefreshControl
           refreshing={refreshing}
           onRefresh={() => void refresh()}
-          tintColor="#18181B"
-          colors={["#18181B"]}
+          tintColor={theme.primarySurface}
+          colors={[theme.primarySurface]}
         />
       }
     />

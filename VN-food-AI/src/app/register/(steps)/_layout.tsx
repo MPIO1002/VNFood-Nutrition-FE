@@ -10,8 +10,10 @@ import { useEffect, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTheme } from "@/hooks/use-theme";
 
 function InputUserHealthInformationTopPanel() {
+  const theme = useTheme();
   const DISABLE_BACK_BUTTON_MS = 1000;
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
@@ -72,7 +74,7 @@ function InputUserHealthInformationTopPanel() {
 
   return (
     <View
-      className="w-full h-fit gap-1 top-0 bg-white"
+      className="w-full gap-1 top-0 bg-brand-background"
       style={{
         paddingTop: insets.top,
       }}>
@@ -82,11 +84,11 @@ function InputUserHealthInformationTopPanel() {
           disabled={backButtonDisable}
           hitSlop={12}
           className={`z-10 p-2 -ml-2 active:opacity-40 ${backButtonDisable && "opacity-40"}`}>
-          <ArrowLeft size={20} color="black" />
+          <ArrowLeft size={20} color={theme.text} />
         </Pressable>
 
         <View className="absolute inset-0 items-center justify-center pointer-events-none">
-          <Text className="font-montserrat-bold text-base text-charcoal-pure">
+          <Text className="font-app-bold text-base text-charcoal-pure">
             {getPageTitle(currentStepName)}
           </Text>
         </View>
@@ -100,6 +102,7 @@ function InputUserHealthInformationTopPanel() {
 }
 
 function UserProgress() {
+  const theme = useTheme();
   const stepLength = HEALTH_STEPS.length;
   const { currentStep, setStep } = useProgressStep({
     steps: stepLength,
@@ -118,13 +121,13 @@ function UserProgress() {
     currentStep === 2 ? "Mục tiêu cá nhân" : "Thể trạng ban đầu";
 
   return (
-    <View className="w-full bg-gray-100 h-15 justify-center px-5 pt-4 pb-2">
+    <View className="w-full bg-slate-100 h-15 justify-center px-5 pt-4 pb-2">
       <View className="w-full flex-row items-center">
-        <Text className="font-montserrat text-xs text-zinc-500">
+        <Text className="font-app text-xs text-zinc-500">
           Bước {currentStep + 1} trên {stepLength}
         </Text>
-        <DotIcon size={16} color="#71717a" />
-        <Text className="font-montserrat text-xs text-zinc-500">
+        <DotIcon size={16} color={theme.muted} />
+        <Text className="font-app text-xs text-zinc-500">
           {stepCategory}
         </Text>
       </View>
@@ -132,9 +135,9 @@ function UserProgress() {
         <ProgressStep
           currentStep={currentStep}
           totalSteps={stepLength}
-          color={"#E4E4E7"}
-          currentColor={"#000000"}
-          finishedColor={"#000000"}></ProgressStep>
+          color={theme.border}
+          currentColor={theme.primarySurface}
+          finishedColor={theme.primarySurface}></ProgressStep>
       </View>
     </View>
   );
@@ -142,7 +145,7 @@ function UserProgress() {
 
 export default function InputUserHealthInformationLayout() {
   return (
-    <View className="bg-white w-full h-full">
+    <View className="bg-brand-background w-full flex-1">
       <InputUserHealthInformationTopPanel></InputUserHealthInformationTopPanel>
       <GestureHandlerRootView style={{ flex: 1 }}>
         <Tabs

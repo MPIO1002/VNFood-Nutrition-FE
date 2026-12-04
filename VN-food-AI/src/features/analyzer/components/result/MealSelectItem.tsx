@@ -56,7 +56,7 @@ export default function MealSelectItem({
           />
         )}
         <SelectPrimitive.ItemText
-          className="text-foreground group-active:text-accent-foreground select-none text-sm font-montserrat"
+          className="text-foreground group-active:text-accent-foreground select-none text-sm font-app"
           style={{
             color: textColor ?? "black",
           }}
