@@ -5,7 +5,6 @@ import { useDiary } from "@/features/diary/hooks/useDiary";
 import { dateUtils } from "@/lib/utils";
 import { YearMonthDay } from "@/types/date";
 import { LegendList } from "@legendapp/list/react-native";
-import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useBottomTabBarHeight } from "expo-router/build/layouts/TabsClient.js";
 import {
@@ -44,15 +43,15 @@ export default function DiaryScreen() {
   };
 
   return (
-    <View className="bg-surface w-full h-full">
+    <View className="bg-transparent w-full h-full">
       {error ? (
         <View className="justify-center items-center">
-          <Text className="font-montserrat">
+          <Text className="font-app text-charcoal-pure">
             Không thể tải nhật kí. Vui lòng thử lại sau
           </Text>
         </View>
       ) : (
-        <View className="flex-1 py-10 gap-10">
+        <View className="flex-1 pb-10 gap-10">
           <LegendList
             data={monthlyData}
             drawDistance={1500}
@@ -79,13 +78,8 @@ export default function DiaryScreen() {
                   style={{
                     display: isEnd ? "flex" : "none",
                   }}>
-                  <Image
-                    source={require("@/assets/images/logo.png")}
-                    style={{ width: 50, height: 50 }}
-                    contentFit="contain"
-                  />
                   {userRegisterDate && (
-                    <Text className="font-montserrat-semibold text-center text-gray-400">
+                    <Text className="font-app-semibold text-center text-charcoal-pure">
                       {`Bạn đã bắt đầu hành trình với chúng tôi từ ${dateUtils.getMonthLabel(userRegisterDate?.getMonth() + 1)} năm ${userRegisterDate?.getFullYear()}`}
                     </Text>
                   )}
@@ -120,14 +114,14 @@ export default function DiaryScreen() {
                     color={"#9ca3af"}
                   />
                 </View>
-                <View className="flex-row rounded-full bg-white shadow-sm shadow-slate-500/50 w-full justify-center items-center h-16 relative">
+                <View className="flex-row rounded-full bg-canvas-white shadow-sm shadow-slate-500/50 w-full justify-center items-center h-16 relative">
                   <View className="flex-row w-1/2 justify-center gap-2">
                     <HeartIcon size={19} fill={"#FFC928"} color={"#FFC928"} />
                     <View className="flex-row justify-center items-center gap-1">
-                      <Text className="font-montserrat-bold">
+                      <Text className="font-app-bold text-charcoal-pure">
                         {locketCaloCount}
                       </Text>
-                      <Text className="font-montserrat-semibold">
+                      <Text className="font-app-semibold text-charcoal-pure">
                         Locket Calo
                       </Text>
                     </View>
@@ -136,8 +130,8 @@ export default function DiaryScreen() {
                   <View className="flex-row w-1/2 justify-center gap-2">
                     <FlameIcon size={19} color={"orange"} fill={"orange"} />
                     <View className="flex-row justify-center items-center gap-1">
-                      <Text className="font-montserrat-semibold">Chuỗi</Text>
-                      <Text className="font-montserrat-bold">
+                      <Text className="font-app-semibold text-charcoal-pure">Chuỗi</Text>
+                      <Text className="font-app-bold text-charcoal-pure">
                         {`${streakDays} ngày`}
                       </Text>
                     </View>

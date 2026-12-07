@@ -35,7 +35,7 @@ const badgeVariants = cva(
   }
 );
 
-const badgeTextVariants = cva('text-xs font-medium', {
+const badgeTextVariants = cva('text-xs font-app-medium', {
   variants: {
     variant: {
       default: 'text-primary-foreground',

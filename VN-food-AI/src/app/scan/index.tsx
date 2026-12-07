@@ -8,6 +8,7 @@ import {
 } from "@/features/analyzer/components";
 import MealSaveCompleteScreen from "@/features/analyzer/components/result/MealSaveCompleteScreen";
 import { useScanForm } from "@/features/analyzer/form/hooks/useScanForm";
+import { useTheme } from "@/hooks/use-theme";
 import { CameraView } from "expo-camera";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { ChevronDownIcon } from "lucide-react-native";
@@ -21,10 +22,15 @@ import {
   View,
 } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
-import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 
 export default function ScanScreen() {
+  const theme = useTheme();
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { imageUri } = useLocalSearchParams<{ imageUri?: string }>();
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved">(
     "idle",
@@ -63,15 +69,15 @@ export default function ScanScreen() {
   };
 
   return (
-    <View className="flex-1 bg-white">
-      <SafeAreaView edges={["top"]} className="bg-white z-10">
+    <View className="flex-1 bg-brand-background">
+      <SafeAreaView edges={["top"]} className="bg-brand-background z-10">
         <View className="h-16 px-4 flex-row items-center">
           <PressScale onPress={() => router.back()}>
             <View className="w-11 h-11 rounded-full items-center justify-center -ml-2">
-              <ChevronDownIcon size={24} color="#18181B" />
+              <ChevronDownIcon size={24} color={theme.text} />
             </View>
           </PressScale>
-          <Text className="font-montserrat-bold text-xl text-charcoal-pure tracking-tight">
+          <Text className="font-app-bold text-xl text-charcoal-pure tracking-tight">
             Quét AI
           </Text>
         </View>
@@ -85,9 +91,13 @@ export default function ScanScreen() {
           nestedScrollEnabled
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
-          contentContainerStyle={{ paddingBottom: 120 }}
+          contentContainerStyle={{
+            flexGrow: 1,
+            paddingBottom: Math.max(insets.bottom, 16),
+          }}
           showsVerticalScrollIndicator={false}>
-          <View className="relative">
+          <View
+            className={`relative ${!scan.activeImageUri ? "flex-1" : ""}`}>
             <ScanCameraStage
               activeImageUri={scan.activeImageUri}
               detected={scan.result?.detected || []}
@@ -97,12 +107,13 @@ export default function ScanScreen() {
               confidence={scan.result?.nutrition?.confidence || null}
               cameraFacing={scan.cameraFacing}
               cameraRef={cameraRef}
+              fillAvailable={!scan.activeImageUri}
             />
             {scan.isTakingPicture && (
               <View className="absolute inset-0 items-center justify-center pt-2 px-5">
                 <View className="bg-black/60 rounded-[35px] w-full h-full items-center justify-center gap-3">
                   <ActivityIndicator size="large" color="#fff" />
-                  <Text className="text-white font-montserrat">
+                  <Text className="text-white font-app">
                     Đang xử lý...
                   </Text>
                 </View>
@@ -110,42 +121,44 @@ export default function ScanScreen() {
             )}
           </View>
 
-          {!scan.activeImageUri && (
-            <ContainerSelector
-              selectedContainer={
-                CONTAINERS.find(
-                  (container) => container.key === scan.selectedContainer,
-                ) || null
-              }
-              onSelectContainer={(container) =>
-                scan.setContainer(container?.key ?? null)
+          <View>
+            {!scan.activeImageUri && (
+              <ContainerSelector
+                selectedContainer={
+                  CONTAINERS.find(
+                    (container) => container.key === scan.selectedContainer,
+                  ) || null
+                }
+                onSelectContainer={(container) =>
+                  scan.setContainer(container?.key ?? null)
+                }
+              />
+            )}
+
+            <ScanControls
+              hasImage={Boolean(scan.activeImageUri)}
+              onPickImage={scan.pickImage}
+              onShutter={scan.activeImageUri ? scan.retake : scan.takePicture}
+              onToggleFacing={scan.toggleFacing}
+              disabled={
+                scan.isTakingPicture ||
+                saveState === "saving" ||
+                saveState === "saved"
               }
             />
-          )}
 
-          <ScanControls
-            hasImage={Boolean(scan.activeImageUri)}
-            onPickImage={scan.pickImage}
-            onShutter={scan.activeImageUri ? scan.retake : scan.takePicture}
-            onToggleFacing={scan.toggleFacing}
-            disabled={
-              scan.isTakingPicture ||
-              saveState === "saving" ||
-              saveState === "saved"
-            }
-          />
-
-          {scan.warnings.map((warning) => (
-            <Text
-              key={warning}
-              className="px-4 mb-3 text-center text-amber-700">
-              {warning}
-            </Text>
-          ))}
+            {scan.warnings.map((warning) => (
+              <Text
+                key={warning}
+                className="px-4 mb-3 text-center text-amber-700">
+                {warning}
+              </Text>
+            ))}
+          </View>
 
           {scan.isAnalyzing && (
             <View className="items-center py-4">
-              <ActivityIndicator color="#18181B" />
+              <ActivityIndicator color={theme.primarySurface} />
             </View>
           )}
 

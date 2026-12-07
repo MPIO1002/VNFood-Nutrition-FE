@@ -15,6 +15,7 @@ import Animated, {
   FadeOutUp,
   LinearTransition,
 } from "react-native-reanimated";
+import { useTheme } from "@/hooks/use-theme";
 
 const ITEM_HEIGHT = 48;
 const MAX_LIST_HEIGHT = 240;
@@ -56,6 +57,7 @@ export function Autocomplete<T>({
   dropPosition = "bottom",
   listWidthExpand = 0,
 }: AutocompleteProps<T>) {
+  const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [dropdownPosition, setDropdownPosition] = useState({
     left: 0,
@@ -129,7 +131,7 @@ export function Autocomplete<T>({
           setOpen(false);
         }}
         placeholder={placeholder}
-        placeholderTextColor="#a1a1aa"
+        placeholderTextColor={theme.muted}
         autoCorrect={false}
         autoCapitalize="none"
         className={`px-3 py-3 ${inputClassName || ""}`}
@@ -149,7 +151,7 @@ export function Autocomplete<T>({
               zIndex: 1000,
               elevation: 20,
             }}
-            className="overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
+            className="overflow-hidden rounded-xl border border-border-hairline bg-canvas-white">
             <View
               style={{ height: ITEM_HEIGHT }}
               className="justify-center px-3">
@@ -176,7 +178,7 @@ export function Autocomplete<T>({
               zIndex: 1000,
               elevation: 20,
             }}
-            className="overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
+            className="overflow-hidden rounded-xl border border-border-hairline bg-canvas-white">
             {isLoading && data.length === 0 ? (
               <View
                 style={{ height: ITEM_HEIGHT }}
@@ -209,7 +211,7 @@ export function Autocomplete<T>({
                   <Pressable
                     onPress={() => handleSelect(item)}
                     style={{ height: ITEM_HEIGHT }}
-                    className="justify-center px-3 active:bg-zinc-100 dark:active:bg-zinc-800">
+                    className="justify-center px-3 active:bg-zinc-100">
                     <Text
                       className="text-base text-zinc-900 dark:text-zinc-100"
                       numberOfLines={1}

@@ -30,8 +30,10 @@ import {
   View,
 } from "react-native";
 import { useLoginForm } from "./hooks/useLoginForm";
+import { useTheme } from "@/hooks/use-theme";
 
 export default function LoginForm() {
+  const theme = useTheme();
   const [showPassword, setShowPassword] = useState(false);
   const [isRememberMe, setIsRememberMe] = useState(sessionState.rememberMe);
   const [error, setError] = useState<ErrorType<HTTPValidationError> | null>(
@@ -57,20 +59,20 @@ export default function LoginForm() {
   return (
     <View>
       <FormProvider {...form}>
-        <View className="bg-white rounded-[24px] p-5 shadow-sm border border-zinc-100 mb-6">
+        <View className="bg-canvas-white rounded-[24px] p-5 shadow-sm border border-zinc-100 mb-6">
           <View className="mb-4">
-            <Text className="font-montserrat-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
+            <Text className="font-app-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
               Email
             </Text>
-            <View className="flex-row items-center bg-[#F6F5F6] rounded-xl px-4 h-12">
-              <Mail size={18} color="#A1A1AA" />
+            <View className="flex-row items-center bg-zinc-100 rounded-xl px-4 h-12">
+              <Mail size={18} color={theme.muted} />
               <Controller
                 name="email"
                 render={({ field }) => (
                   <TextInput
-                    className="flex-1 ml-3 font-montserrat text-[14px] text-charcoal-pure"
+                    className="flex-1 ml-3 font-app text-[14px] text-charcoal-pure"
                     placeholder="caloviet@example.com"
-                    placeholderTextColor="#A1A1AA"
+                    placeholderTextColor={theme.muted}
                     keyboardType="email-address"
                     autoCapitalize="none"
                     value={field.value}
@@ -85,18 +87,18 @@ export default function LoginForm() {
           </View>
 
           <View className="mb-4">
-            <Text className="font-montserrat-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
+            <Text className="font-app-bold text-[10px] text-zinc-700 tracking-wider mb-2 uppercase">
               Mật khẩu
             </Text>
-            <View className="flex-row items-center bg-[#F6F5F6] rounded-xl px-4 h-12">
-              <Lock size={18} color="#A1A1AA" />
+            <View className="flex-row items-center bg-zinc-100 rounded-xl px-4 h-12">
+              <Lock size={18} color={theme.muted} />
               <Controller
                 name="password"
                 render={({ field }) => (
                   <TextInput
-                    className="flex-1 ml-3 font-montserrat text-[14px] text-charcoal-pure"
+                    className="flex-1 ml-3 font-app text-[14px] text-charcoal-pure"
                     placeholder="••••••••"
-                    placeholderTextColor="#A1A1AA"
+                    placeholderTextColor={theme.muted}
                     secureTextEntry={!showPassword}
                     value={field.value}
                     onChangeText={field.onChange}
@@ -105,9 +107,9 @@ export default function LoginForm() {
               />
               <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
                 {showPassword ? (
-                  <Eye size={18} color="#71717A" />
+                  <Eye size={18} color={theme.muted} />
                 ) : (
-                  <EyeOff size={18} color="#71717A" />
+                  <EyeOff size={18} color={theme.muted} />
                 )}
               </TouchableOpacity>
             </View>
@@ -121,46 +123,46 @@ export default function LoginForm() {
               className="flex-row items-center gap-2"
               onPress={() => setIsRememberMe(!isRememberMe)}>
               {isRememberMe ? (
-                <CheckSquare size={16} color="#27272A" />
+                <CheckSquare size={16} color={theme.text} />
               ) : (
-                <Square size={16} color="#A1A1AA" />
+                <Square size={16} color={theme.muted} />
               )}
-              <Text className="font-montserrat text-[13px] text-zinc-500">
+              <Text className="font-app text-[13px] text-zinc-500">
                 Ghi nhớ đăng nhập
               </Text>
             </TouchableOpacity>
             <TouchableOpacity>
-              <Text className="font-montserrat-semibold text-[13px] text-charcoal-pure">
+              <Text className="font-app-semibold text-[13px] text-charcoal-pure">
                 Quên mật khẩu?
               </Text>
             </TouchableOpacity>
           </View>
 
           <TouchableOpacity
-            className="bg-charcoal-pure rounded-xl h-14 flex-row items-center justify-center gap-2"
+            className="bg-brand-action rounded-xl h-14 flex-row items-center justify-center gap-2"
             disabled={isSubmitting}
             activeOpacity={0.8}
             onPress={() => form.handleSubmit(onSubmit)()}>
             {isSubmitting ? (
-              <ActivityIndicator size="small" color="#FFF" />
+              <ActivityIndicator size="small" color={theme.primaryForeground} />
             ) : (
               <>
-                <Text className="font-montserrat-bold text-[15px] text-white">
+                <Text className="font-app-bold text-[15px] text-primary-foreground">
                   Đăng nhập ngay
                 </Text>
-                <ArrowRight size={18} color="#FFF" />
+                <ArrowRight size={18} color={theme.primaryForeground} />
               </>
             )}
           </TouchableOpacity>
         </View>
       </FormProvider>
       <AlertDialog open={!!error}>
-        <AlertDialogContent className="bg-white">
+        <AlertDialogContent className="bg-canvas-white">
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-montserrat-bold">
+            <AlertDialogTitle className="font-app-bold">
               Đăng nhập không thành công
             </AlertDialogTitle>
-            <AlertDialogDescription className="font-montserrat">
+            <AlertDialogDescription className="font-app">
               {typeof error?.response?.data?.detail === "string"
                 ? error.response.data.detail
                 : error?.message === "Network Error" ||
@@ -171,7 +173,7 @@ export default function LoginForm() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogAction onPress={() => setError(null)}>
-              <Text className="font-montserrat">Xác nhận</Text>
+              <Text className="font-app">Xác nhận</Text>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -6,6 +6,8 @@ import debounce from "lodash.debounce";
 import { Circle, TrendingDownIcon } from "lucide-react-native";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { APP_FONT_FAMILY } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
 import { PlanBox, PlanBoxProps } from "./PlanBox";
 
 export interface LoseWeightPlanBoxProps extends PlanBoxProps {
@@ -22,6 +24,7 @@ export function LoseWeightPlanBox({
   onWeightChange,
   ...props
 }: LoseWeightPlanBoxProps) {
+  const theme = useTheme();
   const [textValue, setTextValue] = useState("3.0");
   const [target, setTarget] = useState(currentWeight - 3);
   const [mode, setMode] = useState<GoalPace>("standard");
@@ -77,26 +80,26 @@ export function LoseWeightPlanBox({
     <PlanBox {...props}>
       <View className="flex-row w-full justify-center items-center gap-2">
         <View
-          className={`rounded-md p-3 ${props.activated ? "bg-black" : "bg-gray-300"} items-center justify-center`}>
+          className={`rounded-md p-3 ${props.activated ? "bg-brand-action" : "bg-zinc-300"} items-center justify-center`}>
           <TrendingDownIcon
-            color={props.activated ? "white" : "black"}
+            color={props.activated ? theme.primaryForeground : theme.text}
             size={20}
           />
         </View>
         <View className="flex-1">
-          <Text className="font-montserrat-bold">Giảm cân & Giảm mỡ</Text>
-          <Text className="font-montserrat text-sm">
+          <Text className="font-app-bold text-charcoal-pure">Giảm cân & Giảm mỡ</Text>
+          <Text className="font-app text-sm text-charcoal-pure">
             {`Tốc độ bền vững: ~0.5${weightUnit}/tuần`}
           </Text>
         </View>
       </View>
-      <Text className="font-montserrat text-sm">
+      <Text className="font-app text-sm text-charcoal-pure">
         Thâm hụt calo an toàn, bảo toàn tối đa khối lượng cơ bắp với thực đơn
         giàu protein từ món Việt thanh nhẹ.
       </Text>
       <View className="flex-row rounded-md bg-gray-200 w-full p-2">
         <View className="flex-1">
-          <Text className="font-montserrat">Mục tiêu giảm cân</Text>
+          <Text className="font-app text-charcoal-pure">Mục tiêu giảm cân</Text>
           <Input
             value={textValue}
             onChangeText={handleChange}
@@ -110,45 +113,57 @@ export function LoseWeightPlanBox({
               paddingBottom: 0,
               includeFontPadding: false,
               textAlignVertical: "center",
-              fontFamily: "Montserrat_700Bold",
+              fontFamily: APP_FONT_FAMILY.bold,
             }}
-            className="rounded-xl border-0 bg-transparent text-black text-2xl font-montserrat-bold"
+            className="rounded-xl border-0 bg-transparent text-charcoal-pure text-2xl font-app-bold"
           />
         </View>
-        <Text className="font-montserrat-bold self-end">{weightUnit}</Text>
+        <Text className="font-app-bold self-end text-charcoal-pure">{weightUnit}</Text>
       </View>
       <View className="w-full items-center justify-center mt-2">
-        <Text className="font-montserrat-bold">Tốc độ thực hiện</Text>
+        <Text className="font-app-bold text-charcoal-pure">Tốc độ thực hiện</Text>
       </View>
       <View className="w-full flex-row items-center justify-center gap-5">
         <Pressable
-          className={`rounded-xl border px-3 py-2 ${mode === "standard" ? "border-green-500 bg-green-500" : "border-gray-300"}`}
+          className={`rounded-xl border px-3 py-2 ${mode === "standard" ? "border-brand-action bg-brand-action" : "border-gray-300"}`}
           disabled={!props.activated}
           onPress={() => {
             setMode("standard");
             onModeChange?.("standard");
           }}>
           <Text
-            className={`font-montserrat ${mode === "standard" ? "color-white" : "color-gray-500"}`}>
+            className="font-app"
+            style={{
+              color:
+                mode === "standard"
+                  ? theme.accentForeground
+                  : theme.muted,
+            }}>
             Standard
           </Text>
         </Pressable>
         <Pressable
-          className={`rounded-xl border px-3 py-2 ${mode === "gradual" ? "border-blue-400 bg-blue-400" : "border-gray-300"}`}
+          className={`rounded-xl border px-3 py-2 ${mode === "gradual" ? "border-brand-accent bg-brand-accent" : "border-gray-300"}`}
           disabled={!props.activated}
           onPress={() => {
             setMode("gradual");
             onModeChange?.("gradual");
           }}>
           <Text
-            className={`font-montserrat ${mode === "gradual" ? "color-white" : "color-gray-500"}`}>
+            className="font-app"
+            style={{
+              color:
+                mode === "gradual"
+                  ? theme.accentForeground
+                  : theme.muted,
+            }}>
             Gradual
           </Text>
         </Pressable>
       </View>
       <View className="w-full flex-row overflow-hidden">
         <View className="shrink-0 items-center justify-center">
-          <Text className="font-montserrat color-gray-400 text-sm text-center">
+          <Text className="font-app text-zinc-500 text-sm text-center">
             {mode === "standard"
               ? `Điều chỉnh -500kcal/ngày, tương đương tốc độ an toàn ≈0.5 ${weightUnit}/tuần`
               : `Điều chỉnh -250 kcal/ngày, tương đương tốc độ nhẹ nhàng ≈0.25${weightUnit}/tuần`}
@@ -157,10 +172,10 @@ export function LoseWeightPlanBox({
       </View>
       <View className="w-full flex-row items-center py-2">
         <View className="flex-1 gap-1 flex-row">
-          <Text className="font-montserrat-medium text-sm">
+          <Text className="font-app-medium text-sm text-charcoal-pure">
             Đích đến dự kiến:
           </Text>
-          <Text className="font-montserrat-bold text-sm">
+          <Text className="font-app-bold text-sm text-charcoal-pure">
             {target}
             {weightUnit}
           </Text>
@@ -172,7 +187,7 @@ export function LoseWeightPlanBox({
               size={10}
               fill={"#22c55e"}
               color={"#22c55e"}></Icon>
-            <Text className="font-montserrat-medium text-sm text-green-500">
+            <Text className="font-app-medium text-sm text-green-500">
               {mode === "standard" ? "500 kcal/ngày" : "250 kcal/ngày"}
             </Text>
           </Badge>

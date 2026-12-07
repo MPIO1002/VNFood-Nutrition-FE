@@ -57,7 +57,7 @@ export default function SubmitHealthRegisterScreen() {
 
   return (
     <View className="w-full h-full">
-      <View className="bg-white w-full h-full absolute justify-center items-center p-4">
+      <View className="bg-brand-background w-full h-full absolute justify-center items-center p-4">
         <Animated.View
           layout={LinearTransition.duration(600)}
           className="w-20 h-20 mb-4 relative shadow-lg">
@@ -71,19 +71,19 @@ export default function SubmitHealthRegisterScreen() {
           <Animated.View
             className="flex-row gap-1 justify-center items-center"
             exiting={FadeOutUp.duration(500)}>
-            <Text className="font-montserrat text-center">
+            <Text className="font-app text-center text-charcoal-pure">
               Dữ liệu đang được xử lý. Đợi chút nhé
             </Text>
             <View className="flex-row gap-2 items-end h-full mb-3">
-              <LoadingDot className="font-montserrat" y={-5} duration={1000} />
+              <LoadingDot className="font-app" y={-5} duration={1000} />
               <LoadingDot
-                className="font-montserrat"
+                className="font-app"
                 y={-5}
                 duration={1000}
                 delay={150}
               />
               <LoadingDot
-                className="font-montserrat"
+                className="font-app"
                 y={-5}
                 duration={1000}
                 delay={300}
@@ -97,7 +97,7 @@ export default function SubmitHealthRegisterScreen() {
                 <Animated.View
                   className="justify-center items-center"
                   entering={FadeInUp.duration(500).delay(1000)}>
-                  <Text className="font-montserrat text-center text-red-500">
+                  <Text className="font-app text-center text-red-500">
                     Đăng ký hồ sơ thất bại, vui lòng thử lại sau bạn nhé
                   </Text>
                 </Animated.View>
@@ -107,9 +107,9 @@ export default function SubmitHealthRegisterScreen() {
                     .delay(1500)
                     .easing(Easing.out(Easing.ease))}>
                   <Pressable
-                    className="bg-charcoal-pure rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-70"
+                    className="bg-charcoal-action rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-70"
                     onPress={onMoveToApp}>
-                    <Text className="font-montserrat-bold text-lg text-white">
+                    <Text className="font-app-bold text-lg text-white">
                       Quay lại trang chủ
                     </Text>
                   </Pressable>
@@ -120,7 +120,7 @@ export default function SubmitHealthRegisterScreen() {
                 <Animated.View
                   className="justify-center items-center"
                   entering={FadeInUp.duration(500).delay(1000)}>
-                  <Text className="font-montserrat text-center">
+                  <Text className="font-app text-center text-charcoal-pure">
                     Đăng ký hồ sơ thành công, chúc bạn một hành trình thú vị
                     cùng chúng tôi
                   </Text>
@@ -131,9 +131,9 @@ export default function SubmitHealthRegisterScreen() {
                     .delay(1500)
                     .easing(Easing.out(Easing.ease))}>
                   <Pressable
-                    className="bg-charcoal-pure rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-70"
+                    className="bg-charcoal-action rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-70"
                     onPress={onMoveToApp}>
-                    <Text className="font-montserrat-bold text-lg text-white">
+                    <Text className="font-app-bold text-lg text-white">
                       Khám phá CaloViet AI ngay
                     </Text>
                   </Pressable>
@@ -144,26 +144,26 @@ export default function SubmitHealthRegisterScreen() {
         )}
       </View>
       <AlertDialog open={isBackAlert}>
-        <AlertDialogContent className="bg-white">
+        <AlertDialogContent className="bg-canvas-white">
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-montserrat-bold">
+            <AlertDialogTitle className="font-app-bold">
               Bạn có chắc chắn muốn quay lại trang đăng ký không ?
             </AlertDialogTitle>
-            <AlertDialogDescription className="font-montserrat">
+            <AlertDialogDescription className="font-app">
               Dữ liệu đang được xử lý, nếu thoát có thể sẽ gây ra mất dữ liệu.
               Bạn vẫn muốn chứ ?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel
-              className="bg-black"
+              className="bg-charcoal-action"
               onPress={() => setIsBackAlert(false)}>
-              <Text className="font-montserrat text-white">Ở lại</Text>
+              <Text className="font-app text-white">Ở lại</Text>
             </AlertDialogCancel>
             <AlertDialogAction
               className="bg-red-500"
               onPress={() => onMoveToApp()}>
-              <Text className="font-montserrat text-white">Quay lại</Text>
+              <Text className="font-app text-white">Quay lại</Text>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

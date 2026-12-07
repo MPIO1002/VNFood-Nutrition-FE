@@ -13,6 +13,7 @@ import {
 import { useMeal } from "@/features/meal/hooks/useMeal";
 import { MealType } from "@/features/meal/type/meal";
 import type { CameraType, CameraView } from "expo-camera";
+import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import * as ImagePicker from "expo-image-picker";
 import { RefObject, useCallback, useState } from "react";
 import { useAnalyzer } from "../../hooks/useAnalyzer";
@@ -112,7 +113,16 @@ export function useScanForm(
         return;
       }
 
-      setActiveImageUri(result.uri);
+      const renderedImage = await ImageManipulator.manipulate(result.uri, {
+        maxWidth: 1600,
+        maxHeight: 1600,
+      }).renderAsync();
+      const optimizedImage = await renderedImage.saveAsync({
+        compress: 0.8,
+        format: SaveFormat.JPEG,
+      });
+
+      setActiveImageUri(optimizedImage.uri);
       setWarnings([]);
     } catch (error) {
       setWarnings([

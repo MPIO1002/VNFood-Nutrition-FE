@@ -1,4 +1,5 @@
 import { ProfileResponse } from "@/api/generated/model";
+import { useTheme } from "@/hooks/use-theme";
 import * as ImagePicker from "expo-image-picker";
 import {
   Activity,
@@ -16,16 +17,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { ActivityIndicator, Image, Pressable, Text, View } from "react-native";
 import { useProfile } from "../hooks/useProfile";
 import { ProfileFormSchema } from "../validation/profileSchema";
-
-const colors = {
-  ink: "#18181B",
-  muted: "#71717A",
-  lavender: "#F5F0F6",
-  green: "#059669",
-  blue: "#475569",
-  orange: "#D97706",
-  rose: "#E11D48",
-};
+import { ThemePreferenceCard } from "./ThemePreferenceCard";
 
 function formatNumber(value: number | null | undefined, digits = 0) {
   return value == null ? "--" : value.toFixed(digits);
@@ -53,12 +45,13 @@ function goalLabel(goal: string | null) {
 }
 
 function ProfileCard({ children }: { children: ReactNode }) {
+  const colors = useTheme();
   return (
     <View
       className="mb-4 rounded-[24px] border border-border-subtle bg-canvas-white p-4"
       style={{
         elevation: 2,
-        shadowColor: colors.ink,
+        shadowColor: colors.text,
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.05,
         shadowRadius: 8,
@@ -75,10 +68,11 @@ function SectionTitle({
   Icon: typeof Activity;
   title: string;
 }) {
+  const colors = useTheme();
   return (
     <View className="mb-4 flex-row items-center gap-3">
-      <Icon size={19} color={colors.ink} strokeWidth={2} />
-      <Text className="font-montserrat-semibold text-base text-charcoal-pure">
+      <Icon size={19} color={colors.text} strokeWidth={2} />
+      <Text className="font-app-semibold text-base text-charcoal-pure">
         {title}
       </Text>
     </View>
@@ -98,18 +92,19 @@ function MetricCard({
   unit: string;
   detail: string;
 }) {
+  const colors = useTheme();
   return (
     <View
       className="flex-1 rounded-xl p-3"
-      style={{ backgroundColor: colors.lavender }}>
+      style={{ backgroundColor: colors.background }}>
       <View className="mb-1 flex-row items-center gap-1.5">
         <Icon size={13} color={colors.muted} />
-        <Text className="font-montserrat text-xs text-zinc-500">{label}</Text>
+        <Text className="font-app text-xs text-zinc-500">{label}</Text>
       </View>
-      <Text className="mt-1 font-montserrat-medium text-lg text-charcoal-pure">
+      <Text className="mt-1 font-app-medium text-lg text-charcoal-pure">
         {value} <Text className="text-sm">{unit}</Text>
       </Text>
-      <Text className="font-montserrat text-[11px] text-zinc-500">
+      <Text className="font-app text-[11px] text-zinc-500">
         {detail}
       </Text>
     </View>
@@ -128,6 +123,7 @@ function EditableMetric({
   onChange: (delta: number) => void;
 }) {
   const [isEditing, setIsEditing] = useState(false);
+  const colors = useTheme();
   return (
     <ProfileCard>
       <View className="flex-row items-center justify-between">
@@ -150,7 +146,7 @@ function EditableMetric({
             }
           }}>
           {isEditing ? (
-            <Unlock size={16} color={colors.green} />
+            <Unlock size={16} color={colors.primarySurface} />
           ) : (
             <Lock size={16} color={colors.muted} />
           )}
@@ -158,35 +154,35 @@ function EditableMetric({
       </View>
       <View
         className="flex-row items-center justify-between rounded-xl p-3"
-        style={{ backgroundColor: colors.lavender }}>
+        style={{ backgroundColor: colors.background }}>
         <Pressable
           accessibilityLabel={`Giảm ${label.toLowerCase()}`}
           disabled={!isEditing}
-          className="h-11 w-11 items-center justify-center rounded-xl bg-white"
+          className="h-11 w-11 items-center justify-center rounded-xl bg-canvas-white"
           style={{ opacity: isEditing ? 1 : 0.45 }}
           onPress={() => onChange(-0.1)}>
-          <Minus size={16} color={colors.ink} />
+          <Minus size={16} color={colors.text} />
         </Pressable>
-        <Text className="font-montserrat text-3xl text-charcoal-pure">
+        <Text className="font-app text-3xl text-charcoal-pure">
           {formatNumber(value, 1)}
           <Text className="text-base text-zinc-600"> {unit}</Text>
         </Text>
         <Pressable
           accessibilityLabel={`Tăng ${label.toLowerCase()}`}
           disabled={!isEditing}
-          className="h-11 w-11 items-center justify-center rounded-xl bg-white"
+          className="h-11 w-11 items-center justify-center rounded-xl bg-canvas-white"
           style={{ opacity: isEditing ? 1 : 0.45 }}
           onPress={() => onChange(0.1)}>
-          <Plus size={16} color={colors.ink} />
+          <Plus size={16} color={colors.text} />
         </Pressable>
       </View>
       <View className="mt-2 flex-row items-center justify-center gap-2 rounded-xl bg-zinc-100 py-2.5">
         {isEditing ? (
-          <Unlock size={13} color={colors.green} />
+          <Unlock size={13} color={colors.primarySurface} />
         ) : (
           <Lock size={13} color={colors.muted} />
         )}
-        <Text className="font-montserrat-medium text-xs text-charcoal-pure">
+        <Text className="font-app-medium text-xs text-charcoal-pure">
           {isEditing ? "Bấm khóa để lưu" : "Đang khóa chỉnh sửa"}
         </Text>
       </View>
@@ -208,6 +204,7 @@ function EditableGoal({
   onChange: (value: string) => void;
 }) {
   const [isEditing, setIsEditing] = useState(false);
+  const colors = useTheme();
   return (
     <ProfileCard>
       <View className="flex-row items-center justify-between">
@@ -219,7 +216,7 @@ function EditableGoal({
           className="mb-4 h-9 w-9 items-center justify-center rounded-full bg-zinc-100"
           onPress={() => setIsEditing((current) => !current)}>
           {isEditing ? (
-            <Unlock size={16} color={colors.green} />
+            <Unlock size={16} color={colors.primarySurface} />
           ) : (
             <Lock size={16} color={colors.muted} />
           )}
@@ -227,11 +224,11 @@ function EditableGoal({
       </View>
       <View
         className="rounded-xl p-3"
-        style={{ backgroundColor: colors.lavender }}>
-        <Text className="font-montserrat text-xs text-zinc-500">
+        style={{ backgroundColor: colors.background }}>
+        <Text className="font-app text-xs text-zinc-500">
           Mục tiêu hiện tại
         </Text>
-        <Text className="mt-1 font-montserrat-medium text-lg text-charcoal-pure">
+        <Text className="mt-1 font-app-medium text-lg text-charcoal-pure">
           {goalLabel(value)}
         </Text>
         {isEditing && (
@@ -241,11 +238,13 @@ function EditableGoal({
                 key={goal.value}
                 className="flex-1 rounded-xl border px-2 py-2.5"
                 style={{
-                  borderColor: value === goal.value ? colors.green : "#E4E4E7",
-                  backgroundColor: value === goal.value ? "#ECFDF5" : "#FFFFFF",
+                  borderColor:
+                    value === goal.value ? colors.primarySurface : colors.border,
+                  backgroundColor:
+                    value === goal.value ? colors.backgroundElement : colors.card,
                 }}
                 onPress={() => onChange(goal.value)}>
-                <Text className="text-center font-montserrat-medium text-[11px] text-charcoal-pure">
+                <Text className="text-center font-app-medium text-[11px] text-charcoal-pure">
                   {goal.label}
                 </Text>
               </Pressable>
@@ -255,11 +254,11 @@ function EditableGoal({
       </View>
       <View className="mt-2 flex-row items-center justify-center gap-2 rounded-xl bg-zinc-100 py-2.5">
         {isEditing ? (
-          <Unlock size={13} color={colors.green} />
+          <Unlock size={13} color={colors.primarySurface} />
         ) : (
           <Lock size={13} color={colors.muted} />
         )}
-        <Text className="font-montserrat-medium text-xs text-charcoal-pure">
+        <Text className="font-app-medium text-xs text-charcoal-pure">
           {isEditing ? "Khóa để giữ lựa chọn" : "Đang khóa chỉnh sửa"}
         </Text>
       </View>
@@ -274,6 +273,7 @@ export function ProfileContent({
   profile: ProfileResponse;
   onShowAlert?: (title: string, description: string) => void;
 }) {
+  const colors = useTheme();
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [isUpdatingProfile, setIsUpdatingProfile] = useState(false);
 
@@ -371,7 +371,7 @@ export function ProfileContent({
 
   return (
     <View>
-      <ProfileCard>
+      <View className="mb-4 p-4">
         <View className="items-center">
           <Pressable
             accessibilityLabel="Đổi ảnh đại diện"
@@ -393,155 +393,158 @@ export function ProfileContent({
                 <ActivityIndicator color="#FFF" />
               </View>
             )}
-            <View className="absolute bottom-0 right-0 h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-charcoal-pure">
+            <View className="absolute bottom-0 right-0 h-9 w-9 items-center justify-center rounded-full border-2 border-canvas-white bg-charcoal-action">
               <Camera size={16} color="#FFFFFF" />
             </View>
           </Pressable>
-          <Text className="mt-3 font-montserrat-medium text-base text-charcoal-pure">
+          <Text className="mt-3 font-app-medium text-base text-charcoal-pure">
             {profile.full_name || "Người dùng CaloViet"}
           </Text>
-          <Text className="mt-1 font-montserrat text-xs text-zinc-500">
+          <Text className="mt-1 font-app text-xs text-zinc-500">
             {profile.email} · {profile.age ?? "--"} tuổi · Tham gia từ{" "}
             {new Date(profile.created_at).toLocaleDateString("vi-VN")}
           </Text>
           <View
             className="mt-3 rounded-full px-3 py-1.5"
-            style={{ backgroundColor: "#FAF2FA" }}>
+            style={{ backgroundColor: colors.background }}>
             <Text
-              className="font-montserrat-medium text-xs"
-              style={{ color: colors.green }}>
+              className="font-app-medium text-xs"
+              style={{ color: colors.primarySurface }}>
               ● Mục tiêu: {goalLabel(profile.goal)}{" "}
               {targetCalories ? `(${targetCalories} kcal)` : ""}
             </Text>
           </View>
         </View>
-      </ProfileCard>
+      </View>
 
-      <ProfileCard>
-        <SectionTitle Icon={Activity} title="Thể trạng & Chỉ số chuyển hóa" />
-        <View
-          className="rounded-xl p-3"
-          style={{ backgroundColor: colors.lavender }}>
-          <Text className="font-montserrat-medium text-xs text-zinc-500">
-            CHỈ SỐ KHỐI CƠ THỂ (BMI)
-          </Text>
-          <View className="mt-1 flex-row items-end justify-between">
-            <Text className="font-montserrat text-3xl text-charcoal-pure">
-              {formatNumber(bmi, 1)}
+      <View className="p-6 border border-border-subtle rounded-t-[40] bg-canvas-white">
+        <ProfileCard>
+          <SectionTitle Icon={Activity} title="Thể trạng & Chỉ số chuyển hóa" />
+          <View
+            className="rounded-xl p-3"
+            style={{ backgroundColor: colors.background }}>
+            <Text className="font-app-medium text-xs text-zinc-500">
+              CHỈ SỐ KHỐI CƠ THỂ (BMI)
             </Text>
-            <Text
-              className="mb-1 font-montserrat-medium text-xs"
-              style={{ color: colors.green }}>
-              {bmiLabel(bmi)}
-            </Text>
-          </View>
-          <View className="mt-4 h-2 flex-row overflow-hidden rounded-full">
-            <View className="flex-1 bg-blue-300" />
-            <View className="flex-1 bg-emerald-500" />
-            <View className="flex-1 bg-amber-400" />
-            <View className="flex-1 bg-rose-600" />
-          </View>
-          <View className="mt-1 flex-row justify-between">
-            <Text className="font-montserrat text-[9px] text-zinc-500">
-              Thiếu cân
-            </Text>
-            <Text className="font-montserrat text-[9px] text-zinc-500">
-              Chuẩn
-            </Text>
-            <Text className="font-montserrat text-[9px] text-zinc-500">
-              Thừa cân
-            </Text>
-            <Text className="font-montserrat text-[9px] text-zinc-500">
-              Béo phì
-            </Text>
-          </View>
-        </View>
-        <View className="mt-3 flex-row gap-3">
-          <MetricCard
-            Icon={Activity}
-            label="TDEE ước tính"
-            value={formatNumber(profile.tdee, 0)}
-            unit="kcal"
-            detail="Năng lượng tiêu hao/ngày"
-          />
-          <MetricCard
-            Icon={Target}
-            label="Mục tiêu mỗi ngày"
-            value={formatNumber(targetCalories, 0)}
-            unit="kcal"
-            detail="Theo mục tiêu hiện tại"
-          />
-        </View>
-      </ProfileCard>
-
-      <EditableMetric
-        label="Cân nặng hiện tại"
-        value={weight}
-        unit="kg"
-        onChange={changeWeight}
-      />
-      <EditableMetric
-        label="Chiều cao hiện tại"
-        value={height}
-        unit="cm"
-        onChange={(delta) =>
-          setHeight((current) =>
-            Math.max(1, Number(((current ?? 0) + delta).toFixed(1))),
-          )
-        }
-      />
-      <EditableGoal value={goal} onChange={setGoal} />
-
-      <ProfileCard>
-        <SectionTitle Icon={Target} title="Mục tiêu dinh dưỡng hàng ngày" />
-        <View
-          className="rounded-xl p-3"
-          style={{ backgroundColor: colors.lavender }}>
-          <Text className="font-montserrat text-xs text-zinc-500">
-            Phân bổ calo khuyến nghị
-          </Text>
-          <Text className="mt-1 font-montserrat text-2xl text-charcoal-pure">
-            {formatNumber(targetCalories, 0)}{" "}
-            <Text className="text-sm">kcal / ngày</Text>
-          </Text>
-        </View>
-        <View className="mt-4 flex-row gap-2">
-          {[
-            ["Carb", "45%", colors.orange, "#FFF7E6"],
-            ["Protein", "30%", colors.blue, "#F1F5F9"],
-            ["Fat", "25%", colors.rose, "#FFF1F2"],
-          ].map(([label, percent, color, backgroundColor]) => (
-            <View
-              key={label}
-              className="flex-1 rounded-2xl border border-white p-3"
-              style={{ backgroundColor }}>
-              <Text
-                className="font-montserrat-medium text-xs"
-                style={{ color }}>
-                {label}
+            <View className="mt-1 flex-row items-end justify-between">
+              <Text className="font-app text-3xl text-charcoal-pure">
+                {formatNumber(bmi, 1)}
               </Text>
-              <Text className="mt-1 font-montserrat-semibold text-sm text-charcoal-pure">
-                {percent}
+              <Text
+                className="mb-1 font-app-medium text-xs"
+                style={{ color: colors.primarySurface }}>
+                {bmiLabel(bmi)}
               </Text>
             </View>
-          ))}
-        </View>
-      </ProfileCard>
-      <Pressable
-        className="mb-2 items-center rounded-xl bg-charcoal-pure py-4"
-        disabled={isUpdatingProfile}
-        onPress={saveChanges}>
-        {isUpdatingProfile ? (
-          <ActivityIndicator color="#FFF" />
-        ) : (
-          <Text className="font-montserrat-semibold text-sm text-white">
-            Lưu tất cả thay đổi
-          </Text>
-        )}
-      </Pressable>
-      <Text className="mb-5 text-center font-montserrat text-[11px] text-zinc-500">
-        Dữ liệu được mã hóa y tế và đồng bộ tức thời
-      </Text>
+            <View className="mt-4 h-2 flex-row overflow-hidden rounded-full">
+              <View className="flex-1 bg-zinc-300" />
+              <View className="flex-1 bg-emerald-500" />
+              <View className="flex-1 bg-amber-400" />
+              <View className="flex-1 bg-rose-600" />
+            </View>
+            <View className="mt-1 flex-row justify-between">
+              <Text className="font-app text-[9px] text-zinc-500">
+                Thiếu cân
+              </Text>
+              <Text className="font-app text-[9px] text-zinc-500">
+                Chuẩn
+              </Text>
+              <Text className="font-app text-[9px] text-zinc-500">
+                Thừa cân
+              </Text>
+              <Text className="font-app text-[9px] text-zinc-500">
+                Béo phì
+              </Text>
+            </View>
+          </View>
+          <View className="mt-3 flex-row gap-3">
+            <MetricCard
+              Icon={Activity}
+              label="TDEE ước tính"
+              value={formatNumber(profile.tdee, 0)}
+              unit="kcal"
+              detail="Năng lượng tiêu hao/ngày"
+            />
+            <MetricCard
+              Icon={Target}
+              label="Mục tiêu mỗi ngày"
+              value={formatNumber(targetCalories, 0)}
+              unit="kcal"
+              detail="Theo mục tiêu hiện tại"
+            />
+          </View>
+        </ProfileCard>
+
+        <EditableMetric
+          label="Cân nặng hiện tại"
+          value={weight}
+          unit="kg"
+          onChange={changeWeight}
+        />
+        <EditableMetric
+          label="Chiều cao hiện tại"
+          value={height}
+          unit="cm"
+          onChange={(delta) =>
+            setHeight((current) =>
+              Math.max(1, Number(((current ?? 0) + delta).toFixed(1))),
+            )
+          }
+        />
+        <EditableGoal value={goal} onChange={setGoal} />
+
+        <ProfileCard>
+          <SectionTitle Icon={Target} title="Mục tiêu dinh dưỡng hàng ngày" />
+          <View
+            className="rounded-xl p-3"
+            style={{ backgroundColor: colors.background }}>
+            <Text className="font-app text-xs text-zinc-500">
+              Phân bổ calo khuyến nghị
+            </Text>
+            <Text className="mt-1 font-app text-2xl text-charcoal-pure">
+              {formatNumber(targetCalories, 0)}{" "}
+              <Text className="text-sm">kcal / ngày</Text>
+            </Text>
+          </View>
+          <View className="mt-4 flex-row gap-2">
+            {[
+              ["Carb", "45%", colors.macroCarbs, colors.background],
+              ["Protein", "30%", colors.macroProtein, colors.background],
+              ["Fat", "25%", colors.macroFat, colors.background],
+            ].map(([label, percent, color, backgroundColor]) => (
+              <View
+                key={label}
+                className="flex-1 rounded-2xl border border-canvas-white p-3"
+                style={{ backgroundColor }}>
+                <Text
+                  className="font-app-medium text-xs"
+                  style={{ color }}>
+                  {label}
+                </Text>
+                <Text className="mt-1 font-app-semibold text-sm text-charcoal-pure">
+                  {percent}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </ProfileCard>
+        <ThemePreferenceCard />
+        <Pressable
+          className="mb-2 items-center rounded-xl bg-brand-action py-4"
+          disabled={isUpdatingProfile}
+          onPress={saveChanges}>
+          {isUpdatingProfile ? (
+            <ActivityIndicator color={colors.primaryForeground} />
+          ) : (
+            <Text className="font-app-semibold text-sm text-primary-foreground">
+              Lưu tất cả thay đổi
+            </Text>
+          )}
+        </Pressable>
+        <Text className="mb-5 text-center font-app text-[11px] text-zinc-500">
+          Dữ liệu được mã hóa y tế và đồng bộ tức thời
+        </Text>
+      </View>
     </View>
   );
 }

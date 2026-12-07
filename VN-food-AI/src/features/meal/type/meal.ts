@@ -13,5 +13,4 @@ export type MealTypeOption = {
   value: MealType;
   label: string;
   icon: LucideIcon;
-  color: string;
 };

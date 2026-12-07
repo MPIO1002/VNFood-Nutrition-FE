@@ -28,7 +28,7 @@ export default function MealSaveCompleteScreen({ show }: { show?: boolean }) {
     show && (
       <Portal name="meal_saved_screen">
         <Animated.View
-          className="w-full h-full bg-white justify-center items-center gap-3"
+          className="w-full h-full bg-brand-background justify-center items-center gap-3"
           entering={SlideInRight.duration(300)}
           exiting={SlideOutDown.duration(300).delay(100)}>
           <Animated.View
@@ -43,14 +43,14 @@ export default function MealSaveCompleteScreen({ show }: { show?: boolean }) {
                 Easing.out(Easing.ease),
               )}
               className="justify-center items-center w-full gap-5 px-4">
-              <Text className="font-montserrat text-xl">
+              <Text className="font-app text-xl text-charcoal-pure">
                 Bữa ăn đã lưu thành công
               </Text>
               <Pressable
-                className={`w-full bg-charcoal-pure rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-40`}
+                className={`w-full bg-charcoal-action rounded-xl h-14 flex-row items-center justify-center gap-2 active:opacity-40`}
                 onPress={onBackToHome}>
                 <HomeIcon size={18} color="#FFF" />
-                <Text className="font-montserrat-bold text-[15px] text-white">
+                <Text className="font-app-bold text-[15px] text-white">
                   Quay về trang chủ
                 </Text>
               </Pressable>
