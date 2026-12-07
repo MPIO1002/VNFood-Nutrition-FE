@@ -2,9 +2,7 @@ import { CameraView, useCameraPermissions, type CameraType } from "expo-camera";
 import { Image } from "expo-image";
 import { RefObject } from "react";
 import { Button, StyleSheet, Text, View } from "react-native";
-import Svg, { Polygon } from "react-native-svg";
-
-const COLORS = ["#2ecc71", "#3498db", "#f1c40f", "#e74c3c", "#9b59b6"];
+import { FoodMaskOverlay } from "../result/FoodMaskOverlay";
 
 export interface ScanCameraStageProps {
   activeImageUri: string | null;
@@ -28,16 +26,8 @@ export function ScanCameraStage({
   cameraRef,
 }: ScanCameraStageProps) {
   const [permission, requestPermission] = useCameraPermissions();
-  // Format polygon points for SVG
-  const formatPolygonPoints = (polygon: number[][]) =>
-    polygon.map(([x, y]) => `${x},${y}`).join(" ");
-
   const hasOverlay =
     !isAnalyzing && imageSize && imageSize.width > 0 && imageSize.height > 0;
-
-  const strokeWidth = imageSize
-    ? Math.min(imageSize.width, imageSize.height) / 150
-    : 2;
 
   return (
     <View style={styles.container}>
@@ -50,24 +40,7 @@ export function ScanCameraStage({
               contentFit="cover"
             />
             {hasOverlay && (
-              <Svg
-                style={styles.overlay}
-                viewBox={`0 0 ${imageSize.width} ${imageSize.height}`}
-                preserveAspectRatio="xMidYMid slice">
-                {detected.map((item, i) => {
-                  const color = COLORS[i % COLORS.length];
-                  return item.maskPolygons.map((points, j) => (
-                    <Polygon
-                      key={`${i}-${j}`}
-                      points={formatPolygonPoints(points)}
-                      fill={color}
-                      fillOpacity={0.28}
-                      stroke={color}
-                      strokeWidth={strokeWidth}
-                    />
-                  ));
-                })}
-              </Svg>
+              <FoodMaskOverlay items={detected} imageSize={imageSize} />
             )}
           </View>
         ) : permission?.granted ? (
@@ -164,6 +137,7 @@ const styles = StyleSheet.create({
     width: "100%",
     paddingHorizontal: 16,
     pointerEvents: "none",
+    zIndex: 20,
   },
   badge: {
     alignSelf: "flex-start",
