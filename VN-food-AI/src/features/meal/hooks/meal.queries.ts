@@ -1,6 +1,7 @@
 import {
   useCreateMealApiV1MealsPost,
   useGetDailyMealsApiV1MealsDailyGet,
+  useUploadMealImageApiV1ImagePost,
 } from "@/api/generated";
 import { GetDailyMealsApiV1MealsDailyGetParams } from "@/api/generated/model";
 import { QUERY_OPTIONS } from "@/constants/queries";
@@ -29,4 +30,9 @@ export const useDailyMealsQuery = (date?: YearMonthDay) => {
       staleTime: QUERY_OPTIONS.DEFAULT_STALE_TIME,
     },
   });
+};
+
+export const useUploadMealImageMutation = () => {
+  const mutation = useUploadMealImageApiV1ImagePost();
+  return { ...mutation };
 };

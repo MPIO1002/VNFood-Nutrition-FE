@@ -62,7 +62,7 @@ export function useScanForm(
     ImagePicker.CameraType.back,
   );
   const { analyze, isAnalyzing, error, reset } = useAnalyzer();
-  const { handleCreateMeal } = useMeal();
+  const { handleCreateMeal, handleUploadMealImage } = useMeal();
   const [warnings, setWarnings] = useState<string[]>([]);
   const [result, setResult] = useState<AnalyzeResult | null>(null);
   const [isTaking, setIsTaking] = useState(false);
@@ -279,19 +279,35 @@ export function useScanForm(
   }, []);
 
   const onSaveMeal = useCallback(
-    (options?: APIMutatorOptions<MealResponse, MealCreateRequest>) => {
+    async (options?: APIMutatorOptions<MealResponse, MealCreateRequest>) => {
+      let image_url: string | undefined = undefined;
+      let isError = false;
+
+      if (activeImageUri) {
+        image_url = await handleUploadMealImage(activeImageUri, {
+          onError: () => {
+            isError = true;
+          },
+        });
+
+        if (isError) {
+          setWarnings(["Tải hình lên thất bại. Vui lòng thử lại sau"]);
+          return;
+        }
+      }
+
       const data: MealCreateRequest = {
         dish_id: result?.dish_id,
         meal_type: mealType,
         total_calories: result?.nutrition?.calories,
         quantity: 1,
         consumed_at: new Date().toISOString(),
-        image_url: result?.imageUrl,
+        image_url: image_url,
       };
 
       handleCreateMeal(data, options);
     },
-    [handleCreateMeal],
+    [handleCreateMeal, handleUploadMealImage],
   );
 
   return {

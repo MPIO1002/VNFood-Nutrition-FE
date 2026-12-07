@@ -90,7 +90,6 @@ export default function ScanScreen() {
           <View className="relative">
             <ScanCameraStage
               activeImageUri={scan.activeImageUri}
-              resultImageUri={scan.result?.visualBase64 || null}
               detected={scan.result?.detected || []}
               imageSize={scan.result?.imageSize || null}
               isAnalyzing={scan.isAnalyzing}
