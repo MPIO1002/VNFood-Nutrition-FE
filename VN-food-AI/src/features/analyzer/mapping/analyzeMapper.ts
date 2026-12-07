@@ -1,4 +1,4 @@
-import type { AnalyzeResponse } from "@/features/analyzer/validation/analyzeSchema";
+import { AnalyzeFoodResponse } from "@/api/generated/model";
 
 export type Macros = "calories" | "protein" | "carbs" | "fat";
 export interface FoodComponent {
@@ -37,11 +37,9 @@ export interface AnalyzeResult {
   dish_id: number | null;
   nutrition: FoodNutrition | null;
   detected: DetectedItem[];
-  visualBase64: string | null;
   imageSize: { width: number; height: number } | null;
   warnings: string[];
   imageQuality: { isBlurry: boolean; issues: string[] } | null;
-  imageUrl?: string;
 }
 
 /**
@@ -50,15 +48,12 @@ export interface AnalyzeResult {
  * - imageSize from response.image.
  * - Math.round only here, not riddled in screen/component.
  */
-export function mapAnalyzeResponse(res: AnalyzeResponse): AnalyzeResult {
+export function mapAnalyzeResponse(res: AnalyzeFoodResponse): AnalyzeResult {
   const items = res.items || [];
 
   // Detect first item's food as nutrition (fallback: if no totals, sum from components)
   let nutrition: FoodNutrition | null = null;
   let detected: DetectedItem[] = [];
-  let visualBase64: string | null = res.visual_base64
-    ? `data:image/jpeg;base64,${res.visual_base64}`
-    : null;
   let imageSize: { width: number; height: number } | null = res.image
     ? { width: res.image.width, height: res.image.height }
     : null;
@@ -66,7 +61,7 @@ export function mapAnalyzeResponse(res: AnalyzeResponse): AnalyzeResult {
   const imageQuality: { isBlurry: boolean; issues: string[] } | null =
     res.image_quality
       ? {
-          isBlurry: res.image_quality.is_blurry ?? false,
+          isBlurry: res.image_quality.issues.includes("likely_blurry") ?? false,
           issues: res.image_quality.issues ?? [],
         }
       : null;
@@ -76,27 +71,30 @@ export function mapAnalyzeResponse(res: AnalyzeResponse): AnalyzeResult {
     const food = firstItem.food;
     const estimatedComponents = food?.estimated_components || [];
 
-    // Build detected items with maskPolygons (fix: API returns mask_polygons, we map to maskPolygons)
-    detected = (firstItem.mask_polygons || []).map((polygon, idx) => ({
-      label: firstItem.label || `Món ${idx + 1}`,
-      confidence: firstItem.detection_confidence || 0,
-      maskPolygons: [polygon],
+    detected = (items || []).map((item, index: number) => ({
+      label: item.label || `Món ${index + 1}`,
+      confidence: item.detection_confidence || 0,
+      maskPolygons: item.mask_polygons || [],
     }));
 
-    const components = estimatedComponents.map((c) => ({
-      name: c.name,
-      ingredient_id: c.ingredient_id,
-      weight: Math.round(c.estimated_g || 0),
-      calories: Math.round(c.calories_kcal || 0),
-      protein: Math.round(c.protein_g || 0),
-      fat: Math.round(c.fat_g || 0),
-      carbs: Math.round(c.carb_g || 0),
-      originalWeight: c.estimated_g || 0,
-      originalCalories: c.calories_kcal || 0,
-      originalProtein: c.protein_g || 0,
-      originalFat: c.fat_g || 0,
-      originalCarbs: c.carb_g || 0,
-    }));
+    const components: FoodComponent[] = estimatedComponents.map((c) => {
+      const ingredient_id = Number(c.ingredient_id);
+
+      return {
+        name: c.name,
+        ingredient_id: isNaN(ingredient_id) ? -1 : ingredient_id,
+        weight: Math.round(c.estimated_g || 0),
+        calories: Math.round(c.calories_kcal || 0),
+        protein: Math.round(c.protein_g || 0),
+        fat: Math.round(c.fat_g || 0),
+        carbs: Math.round(c.carb_g || 0),
+        originalWeight: c.estimated_g || 0,
+        originalCalories: c.calories_kcal || 0,
+        originalProtein: c.protein_g || 0,
+        originalFat: c.fat_g || 0,
+        originalCarbs: c.carb_g || 0,
+      };
+    });
 
     // Prefer backend totals while retaining estimated components for editing.
     if (food?.estimated_totals) {
@@ -142,10 +140,8 @@ export function mapAnalyzeResponse(res: AnalyzeResponse): AnalyzeResult {
     dish_id,
     nutrition,
     detected,
-    visualBase64,
     imageSize,
     warnings,
     imageQuality,
-    imageUrl: res.image_url ?? undefined,
   };
 }

@@ -100,7 +100,6 @@ export default function ScanScreen() {
             className={`relative ${!scan.activeImageUri ? "flex-1" : ""}`}>
             <ScanCameraStage
               activeImageUri={scan.activeImageUri}
-              resultImageUri={scan.result?.visualBase64 || null}
               detected={scan.result?.detected || []}
               imageSize={scan.result?.imageSize || null}
               isAnalyzing={scan.isAnalyzing}

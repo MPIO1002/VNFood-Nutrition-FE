@@ -1,7 +1,9 @@
+import { APP_FONT_FAMILY } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
 import { CameraView, useCameraPermissions, type CameraType } from "expo-camera";
 import { Image } from "expo-image";
-import { APP_FONT_FAMILY } from "@/constants/theme";
 import { useEffect, type RefObject } from "react";
+import { Button, StyleSheet, Text, View } from "react-native";
 import Animated, {
   cancelAnimation,
   Easing,
@@ -10,15 +12,12 @@ import Animated, {
   withRepeat,
   withTiming,
 } from "react-native-reanimated";
-import { Button, StyleSheet, Text, View } from "react-native";
-import Svg, { Polygon } from "react-native-svg";
-import { useTheme } from "@/hooks/use-theme";
+import { FoodMaskOverlay } from "../result/FoodMaskOverlay";
 
 const SCAN_BEAM_HEIGHT = 32;
 
 export interface ScanCameraStageProps {
   activeImageUri: string | null;
-  resultImageUri: string | null;
   detected: import("@/features/analyzer/mapping/analyzeMapper").DetectedItem[];
   imageSize: { width: number; height: number } | null;
   isAnalyzing: boolean;
@@ -31,7 +30,6 @@ export interface ScanCameraStageProps {
 
 export function ScanCameraStage({
   activeImageUri,
-  resultImageUri,
   detected,
   imageSize,
   isAnalyzing,
@@ -69,19 +67,14 @@ export function ScanCameraStage({
     transform: [
       {
         translateY:
-          scanProgress.value * Math.max(frameHeight.value - SCAN_BEAM_HEIGHT, 0),
+          scanProgress.value *
+          Math.max(frameHeight.value - SCAN_BEAM_HEIGHT, 0),
       },
     ],
   }));
 
-  // Format polygon points for SVG
-  const formatPolygonPoints = (polygonCoordinates: number[][]) => {
-    return polygonCoordinates
-      .map((point) => `${point[0]},${point[1]}`)
-      .join(" ");
-  };
-
-  const maskPolygons = detected.flatMap((item) => item.maskPolygons);
+  const hasOverlay =
+    !isAnalyzing && imageSize && imageSize.width > 0 && imageSize.height > 0;
 
   return (
     <View
@@ -102,25 +95,12 @@ export function ScanCameraStage({
         {activeImageUri ? (
           <View style={styles.cameraContainer}>
             <Image
-              source={{ uri: resultImageUri || activeImageUri }}
+              source={{ uri: activeImageUri }}
               style={styles.camera}
               contentFit="cover"
             />
-            {!isAnalyzing && (
-              <Svg
-                style={styles.overlay}
-                viewBox={`0 0 ${imageSize?.width || 0} ${imageSize?.height || 0}`}
-                preserveAspectRatio="xMidYMid slice">
-                {maskPolygons.map((points, idx) => (
-                  <Polygon
-                    key={idx}
-                    points={formatPolygonPoints(points)}
-                    fill="rgba(46, 204, 113, 0.3)"
-                    stroke="rgb(46, 204, 113)"
-                    strokeWidth={4}
-                  />
-                ))}
-              </Svg>
+            {hasOverlay && (
+              <FoodMaskOverlay items={detected} imageSize={imageSize} />
             )}
           </View>
         ) : permission?.granted ? (
@@ -130,7 +110,8 @@ export function ScanCameraStage({
             ref={cameraRef}
           />
         ) : (
-          <View style={[styles.placeholder, { backgroundColor: theme.background }]}>
+          <View
+            style={[styles.placeholder, { backgroundColor: theme.background }]}>
             <Text style={[styles.placeholderText, { color: theme.text }]}>
               Cho phép camera để chụp ảnh món ăn
             </Text>
@@ -229,6 +210,7 @@ const styles = StyleSheet.create({
     width: "100%",
     paddingHorizontal: 16,
     pointerEvents: "none",
+    zIndex: 20,
   },
   badge: {
     alignSelf: "flex-start",
