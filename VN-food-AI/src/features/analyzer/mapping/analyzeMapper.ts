@@ -71,11 +71,10 @@ export function mapAnalyzeResponse(res: AnalyzeFoodResponse): AnalyzeResult {
     const food = firstItem.food;
     const estimatedComponents = food?.estimated_components || [];
 
-    // Build detected items with maskPolygons (fix: API returns mask_polygons, we map to maskPolygons)
-    detected = (firstItem.mask_polygons || []).map((polygon, idx) => ({
-      label: firstItem.label || `Món ${idx + 1}`,
-      confidence: firstItem.detection_confidence || 0,
-      maskPolygons: [polygon],
+    detected = (items || []).map((item, index: number) => ({
+      label: item.label || `Món ${index + 1}`,
+      confidence: item.detection_confidence || 0,
+      maskPolygons: item.mask_polygons || [],
     }));
 
     const components: FoodComponent[] = estimatedComponents.map((c) => {
