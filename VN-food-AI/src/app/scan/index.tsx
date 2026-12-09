@@ -65,6 +65,9 @@ export default function ScanScreen() {
           setSaveState("saved");
         }, 500);
       },
+      onError: () => {
+        setSaveState("idle");
+      },
     });
   };
 
@@ -96,8 +99,7 @@ export default function ScanScreen() {
             paddingBottom: Math.max(insets.bottom, 16),
           }}
           showsVerticalScrollIndicator={false}>
-          <View
-            className={`relative ${!scan.activeImageUri ? "flex-1" : ""}`}>
+          <View className={`relative ${!scan.activeImageUri ? "flex-1" : ""}`}>
             <ScanCameraStage
               activeImageUri={scan.activeImageUri}
               detected={scan.result?.detected || []}
@@ -113,9 +115,7 @@ export default function ScanScreen() {
               <View className="absolute inset-0 items-center justify-center pt-2 px-5">
                 <View className="bg-black/60 rounded-[35px] w-full h-full items-center justify-center gap-3">
                   <ActivityIndicator size="large" color="#fff" />
-                  <Text className="text-white font-app">
-                    Đang xử lý...
-                  </Text>
+                  <Text className="text-white font-app">Đang xử lý...</Text>
                 </View>
               </View>
             )}
