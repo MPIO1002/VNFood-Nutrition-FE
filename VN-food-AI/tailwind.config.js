@@ -26,7 +26,10 @@ module.exports = {
         "app-bold": ["var(--font-app-bold)"],
       },
       colors: {
-        background: themedColor("semantic-background"),
+        background: {
+          DEFAULT: themedColor("semantic-background"),
+          selected: themedColor("background-selected"),
+        },
         foreground: themedColor("semantic-foreground"),
         card: {
           DEFAULT: themedColor("semantic-card"),
@@ -107,6 +110,12 @@ module.exports = {
           carbs: themedColor("macro-carbs"),
           fat: themedColor("macro-fat"),
           burned: themedColor("macro-burned"),
+        },
+        meal: {
+          breakfast: themedColor("meal-breakfast"),
+          lunch: themedColor("meal-lunch"),
+          dinner: themedColor("meal-dinner"),
+          snack: themedColor("meal-snack"),
         },
       },
     },

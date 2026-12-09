@@ -1,14 +1,14 @@
 import { Icon } from "@/components/ui/icon";
+import { APP_FONT_FAMILY } from "@/constants/theme";
 import {
   getMealTypeColor,
   MEAL_TYPE_OPTIONS,
 } from "@/features/meal/constants/meal";
 import { MealType } from "@/features/meal/type/meal";
+import { useTheme } from "@/hooks/use-theme";
 import { ClockIcon } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { APP_FONT_FAMILY } from "@/constants/theme";
-import { useTheme } from "@/hooks/use-theme";
 
 export interface MealTypeSelectProps {
   disabled?: boolean;
@@ -87,7 +87,7 @@ export default function MealTypeSelect({
   });
 
   return (
-    <View     className="w-full gap-3 rounded-[28px] border border-brand-border bg-canvas-white p-3 shadow-sm mb-5">
+    <View className="w-full gap-3 rounded-[28px] border border-brand-border bg-canvas-white p-3 shadow-sm mb-5">
       <View className="flex-row items-center justify-between gap-2 px-1">
         <View className="min-w-0 flex-1 flex-row items-center gap-2">
           <Icon as={ClockIcon} color={theme.text} size={22} />

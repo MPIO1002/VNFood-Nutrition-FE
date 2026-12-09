@@ -295,8 +295,9 @@ export function useScanForm(
 
       if (activeImageUri) {
         image_url = await handleUploadMealImage(activeImageUri, {
-          onError: () => {
+          onError: (e) => {
             isError = true;
+            options?.onError?.(e);
           },
         });
 
