@@ -23,7 +23,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react-native";
 import { useState } from "react";
-import { Platform, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PressScale } from "../../components/PressScale";
 
@@ -61,7 +61,8 @@ function CustomTabBar({ state, descriptors }: BottomTabBarProps) {
       style={{
         borderTopLeftRadius: 30,
         borderTopRightRadius: 30,
-        paddingBottom: Platform.OS === "ios" ? Math.max(insets.bottom, 12) : 12,
+        // Keep tab content clear of the Android nav bar / iOS home indicator.
+        paddingBottom: Math.max(insets.bottom, 12),
         paddingTop: 12,
       }}>
       {routes.map((route) => {
@@ -170,9 +171,7 @@ export default function TabsLayout() {
       <AppHeader
         pageTitle={pageTitle}
         avatarUri={profileQuery?.data?.avatar_url}
-        onSettingsPress={() =>
-          router.navigate("/(tabs)/profile")
-        }
+        onSettingsPress={() => router.navigate("/(tabs)/profile")}
         onLogoutPress={() => setIsShowLogOutAlert(true)}
       />
       <Tabs

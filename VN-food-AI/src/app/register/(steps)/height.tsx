@@ -1,7 +1,7 @@
 import { HeightUnit } from "@/api/generated/model";
 import { useUserHealthInformationContext } from "@/features/health-register";
-import HealthRegisterStepLayout from "@/features/health-register/components/HealthRegisterStepLayout";
 import HealthRegisterNextButton from "@/features/health-register/components/HealthNextButton";
+import HealthRegisterStepLayout from "@/features/health-register/components/HealthRegisterStepLayout";
 import CmSliderRuler from "@/features/health-register/height/CmSliderRuler";
 import FtSliderRuler from "@/features/health-register/height/FtSliderRuler";
 import { router } from "expo-router";
@@ -47,38 +47,40 @@ export default function InputHeightScreen() {
             Chiều cao hiện tại của bạn là bao nhiêu ?
           </Text>
           <Text className="font-app text-sm text-gray-400 mt-1">
-            CaloViet AI sử dụng chỉ số này để tính mức chuyển hóa cơ bản (BMR) và
-            định lượng thâm hụt năng lượng chính xác.
+            CaloViet AI sử dụng chỉ số này để tính mức chuyển hóa cơ bản (BMR)
+            và định lượng thâm hụt năng lượng chính xác.
           </Text>
         </View>
 
         <View className="w-full flex-1 my-3 p-5 bg-canvas-white rounded-[24px] shadow-sm justify-between relative">
           <View className="flex-row rounded-full bg-gray-200 p-0.5 top-4 left-4 absolute">
-          <TouchableOpacity
-            className={`py-1.5 px-4 rounded-full items-center justify-center ${mode === "cm" ? "bg-charcoal-action shadow-sm" : "shadow-none"}`}
-            onPress={() => setMode("cm")}>
-            <Text
-              className={`font-app-medium text-sm ${mode === "cm" ? "text-white" : "text-zinc-500"}`}>
-              cm
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            className={`py-1.5 px-3 rounded-full items-center justify-center ${mode === "ft" ? "bg-charcoal-action shadow-sm" : "shadow-none"}`}
-            onPress={() => setMode("ft")}>
-            <View className="flex-row items-center">
+            <TouchableOpacity
+              className={`py-1.5 px-4 rounded-full items-center justify-center ${mode === "cm" ? "bg-charcoal-action shadow-sm" : "shadow-none"}`}
+              onPress={() => setMode("cm")}>
               <Text
-                className={`font-app-medium text-sm ${mode === "ft" ? "text-white" : "text-zinc-500"}`}>
-                ft
+                className={`font-app-medium text-sm ${mode === "cm" ? "text-white" : "text-zinc-500"}`}>
+                cm
               </Text>
-              <Dot width={10} color={mode === "ft" ? "#fff" : "#71717A"}></Dot>
-              <Text
-                className={`font-app-medium text-sm ${mode === "ft" ? "text-white" : "text-zinc-500"}`}>
-                in
-              </Text>
-            </View>
-          </TouchableOpacity>
+            </TouchableOpacity>
+            <TouchableOpacity
+              className={`py-1.5 px-3 rounded-full items-center justify-center ${mode === "ft" ? "bg-charcoal-action shadow-sm" : "shadow-none"}`}
+              onPress={() => setMode("ft")}>
+              <View className="flex-row items-center">
+                <Text
+                  className={`font-app-medium text-sm ${mode === "ft" ? "text-white" : "text-zinc-500"}`}>
+                  ft
+                </Text>
+                <Dot
+                  width={10}
+                  color={mode === "ft" ? "#fff" : "#71717A"}></Dot>
+                <Text
+                  className={`font-app-medium text-sm ${mode === "ft" ? "text-white" : "text-zinc-500"}`}>
+                  in
+                </Text>
+              </View>
+            </TouchableOpacity>
           </View>
-          <View className="relative h-[300px]">
+          <View className="relative h-[350px]">
             <View
               className="absolute inset-0"
               style={{ opacity: mode === "cm" ? 1 : 0 }}
@@ -96,7 +98,7 @@ export default function InputHeightScreen() {
               style={{ opacity: mode === "ft" ? 1 : 0 }}
               pointerEvents={mode === "ft" ? "auto" : "none"}>
               <FtSliderRuler
-                className="w-full h-[300px]"
+                className="w-full h-[350px]"
                 onReady={() => setIsFtRulerReady(true)}
                 onValueChange={(v) => {
                   ftValue.current = v;
