@@ -57,7 +57,7 @@ export default function AnalyticsScreen() {
           <Text className="font-app-bold text-base text-charcoal-pure">
             Thống kê dinh dưỡng
           </Text>
-          <Text className="mt-1 font-app text-xs text-zinc-500">
+          <Text className="mt-1 font-app text-xs text-charcoal-pure">
             Theo dõi tiến độ và nhật ký bữa ăn
           </Text>
         </View>

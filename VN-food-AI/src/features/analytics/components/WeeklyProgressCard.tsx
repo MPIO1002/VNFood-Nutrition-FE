@@ -1,5 +1,5 @@
-import { Award, Flag, Flame, Gauge } from "lucide-react-native";
 import { useTheme } from "@/hooks/use-theme";
+import { Award, Flag, Flame, Gauge } from "lucide-react-native";
 import { useEffect } from "react";
 import { Text, View } from "react-native";
 import Animated, {
@@ -188,7 +188,9 @@ export function WeeklyProgressCard({
               ? "Cập nhật hồ sơ để đặt mục tiêu"
               : `${numberFormat.format(metrics.targetCalories / metrics.daysInPeriod)} kcal/ngày`
           }
-          detailColor="text-zinc-500"
+          detailColor={
+            difference !== null && difference < 0 ? theme.primarySurface : undefined
+          }
         />
       </View>
     </View>

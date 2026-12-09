@@ -38,7 +38,7 @@ const FONT_FAMILIES = {
   },
 } as const;
 
-export const APP_FONT_FAMILY = FONT_FAMILIES.lora;
+export const APP_FONT_FAMILY = FONT_FAMILIES.montserrat
 
 const lightNeutrals = {
   50: "#FFFFFF",

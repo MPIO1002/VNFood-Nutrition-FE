@@ -1,56 +1,169 @@
-# Welcome to your Expo app 👋
+# CaloViet AI
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile calorie and nutrition tracking application for Vietnamese food. Users can take or select a food photo, analyze its nutrition with AI, adjust the results, save meals, and track progress by day or week.
 
-## Get started
+## Key Features
 
-1. Install dependencies
+- Register, log in, and maintain user sessions
+- Set up a health profile through a multi-step workflow
+- Capture or select an image from the library to scan food
+- Select a bowl, plate, or container type before analysis
+- View calories, protein, carbohydrates, fat, and food components
+- Adjust weight and nutrition values before saving
+- Save meals as breakfast, lunch, dinner, or snack
+- View meal logs by day and month
+- Track calories, goals, and nutrition distribution by week or month
+- Manage personal profile information
 
-   ```bash
-   npm install
-   ```
+## Technology Stack
 
-2. Start the app
+| Component | Technology |
+|---|---|
+| Platform | Expo SDK 58, React Native 0.88 |
+| Language | TypeScript |
+| Navigation | Expo Router |
+| Data Management | TanStack React Query, Axios |
+| UI | NativeWind/Tailwind CSS, React Native, Lucide |
+| Forms and Validation | React Hook Form, Zod |
+| Device Features | Expo Camera, Image Picker, Secure Store |
+| API Client | Orval/OpenAPI |
 
-   ```bash
-   npx expo start
-   ```
+## Application Screenshots
 
-In the output, you'll find options to open the app in a
+> Capture the actual application screens and replace the placeholders below with images in the `docs/screenshots` directory.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+| Home | Food Scanner |
+|---|---|
+| ![Home](docs/screenshots/home-placeholder.png) | ![Food Scanner](docs/screenshots/scan-placeholder.png) |
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Analysis Result | Diary |
+|---|---|
+| ![Analysis Result](docs/screenshots/result-placeholder.png) | ![Diary](docs/screenshots/diary-placeholder.png) |
 
-## Get a fresh project
+| Weekly/Monthly Analysis | Profile |
+|---|---|
+| ![Analytics](docs/screenshots/analytics-placeholder.png) | ![Profile](docs/screenshots/profile-placeholder.png) |
 
-When you're ready, run:
+## Project Architecture
 
-```bash
-npm run reset-project
+```text
+src/
+├── app/                 # Expo Router routes and screens
+├── api/                 # Axios, authentication sessions, and mutator
+├── components/          # Shared components
+├── features/            # Feature-based application modules
+│   ├── analyzer/        # Camera, image analysis, and meal saving
+│   ├── auth/            # Login, registration, and authentication
+│   ├── health-register/ # Health profile setup
+│   ├── meal/            # Meals and daily calorie totals
+│   ├── diary/           # Monthly meal diary
+│   ├── analytics/       # Statistics and nutrition distribution
+│   └── profile/         # User profile
+├── constants/           # Constants and configuration data
+├── hooks/               # Shared hooks
+├── lib/                 # Utility functions
+└── types/               # Shared type definitions
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Navigation
 
-### Other setup steps
+| Route | Screen |
+|---|---|
+| `src/app/index.tsx` | Authentication screen |
+| `src/app/(tabs)/home.tsx` | Home |
+| `src/app/(tabs)/analytics.tsx` | Nutrition analytics |
+| `src/app/(tabs)/diary.tsx` | Monthly diary |
+| `src/app/(tabs)/profile.tsx` | Personal profile |
+| `src/app/scan/index.tsx` | Capture/select image and analyze |
+| `src/app/meal_detail/index.tsx` | Meal details |
+| `src/app/register/` | Health profile setup |
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+The main navigation contains: Home, Analytics, AI Scanner, Diary, and Profile.
 
-## Learn more
+## Food Scanning and Meal Saving Flow
 
-To learn more about developing your project with Expo, look at the following resources:
+```text
+Home
+  -> AI Scanner
+  -> Capture or select an image
+  -> Select a container
+  -> Send the image to the API
+  -> Display nutrition results
+  -> Adjust components or weight
+  -> Select a meal type
+  -> Save the meal
+  -> Update Home, Diary, and Analytics
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+The image is sent as a multipart request together with the container type and response format. The frontend validates input and API responses with Zod, then converts the response into a model used by the interface before allowing the user to save the meal.
 
-## Join the community
+## Installation
 
-Join our community of developers creating universal apps.
+### Requirements
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Node.js
+- npm
+- Expo CLI through `npx expo`
+- Android Emulator, iOS Simulator, or a physical device
+- A running backend API
+
+### Start the App
+
+```bash
+npm install
+npx expo start
+```
+
+You can also open the app with:
+
+```bash
+npx expo start --android
+npx expo start --ios
+npx expo start --web
+```
+
+## Environment Configuration
+
+Create an `.env` file in the project root:
+
+```env
+EXPO_PUBLIC_API_URL=http://<backend-address>:8000
+```
+
+When testing on a physical device, replace `<backend-address>` with the development computer's LAN IP address. Do not store passwords, tokens, or secret keys in variables prefixed with `EXPO_PUBLIC_*`, because these variables may be bundled into the application.
+
+## API and Code Generation
+
+The project uses Orval to generate React Query clients and type definitions from OpenAPI.
+
+```bash
+npm run api:gen
+```
+
+The default OpenAPI source is configured in `orval.config.ts` at:
+
+```text
+http://localhost:8000/openapi.json
+```
+
+For endpoint and payload details, see [API_DOCUMENTATION_FE.md](API_DOCUMENTATION_FE.md).
+
+## Development Commands
+
+```bash
+npm run start       # Start the Expo development server
+npm run android     # Run the native Android app
+npm run ios         # Run the native iOS app
+npm run web         # Run the web app
+npm run lint        # Run ESLint
+npx tsc --noEmit    # Run the TypeScript type check
+npm run api:gen     # Regenerate the API client from OpenAPI
+```
+
+The project does not currently define a separate automated test script.
+
+## Related Documentation
+
+- [PROJECT_OVERVIEW_FRONTEND.md](PROJECT_OVERVIEW_FRONTEND.md) - detailed frontend overview
+- [API_DOCUMENTATION_FE.md](API_DOCUMENTATION_FE.md) - API integration documentation
+- [REACT_NATIVE_GUIDE.md](REACT_NATIVE_GUIDE.md) - React Native development guide

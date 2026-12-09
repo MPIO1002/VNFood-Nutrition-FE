@@ -3,20 +3,20 @@ import { Image } from "expo-image";
 
 const BACKGROUND_IMAGES = {
   home: {
-    light: require("@/assets/images/bg-light-1.png"),
-    dark: require("@/assets/images/bg-dark-1.png"),
+    light: require("@/assets/images/light-bg.png"),
+    dark: require("@/assets/images/dark-bg.png"),
   },
   analytics: {
-    light: require("@/assets/images/bg-light-1.png"),
-    dark: require("@/assets/images/bg-dark-1.png"),
+    light: require("@/assets/images/light-bg.png"),
+    dark: require("@/assets/images/dark-bg.png"),
   },
   diary: {
-    light: require("@/assets/images/bg-light-2.png"),
-    dark: require("@/assets/images/bg-dark-2.png"),
+    light: require("@/assets/images/light-bg.png"),
+    dark: require("@/assets/images/dark-bg.png"),
   },
   profile: {
-    light: require("@/assets/images/bg-light-3.png"),
-    dark: require("@/assets/images/bg-dark-3.png"),
+    light: require("@/assets/images/light-bg.png"),
+    dark: require("@/assets/images/dark-bg.png"),
   },
 } as const;
 
