@@ -91,7 +91,7 @@ export const useMeal = () => {
         return response.image_url;
       } catch (e) {
         error = (e as ErrorType<HTTPValidationError>) ?? null;
-        options?.onError?.(e as ErrorType<HTTPValidationError>);
+        options?.onError?.(error);
       } finally {
         options?.onSettled?.(response, error, {
           image: file,

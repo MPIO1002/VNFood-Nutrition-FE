@@ -63,11 +63,11 @@ export default function MealSaveCompleteScreen({ show }: { show?: boolean }) {
   return (
     show && (
       <Portal name="meal_saved_screen">
-        <ThemeScreenBackground screen={"home"} />
         <Animated.View
           entering={SlideInRight.duration(300)}
           exiting={SlideOutDown.duration(300).delay(100)}
           className="w-full h-full bg-transparent items-center justify-center px-6">
+          <ThemeScreenBackground screen={"home"} />
           <Animated.View className="relative w-[180] h-[180] items-center justify-center mb-8">
             <PulseRing />
             <Animated.View
