@@ -38,7 +38,7 @@ export function AppHeader({
             <Text className="font-app-bold text-xl leading-6 tracking-tight text-charcoal-pure">
               CaloViet
             </Text>
-            <Text className="font-app-medium text-xs tracking-wide text-zinc-500">
+            <Text className="font-app-medium text-xs tracking-wide text-charcoal-pure">
               {pageTitle}
             </Text>
           </View>
