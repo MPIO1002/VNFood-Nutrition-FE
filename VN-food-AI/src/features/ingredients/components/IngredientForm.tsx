@@ -1,6 +1,7 @@
 import { IngredientItem } from "@/api/generated/model";
 import { PressScale } from "@/components/PressScale";
 import { FoodComponent } from "@/features/analyzer";
+import { useTheme } from "@/hooks/use-theme";
 import {
   GroceriesIcon,
   MinusIcon,
@@ -12,7 +13,6 @@ import { Pressable, Text, TextInput, View } from "react-native";
 import { WEIGHT_OPTIONS } from "../constant/ingredient";
 import IngredientPicker from "./IngredientPicker";
 import MarcrosBox from "./MacrosBox";
-import { useTheme } from "@/hooks/use-theme";
 
 export interface IngredientFormProps {
   excludeIngredientIds?: number[];
@@ -172,11 +172,13 @@ export default function IngredientForm({
   return (
     <View className="bg-canvas-white border border-zinc-200 rounded-2xl p-3">
       <View className="w-full flex-row justify-center gap-2 p-2">
-        <View className="justify-center items-center p-3 bg-charcoal-action rounded-xl h-12 w-12">
-          <GroceriesIcon size={20} color={theme.text} />
+        <View className="justify-center items-center p-3 bg-brand-action rounded-xl h-12 w-12">
+          <GroceriesIcon size={20} color={"white"} />
         </View>
         <View className="justify-center flex-1">
-          <Text className="font-app-semibold text-charcoal-pure">Thêm nguyên liệu mới</Text>
+          <Text className="font-app-semibold text-charcoal-pure">
+            Thêm nguyên liệu mới
+          </Text>
           <Text className="text-zinc-500 text-xs text-wrap">
             Tính toán dinh dưỡng tức thì theo định lượng
           </Text>
@@ -189,7 +191,9 @@ export default function IngredientForm({
         listSearchPosition={listSearchPosition}
       />
       <View className="flex-row p-3 items-center">
-        <Text className="font-app text-charcoal-pure">Định lượng khẩu phần:</Text>
+        <Text className="font-app text-charcoal-pure">
+          Định lượng khẩu phần:
+        </Text>
         <View className="flex-1 items-end">
           <View className="flex-row items-center gap-1 flex-shrink-0">
             <PressScale

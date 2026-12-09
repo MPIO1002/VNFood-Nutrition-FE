@@ -1,7 +1,7 @@
 import { PressScale } from "@/components/PressScale";
+import { useTheme } from "@/hooks/use-theme";
 import { ImagePlus, SwitchCamera, X } from "lucide-react-native";
 import { TouchableOpacity, View } from "react-native";
-import { useTheme } from "@/hooks/use-theme";
 
 export interface ScanControlsProps {
   hasImage: boolean;
@@ -22,11 +22,13 @@ export function ScanControls({
   return (
     <View className="flex-row items-center justify-center gap-10 mt-4">
       {/* Gallery Button */}
-      <PressScale disabled={disabled} onPress={onPickImage}>
-        <View className="w-14 h-14 rounded-full bg-zinc-100 items-center justify-center border border-zinc-200">
-          <ImagePlus size={22} color={theme.text} />
-        </View>
-      </PressScale>
+      {!hasImage && (
+        <PressScale disabled={disabled} onPress={onPickImage}>
+          <View className="w-14 h-14 rounded-full bg-zinc-100 items-center justify-center border border-zinc-200">
+            <ImagePlus size={22} color={theme.text} />
+          </View>
+        </PressScale>
+      )}
 
       {/* Main Shutter / Retake Button */}
       <TouchableOpacity
@@ -40,11 +42,13 @@ export function ScanControls({
       </TouchableOpacity>
 
       {/* Flip Camera Button */}
-      <PressScale onPress={onToggleFacing} disabled={disabled}>
-        <View className="w-14 h-14 rounded-full bg-zinc-100 items-center justify-center border border-zinc-200">
-          <SwitchCamera size={22} color={theme.text} />
-        </View>
-      </PressScale>
+      {!hasImage && (
+        <PressScale onPress={onToggleFacing} disabled={disabled}>
+          <View className="w-14 h-14 rounded-full bg-zinc-100 items-center justify-center border border-zinc-200">
+            <SwitchCamera size={22} color={theme.text} />
+          </View>
+        </PressScale>
+      )}
     </View>
   );
 }

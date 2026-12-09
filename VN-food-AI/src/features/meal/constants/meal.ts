@@ -1,3 +1,4 @@
+import type { ThemeColors } from "@/constants/theme";
 import {
   CoffeeIcon,
   MoonIcon,
@@ -5,7 +6,6 @@ import {
   SunriseIcon,
 } from "lucide-react-native";
 import { MealType, MealTypeOption } from "../type/meal";
-import type { ThemeColors } from "@/constants/theme";
 
 export const MEAL_TYPE_OPTIONS = {
   breakfast: {
@@ -32,16 +32,7 @@ export const MEAL_TYPE_OPTIONS = {
 
 export function getMealTypeColor(
   type: MealType,
-  colors: Pick<ThemeColors, "primarySurface" | "accent" | "macroFat" | "macroCarbs">,
+  colors: Pick<ThemeColors, "breakfast" | "lunch" | "dinner" | "snack">,
 ) {
-  switch (type) {
-    case "breakfast":
-      return colors.primarySurface;
-    case "lunch":
-      return colors.accent;
-    case "dinner":
-      return colors.macroFat;
-    case "snack":
-      return colors.macroCarbs;
-  }
+  return colors[type];
 }
