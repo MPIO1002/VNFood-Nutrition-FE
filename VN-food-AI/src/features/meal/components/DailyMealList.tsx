@@ -1,4 +1,3 @@
-
 import type { MealResponse } from "@/api/generated/model";
 import { useTheme } from "@/hooks/use-theme";
 import { Image } from "expo-image";
@@ -76,7 +75,7 @@ function MealCard({
   );
 }
 
-function AddMealCard() {
+function EmptyAddMealCard() {
   const router = useRouter();
   const colors = useTheme();
 
@@ -92,11 +91,7 @@ function AddMealCard() {
       onPress={() => router.push("/scan")}
     >
       <View className="h-11 w-11 items-center justify-center rounded-full bg-canvas-white">
-        <Plus
-          size={22}
-          color={colors.primarySurface}
-          strokeWidth={2.5}
-        />
+        <Plus size={22} color={colors.primarySurface} strokeWidth={2.5} />
       </View>
 
       <Text className="mt-2 text-center font-app-semibold text-xs text-charcoal-pure">
@@ -116,6 +111,7 @@ export function DailyMealList({
   isError: boolean;
 }) {
   const router = useRouter();
+  const colors = useTheme();
 
   if (isLoading) return <DailyMealListSkeleton />;
 
@@ -125,7 +121,7 @@ export function DailyMealList({
   return (
     <View className="gap-3 rounded-3xl border border-brand-border bg-canvas-white/90 px-4 pb-4 pt-4">
       {/* Header */}
-      <View className="flex-row items-center justify-between mb-5 px-0.5">
+      <View className="mb-3 flex-row items-center justify-between px-0.5">
         <View className="flex-row items-center gap-2">
           <Text className="font-app-bold text-base text-charcoal-pure">
             Bữa ăn hôm nay
@@ -139,7 +135,7 @@ export function DailyMealList({
         </View>
       </View>
 
-      {/* Error / Empty */}
+      {/* Error / Empty / List */}
       {isError ? (
         <Text className="font-app text-sm text-rose-600">
           Không thể tải nhật ký bữa ăn hôm nay.
@@ -149,14 +145,14 @@ export function DailyMealList({
           <Text className="font-app text-sm text-zinc-500">
             Chưa có bữa ăn nào được ghi nhận hôm nay.
           </Text>
-          <AddMealCard />
+          <EmptyAddMealCard />
         </View>
       ) : (
         <>
-          {/* Cụm ảnh xếp chồng */}
+          {/* Cụm ảnh xếp chồng ở chính giữa */}
           <View
             style={{
-              height: 175,
+              height: 165,
               position: "relative",
               overflow: "visible",
             }}
@@ -201,37 +197,35 @@ export function DailyMealList({
                 }}
               />
             )}
-
-            {/* Chỉ có 1 bữa: hiển thị nút thêm */}
-            {meals.length === 1 && (
-              <View
-                style={{
-                  position: "absolute",
-                  width: "38%",
-                  right: 0,
-                  top: 10,
-                }}
-              >
-                <AddMealCard />
-              </View>
-            )}
           </View>
 
-          {/* Xem thêm khi có trên 3 bữa */}
-          {remainingCount > 0 && (
+          {/* Thanh CTA bên dưới cụm ảnh */}
+          {remainingCount > 0 ? (
             <Pressable
               accessibilityRole="button"
               onPress={() => router.push("/diary")}
-              className="flex-row items-center justify-center gap-1 self-center px-4 active:opacity-70"
+              className="flex-row items-center justify-center gap-1 self-center rounded-full px-4 py-2 active:opacity-70"
             >
               <Text className="font-app-semibold text-xs text-charcoal-pure">
                 Xem thêm {remainingCount} bữa nữa
               </Text>
-              <ChevronRight
+              <ChevronRight size={15} color="#8A8178" strokeWidth={2} />
+            </Pressable>
+          ) : (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Thêm bữa ăn bằng cách quét"
+              onPress={() => router.push("/scan")}
+              className="flex-row items-center justify-center gap-1.5 self-center rounded-full border border-dashed border-brand-border bg-brand-background px-4 py-2 active:opacity-70"
+            >
+              <Plus
                 size={15}
-                color="#8A8178"
-                strokeWidth={2}
+                color={colors.primarySurface}
+                strokeWidth={2.5}
               />
+              <Text className="font-app-semibold text-xs text-charcoal-pure">
+                Thêm bữa ăn mới
+              </Text>
             </Pressable>
           )}
         </>
