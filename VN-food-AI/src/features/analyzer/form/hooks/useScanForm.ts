@@ -16,7 +16,7 @@ import type { CameraType, CameraView } from "expo-camera";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import * as ImagePicker from "expo-image-picker";
 import { RefObject, useCallback, useState } from "react";
-import { useAnalyzer } from "../../hooks/useAnalyzer";
+import { type AnalyzeProgressState, useAnalyzer } from "../../hooks/useAnalyzer";
 
 export type ScanFormState = {
   activeImageUri: string | null;
@@ -25,6 +25,7 @@ export type ScanFormState = {
   totals: { kcal: number; protein: number; carbs: number; fat: number };
   isTakingPicture: boolean;
   isAnalyzing: boolean;
+  analyzeProgress: AnalyzeProgressState;
   error: Error | null;
   warnings: string[];
 };
@@ -62,7 +63,13 @@ export function useScanForm(
   const [cameraType, setCameraType] = useState<ImagePicker.CameraType>(
     ImagePicker.CameraType.back,
   );
-  const { analyze, isAnalyzing, error, reset } = useAnalyzer();
+  const {
+    analyze,
+    isAnalyzing,
+    progress: analyzeProgress,
+    error,
+    reset,
+  } = useAnalyzer();
   const { handleCreateMeal, handleUploadMealImage } = useMeal();
   const [warnings, setWarnings] = useState<string[]>([]);
   const [result, setResult] = useState<AnalyzeResult | null>(null);
@@ -335,6 +342,7 @@ export function useScanForm(
         }
       : { kcal: 0, protein: 0, carbs: 0, fat: 0 },
     isAnalyzing,
+    analyzeProgress,
     error,
     setMealType,
     pickImage,

@@ -8,10 +8,9 @@ import {
 import { ErrorType } from "@/api/mutator/axios-instance";
 import { APIMutatorOptions } from "@/api/types/api";
 import { diaryQueryKeys } from "@/features/diary";
+import { buildImageUploadFile } from "@/lib/upload-file";
 import { dateUtils } from "@/lib/utils";
-import { MIME_BY_EXT } from "@/types/image";
 import { useQueryClient } from "@tanstack/react-query";
-import * as FileSystem from "expo-file-system";
 import { useCallback } from "react";
 import {
   mealQueryKeys,
@@ -71,17 +70,7 @@ export const useMeal = () => {
       } as unknown as Blob;
 
       try {
-        const info = new FileSystem.File(imageUri).info();
-        if (!info.exists) {
-          throw new Error(`Không thể đọc ảnh`);
-        }
-
-        const ext = imageUri.split("?")[0].split(".").pop()?.toLowerCase();
-        file = {
-          uri: imageUri,
-          name: imageUri.split("/").pop() || "food-image.jpg",
-          type: (ext && MIME_BY_EXT[ext]) || "image/jpeg",
-        } as unknown as Blob;
+        file = await buildImageUploadFile(imageUri);
 
         response = await uploadMealImageMutation.mutateAsync({
           data: {
